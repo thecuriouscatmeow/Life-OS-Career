@@ -1,0 +1,56 @@
+{
+  "name": "default",
+  "display_name": "Backend & Systems Engineer",
+  "description": "General-purpose persona targeting backend, systems, and AI integration roles at early-stage startups",
+  "priority_tags": [
+    "node.js", "mongodb", "event-driven-architecture", "websockets", "aws",
+    "langchain", "python", "react", "performance-optimization", "rest-apis"
+  ],
+  "priority_categories": ["technical", "leadership", "process"],
+  "tag_weights": {
+    "event-driven-architecture": 1.5,
+    "performance-optimization": 1.4,
+    "langchain": 1.3,
+    "node.js": 1.2,
+    "aws": 1.1
+  },
+  "min_impact_score": 5,
+  "max_achievements": 15,
+  "header": {
+    "name": "Saahil Basak",
+    "title": "Backend & Systems Engineer",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "logo.jpg",
+    "summary": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups."
+  },
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 – 2024"
+    }
+  ],
+  "certifications": [],
+  "portfolio_config": {
+    "experience_companies": [
+      "Medjeex Edutech Pvt Ltd",
+      "Ayla Voice Chat",
+      "ECOWELL Health & Beauty Pvt Ltd"
+    ],
+    "experience_contexts": {
+      "Medjeex Edutech Pvt Ltd": "Built an AI-powered edtech platform entirely from scratch — full product, full stack, independently owned across backend and frontend.",
+      "Ayla Voice Chat": "Inherited a broken production backend for a social voice app; stabilized, re-architected, and production-readied it solo within one month.",
+      "ECOWELL Health & Beauty Pvt Ltd": "Led all technical systems across a multi-brand group — web, commerce, analytics, and growth — as the sole engineer."
+    },
+    "max_experience_roles": 3,
+    "max_projects": 5,
+    "showcase_tags": ["research", "freelance-project", "data-pipeline", "machine-learning", "market-data"]
+  }
+}

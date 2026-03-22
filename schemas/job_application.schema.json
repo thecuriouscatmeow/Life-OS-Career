@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "job_application.schema.json",
+  "title": "Job Application",
+  "description": "A tracked job posting and application record",
+  "type": "object",
+  "required": ["id", "company", "title", "url", "status", "tags"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "company": {
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Job title"
+    },
+    "location": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Original job posting URL"
+    },
+    "description": {
+      "type": "string",
+      "description": "Full job posting text"
+    },
+    "requirements": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Required qualifications"
+    },
+    "preferred_qualifications": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Nice-to-have qualifications"
+    },
+    "salary_range": {
+      "type": ["object", "null"],
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "currency": { "type": "string", "default": "USD" }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "description": "Extracted skill tags (lowercase, hyphenated)"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["bookmarked", "preparing", "applied", "interviewing", "offer", "accepted", "rejected", "withdrawn"],
+      "description": "Current application status"
+    },
+    "posted_date": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "deadline": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "applied_date": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "resume_variant_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "Reference to resume version used"
+    },
+    "cover_letter_path": {
+      "type": ["string", "null"]
+    },
+    "referral_contact_id": {
+      "type": ["string", "null"],
+      "format": "uuid",
+      "description": "Reference to CRM contact"
+    },
+    "narrative_angle": {
+      "type": ["string", "null"],
+      "description": "Story arc connecting user to this role"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "follow_up_dates": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "date"
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

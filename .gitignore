@@ -1,0 +1,46 @@
+# Environment
+.env
+*.env.local
+
+# SQLite
+db/career.db
+db/*.db-journal
+db/*.db-wal
+db/*.db-shm
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+.venv/
+venv/
+env/
+
+# Generated output (large binaries)
+resume_variants/**/resume.pdf
+portfolio_variants/**/build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# User data files (contain personal info)
+data/source/*.json
+!data/source/.gitkeep
+
+# Notion MCP config contains token reference
+# .mcp.json is committed (references .env, doesn't contain secrets)
+
+# Firecrawl scrape cache
+.firecrawl/

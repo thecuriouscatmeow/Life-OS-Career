@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "template.schema.json",
+  "title": "Template",
+  "description": "A rendering template definition (LaTeX, HTML, etc.)",
+  "type": "object",
+  "required": ["id", "name", "type", "file_path"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Template name (e.g., 'default', 'modern')"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["resume", "cover_letter", "portfolio"],
+      "description": "What this template renders"
+    },
+    "file_path": {
+      "type": "string",
+      "description": "Path to the template file relative to project root"
+    },
+    "description": {
+      "type": "string"
+    },
+    "supported_sections": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["header", "summary", "experience", "education", "skills", "certifications", "projects", "publications"]
+      },
+      "description": "Sections this template can render"
+    },
+    "default_style": {
+      "type": "object",
+      "description": "Default style overrides for this template",
+      "additionalProperties": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

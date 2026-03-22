@@ -1,0 +1,39 @@
+{
+  "max_bullets_per_role": 5,
+  "max_roles": 4,
+  "max_page_count": 1,
+  "preferred_action_verbs": [
+    "Architected", "Built", "Designed", "Developed", "Engineered",
+    "Implemented", "Led", "Optimized", "Reduced", "Scaled",
+    "Shipped", "Streamlined", "Automated", "Migrated", "Delivered"
+  ],
+  "avoid_words": [
+    "Responsible for", "Helped", "Assisted", "Worked on", "Involved in"
+  ],
+  "section_order": [
+    "header",
+    "summary",
+    "experience",
+    "projects",
+    "skills",
+    "education",
+    "certifications"
+  ],
+  "formatting": {
+    "date_format": "MMM YYYY",
+    "bullet_style": "dash",
+    "skills_separator": " | "
+  },
+  "brand": {
+    "font_family": "Lato",
+    "colors": {
+      "accent": "#A85C38",
+      "name_black": "#1A1A1A",
+      "body_text": "#2B2B2B",
+      "subtext": "#7A7A7A",
+      "rule_line": "#DCDCDC",
+      "tech_gray": "#999999"
+    },
+    "logo": "data/brand/logo.png"
+  }
+}

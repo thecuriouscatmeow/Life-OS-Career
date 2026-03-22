@@ -1,0 +1,395 @@
+"""Resume generation — select achievements, assemble resume JSON, and render LaTeX."""
+
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+from src.schema_validator import validate_or_raise
+from src.utils import (
+    generate_uuid,
+    get_project_root,
+    load_persona,
+    load_style_guide,
+    now_iso,
+    save_json,
+)
+
+DB_PATH = get_project_root() / "db" / "career.db"
+VARIANTS_DIR = get_project_root() / "resume_variants"
+TEMPLATES_DIR = get_project_root() / "templates"
+
+# LaTeX special characters that must be escaped in plain text fields
+_LATEX_ESCAPE_MAP = str.maketrans({
+    "&":  r"\&",
+    "%":  r"\%",
+    "$":  r"\$",
+    "#":  r"\#",
+    "_":  r"\_",
+    "~":  r"\~{}",
+    "^":  r"\^{}",
+    "\\": r"\textbackslash{}",
+})
+
+
+def get_db_connection() -> sqlite3.Connection:
+    """Get a SQLite connection with row factory."""
+    if not DB_PATH.exists():
+        raise FileNotFoundError(
+            f"Database not found at {DB_PATH}. "
+            f"Run 'python scripts/init_sqlite.py' first."
+        )
+    conn = sqlite3.connect(str(DB_PATH))
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys=ON")
+    return conn
+
+
+def fetch_achievements(
+    conn: sqlite3.Connection,
+    tags_filter: list[str] | None = None,
+    category_filter: list[str] | None = None,
+    min_impact: int = 1,
+    limit: int = 50,
+) -> list[dict]:
+    """Fetch achievements from SQLite with optional filters."""
+    query = "SELECT * FROM achievements WHERE impact_score >= ?"
+    params: list = [min_impact]
+
+    if category_filter:
+        placeholders = ", ".join("?" for _ in category_filter)
+        query += f" AND category IN ({placeholders})"
+        params.extend(category_filter)
+
+    query += " ORDER BY impact_score DESC, updated_at DESC"
+    query += f" LIMIT {limit}"
+
+    cursor = conn.execute(query, params)
+    rows = cursor.fetchall()
+
+    achievements = []
+    for row in rows:
+        achievement = dict(row)
+
+        # Get tags for this achievement
+        tag_cursor = conn.execute(
+            "SELECT t.name FROM tags t "
+            "JOIN achievement_tags at ON t.id = at.tag_id "
+            "WHERE at.achievement_id = ?",
+            [achievement["id"]],
+        )
+        achievement["tags"] = [r["name"] for r in tag_cursor.fetchall()]
+        achievements.append(achievement)
+
+    # If tags_filter is set, score by tag overlap and re-sort
+    if tags_filter:
+        tags_set = set(tags_filter)
+        for ach in achievements:
+            overlap = len(set(ach["tags"]) & tags_set)
+            ach["_tag_score"] = overlap
+        achievements.sort(key=lambda a: (a["_tag_score"], a["impact_score"]), reverse=True)
+        # Clean up internal field
+        for ach in achievements:
+            del ach["_tag_score"]
+
+    return achievements
+
+
+def fetch_job_tags(conn: sqlite3.Connection, job_id: str) -> list[str]:
+    """Fetch tags for a specific job."""
+    cursor = conn.execute(
+        "SELECT t.name FROM tags t "
+        "JOIN job_tags jt ON t.id = jt.tag_id "
+        "WHERE jt.job_id = ?",
+        [job_id],
+    )
+    return [row["name"] for row in cursor.fetchall()]
+
+
+def group_by_role(achievements: list[dict], style: dict) -> list[dict]:
+    """Group achievements by company+role for the experience section."""
+    max_roles = style.get("max_roles", 4)
+    max_bullets = style.get("max_bullets_per_role", 5)
+
+    roles: dict[str, dict] = {}
+    for ach in achievements:
+        key = f"{ach.get('company', 'Unknown')}|{ach.get('role', 'Unknown')}"
+        if key not in roles:
+            roles[key] = {
+                "company": ach.get("company", "Unknown"),
+                "role": ach.get("role", "Unknown"),
+                "start_date": ach.get("date_start", ""),
+                "end_date": ach.get("date_end"),
+                "bullets": [],
+                "achievement_ids": [],
+                "_tags": set(),
+            }
+
+        role_entry = roles[key]
+        # Collect all tags across achievements for tech derivation
+        role_entry["_tags"].update(ach.get("tags", []))
+
+        if len(role_entry["bullets"]) < max_bullets:
+            # Use first bullet variant, or fall back to action + result
+            bullet_variants = ach.get("bullet_variants")
+            if bullet_variants:
+                import json
+                variants = json.loads(bullet_variants) if isinstance(bullet_variants, str) else bullet_variants
+                bullet = variants[0] if variants else f"{ach['action']} — {ach['result']}"
+            else:
+                bullet = ach["action"]
+            role_entry["bullets"].append(bullet)
+            role_entry["achievement_ids"].append(ach["id"])
+
+            # Expand date range
+            if ach.get("date_start") and (
+                not role_entry["start_date"] or ach["date_start"] < role_entry["start_date"]
+            ):
+                role_entry["start_date"] = ach["date_start"]
+            if ach.get("date_end") and (
+                role_entry["end_date"] is None or ach["date_end"] > role_entry["end_date"]
+            ):
+                role_entry["end_date"] = ach["date_end"]
+
+    # Finalize: convert tag sets to sorted tech lists, remove internal key
+    for r in roles.values():
+        r["tech"] = sorted(r.pop("_tags"))
+
+    # Return top N roles by number of bullets (proxy for relevance)
+    sorted_roles = sorted(roles.values(), key=lambda r: len(r["bullets"]), reverse=True)
+    return sorted_roles[:max_roles]
+
+
+def derive_skills(achievements: list[dict]) -> dict[str, list[str]]:
+    """Derive skills summary from selected achievements' tags."""
+    all_tags = set()
+    for ach in achievements:
+        all_tags.update(ach.get("tags", []))
+
+    # Simple grouping — can be enhanced with tag metadata
+    return {"Technologies": sorted(all_tags)}
+
+
+def build_resume(
+    persona_name: str = "default",
+    target_job_id: str | None = None,
+    variant_name: str | None = None,
+) -> dict:
+    """Build a resume variant.
+
+    Args:
+        persona_name: Name of persona to use for filtering.
+        target_job_id: Optional job ID to tailor the resume to.
+        variant_name: Name for the output variant folder.
+
+    Returns:
+        The validated resume JSON dict.
+    """
+    persona = load_persona(persona_name)
+    style = load_style_guide("resume")
+    conn = get_db_connection()
+
+    try:
+        # Determine filter tags
+        job_tags = []
+        if target_job_id:
+            job_tags = fetch_job_tags(conn, target_job_id)
+
+        filter_tags = job_tags or persona.get("priority_tags", [])
+
+        # Fetch and score achievements
+        achievements = fetch_achievements(
+            conn,
+            tags_filter=filter_tags or None,
+            category_filter=persona.get("priority_categories"),
+            min_impact=persona.get("min_impact_score", 5),
+            limit=persona.get("max_achievements", 15),
+        )
+
+        if not achievements:
+            raise ValueError(
+                "No achievements found matching the criteria. "
+                "Import achievements first (Phase 2) or lower the min_impact_score in persona."
+            )
+
+        # Build experience section
+        experience = group_by_role(achievements, style)
+
+        # Derive skills
+        skills = derive_skills(achievements)
+
+        # Build resume structure
+        resume_id = generate_uuid()
+        if not variant_name:
+            variant_name = f"resume-{resume_id[:8]}"
+
+        resume = {
+            "id": resume_id,
+            "name": variant_name,
+            "persona": persona_name,
+            "target_job_id": target_job_id,
+            "header": persona.get("header", {"name": ""}),
+            "experience": experience,
+            "education": persona.get("education", []),
+            "skills": skills,
+            "certifications": persona.get("certifications", []),
+            "projects": [],
+            "metadata": {
+                "generation_timestamp": now_iso(),
+                "achievement_count": len(achievements),
+                "tag_coverage": {},
+            },
+            "created_at": now_iso(),
+        }
+
+        # Calculate tag coverage if we have a target job
+        if job_tags:
+            covered = set()
+            for ach in achievements:
+                covered.update(set(ach.get("tags", [])) & set(job_tags))
+            resume["metadata"]["tag_coverage"] = {
+                tag: 1.0 if tag in covered else 0.0 for tag in job_tags
+            }
+
+        # Validate
+        validate_or_raise(resume, "resume_version")
+
+        # Save to variant directory
+        variant_dir = VARIANTS_DIR / variant_name
+        variant_dir.mkdir(parents=True, exist_ok=True)
+        save_json(resume, variant_dir / "resume.json")
+
+        print(f"Resume variant created: {variant_dir / 'resume.json'}")
+        return resume
+
+    finally:
+        conn.close()
+
+
+def _format_date(iso_date: str | None) -> str:
+    """Convert ISO date string (YYYY-MM-DD or YYYY-MM) to 'Mon YYYY' format."""
+    if not iso_date:
+        return ""
+    try:
+        from datetime import date
+        parts = iso_date[:7].split("-")
+        d = date(int(parts[0]), int(parts[1]), 1)
+        return d.strftime("%b %Y")
+    except (ValueError, IndexError, AttributeError):
+        return iso_date
+
+
+def prepare_template_data(resume: dict, logo_path: str | None = None) -> dict:
+    """Convert build_resume() output into the data dict expected by the LaTeX template.
+
+    Args:
+        resume: Output dict from build_resume().
+        logo_path: Absolute path to the logo file. Overrides header.logo_path if given.
+
+    Returns:
+        Template-ready data dict with header, experience, skills, education, projects.
+    """
+    header = resume["header"].copy()
+    if logo_path:
+        header["logo_path"] = logo_path
+
+    experience = []
+    for role in resume.get("experience", []):
+        start = _format_date(role.get("start_date"))
+        raw_end = role.get("end_date")
+        end = _format_date(raw_end) if raw_end else "Present"
+        dates = f"{start} \u2013 {end}" if start else end
+
+        experience.append({
+            "role": role["role"],
+            "company": role["company"],
+            "company_url": role.get("company_url"),
+            "dates": dates,
+            "location": role.get("location", ""),
+            "employment_type": role.get("employment_type"),
+            "bullets": role["bullets"],
+            "tech": role.get("tech", []),
+        })
+
+    return {
+        "header": header,
+        "experience": experience,
+        "skills": resume.get("skills", {}),
+        "education": resume.get("education", []),
+        "projects": resume.get("projects", []),
+    }
+
+
+def latex_escape(text: str) -> str:
+    """Escape plain-text strings for safe LaTeX inclusion.
+
+    Do NOT call this on strings that already contain LaTeX commands.
+    Bullets and summaries come pre-formatted with LaTeX — pass them through raw.
+    Only call on plain fields: name, company, location, dates, email, phone, etc.
+    """
+    return str(text).translate(_LATEX_ESCAPE_MAP)
+
+
+def _get_jinja_env(template_type: str, version: str = "v1"):
+    """Build a Jinja2 Environment configured for LaTeX (custom delimiters)."""
+    try:
+        import jinja2
+    except ImportError:
+        raise ImportError(
+            "jinja2 is required for LaTeX rendering. "
+            "Run: pip install jinja2"
+        )
+
+    template_dir = TEMPLATES_DIR / template_type / version
+    if not template_dir.exists():
+        raise FileNotFoundError(
+            f"Template not found: {template_dir}. "
+            f"Expected a versioned template folder at templates/{template_type}/{version}/"
+        )
+
+    env = jinja2.Environment(
+        loader=jinja2.FileSystemLoader(str(template_dir)),
+        variable_start_string="(((",
+        variable_end_string=")))",
+        block_start_string="((*",
+        block_end_string="*))",
+        comment_start_string="((#",
+        comment_end_string="#))",
+        trim_blocks=True,
+        lstrip_blocks=True,
+        keep_trailing_newline=True,
+        autoescape=False,  # LaTeX — do NOT HTML-escape
+    )
+
+    # Register the latex_escape filter so templates can use (((var | latex_escape)))
+    env.filters["latex_escape"] = latex_escape
+
+    return env
+
+
+def render_latex(
+    template_type: str,
+    data: dict,
+    output_path: Path,
+    template_version: str = "v1",
+) -> Path:
+    """Render a Jinja2 LaTeX template with data and write the .tex file.
+
+    Args:
+        template_type: One of "resume", "portfolio", "cover_letter".
+        data: Dict matching the template's required_data_keys (see meta.json).
+        output_path: Where to write the rendered .tex file.
+        template_version: Template version folder (default "v1").
+
+    Returns:
+        Path to the written .tex file.
+    """
+    env = _get_jinja_env(template_type, template_version)
+    template_file = f"{template_type}.tex.j2"
+    template = env.get_template(template_file)
+    rendered = template.render(**data)
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(rendered, encoding="utf-8")
+    print(f"LaTeX rendered: {output_path}")
+    return output_path

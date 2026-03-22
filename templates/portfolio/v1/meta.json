@@ -1,0 +1,25 @@
+{
+  "version": "v1",
+  "type": "portfolio",
+  "created": "2026-03-09",
+  "description": "Two-page portfolio. Same design system as resume. Adds context line per role and case overview per project.",
+  "jinja2_delimiters": {
+    "variable": ["(((", ")))"],
+    "block": ["((*", "*))"],
+    "comment": ["((#", "#))"]
+  },
+  "required_data_keys": [
+    "header.name", "header.title", "header.location", "header.email",
+    "header.phone", "header.linkedin_url", "header.linkedin_display",
+    "header.github_url", "header.github_display", "header.logo_path",
+    "header.summary", "experience", "skills", "education"
+  ],
+  "optional_data_keys": ["projects"],
+  "portfolio_extras": {
+    "experience[].context": "One-line italic context shown above bullets",
+    "projects[].overview": "Narrative paragraph before project bullets"
+  },
+  "source_tex": "portfolio_variants/v1-backend-systems/portfolio.tex",
+  "logo_required": true,
+  "pages": 2
+}

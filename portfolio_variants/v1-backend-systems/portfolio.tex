@@ -1,0 +1,379 @@
+% ============================================================
+%  Saahil Basak — Portfolio (2 pages)
+%  Compile: pdflatex saahil_basak_portfolio.tex
+%  Upload saahil_basak_portfolio.tex + logo.png to Overleaf
+% ============================================================
+
+\documentclass[9pt, a4paper]{extarticle}
+
+% ---------- Encoding ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ---------- Font: Lato ----------
+\usepackage{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% ---------- Layout ----------
+\usepackage[top=0.50in, bottom=0.45in, left=0.60in, right=0.60in]{geometry}
+
+% ---------- Colour ----------
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{A85C38}
+\definecolor{bodytext}{HTML}{2B2B2B}
+\definecolor{subtext}{HTML}{7A7A7A}
+\definecolor{ruleline}{HTML}{DCDCDC}
+\definecolor{techgray}{HTML}{999999}
+
+% ---------- Packages ----------
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+% ---------- Misc ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{bodytext}
+
+% ---------- Section style ----------
+% MUST have \selectfont — without it \MakeUppercase bleeds into after-code
+\titleformat{\section}
+  {\fontsize{7}{8.5}\selectfont\bfseries\color{accent}\MakeUppercase}
+  {}{0em}{}
+  [\vspace{2pt}{\color{ruleline}\hrule height 0.4pt}\vspace{0pt}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+% ---------- Bullet style ----------
+\newlist{cvitems}{itemize}{1}
+\setlist[cvitems]{
+  label      = {\small\textcolor{accent}{\textbf{--}}},
+  leftmargin = 1.1em,
+  itemsep    = 2pt,
+  topsep     = 3.5pt,
+  parsep     = 0pt,
+  partopsep  = 0pt
+}
+
+% ============================================================
+%  COMMANDS
+% ============================================================
+
+% Experience header — 4 args: role, company+link, dates, location
+\newcommand{\entryhead}[4]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1} &
+    {\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
+    {\fontsize{8.5}{10.5}\selectfont\color{accent}#2} &
+    {\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}
+  \end{tabularx}%
+  \vspace{0.5pt}%
+}
+
+% Project header — 2 args: name, context
+\newcommand{\projecthead}[2]{%
+  \noindent
+  {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
+  {\fontsize{8.2}{10}\selectfont\itshape\color{subtext}#2}%
+  \vspace{1pt}%
+}
+
+% Tech line
+\newcommand{\techline}[1]{%
+  \vspace{3pt}%
+  {\fontsize{7.6}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}%
+}
+
+% Role separator
+\newcommand{\rolesep}{\vspace{8pt}}
+
+% Inline site link badge
+\newcommand{\sitelink}[2]{%
+  \href{#1}{\fontsize{7}{8.5}\selectfont\color{subtext}[#2]}%
+}
+
+% Italic context line before bullets (portfolio-only)
+\newcommand{\rolecontext}[1]{%
+  \vspace{2pt}%
+  {\fontsize{8.5}{11}\selectfont\itshape\color{subtext}#1}%
+  \vspace{2pt}%
+}
+
+% Narrative overview paragraph before project bullets (portfolio-only)
+\newcommand{\caseoverview}[1]{%
+  \vspace{3pt}%
+  {\fontsize{9}{13}\selectfont\color{bodytext}#1}%
+  \vspace{3pt}%
+}
+
+% Space between projects
+\newcommand{\projectsep}{\vspace{9pt}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ==================== HEADER (Page 1) =======================
+
+\noindent
+\begin{minipage}[c]{0.095\textwidth}
+  \includegraphics[width=1.25cm]{logo.png}
+\end{minipage}%
+\hspace{0.012\textwidth}%
+\begin{minipage}[c]{0.893\textwidth}
+  \raggedright
+  {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}Saahil Basak}%
+  \hfill%
+  {\fontsize{8}{9.5}\selectfont\color{subtext}Delhi, India}\\[2.5pt]
+  {\fontsize{9.5}{11.5}\selectfont\color{accent}Backend \& Systems Engineer}\\[5pt]
+  {\fontsize{7.8}{9.5}\selectfont\color{subtext}%
+    \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
+    \enspace{\color{ruleline}$|$}\enspace%
+    \href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}%
+    \enspace{\color{ruleline}$|$}\enspace%
+    \href{mailto:saahilbasak@gmail.com}{saahilbasak@gmail.com}%
+    \enspace{\color{ruleline}$|$}\enspace%
+    +91 90512 62211%
+  }%
+\end{minipage}
+
+\vspace{7pt}
+{\color{ruleline}\hrule height 0.5pt}
+\vspace{7pt}
+
+% ==================== SUMMARY ===============================
+
+{\fontsize{9}{13.5}\selectfont\color{bodytext}%
+Backend and systems engineer with production experience across event-driven
+architectures, applied AI integration, and high-throughput data pipelines.
+Track record of inheriting fragmented codebases, stabilizing them under load,
+and shipping production-ready systems across early-stage startups. Comfortable
+working at the intersection of product intent and systems design --- from
+real-time infrastructure to AI pipelines to frontend delivery.%
+}
+
+% ==================== EXPERIENCE ============================
+\section{Experience}
+
+% ---- Medjeex ----
+\entryhead%
+  {Software Engineer}%
+  {Medjeex Edutech Pvt Ltd\enspace\sitelink{https://medjeex.com/}{site}}%
+  {Nov 2024 – Nov 2025}%
+  {Delhi, India · Full-time}
+
+\rolecontext{Built an AI-powered edtech platform entirely from scratch --- full product, full stack, independently owned across backend and frontend.}
+
+\begin{cvitems}
+  \item Built a complete edtech platform from scratch --- full-stack across 30+
+        screens in React/Redux and a Node.js/MongoDB backend --- covering
+        authentication, test-taking engine, course delivery, results analytics,
+        and AI-assisted learning; load-tested to 1,000 concurrent users with
+        REST endpoints consistently under 180ms.
+
+  \item Architected a service-separated backend deploying independent services
+        (auth, tests, courses, AI, analytics) within AWS free-tier constraints
+        to isolate peak-load domains and prevent cross-service bottlenecks.
+
+  \item Built a live class system replacing a paid Zoom integration --- optimized
+        streaming with instructor video prioritization, teacher controls, live
+        comments, and in-class polls --- eliminating recurring third-party costs.
+
+  \item Built a custom behavioral analytics pipeline (replacing Google Analytics)
+        modeling engagement metrics --- streaks, watch time, playback speed, quiz
+        performance, AI usage --- with IndexedDB buffering and batched sync to
+        minimize API load.
+
+  \item Built a LangChain + Google AI pipeline for syllabus-scoped Q\&A, answer
+        explanations, AI-generated notes, flashcards, and interactive voice Q\&A;
+        validated model outputs against a structured test suite covering factual
+        accuracy, edge cases, and content safety boundaries.
+
+  \item Built a community discussion platform with syllabus-aware auto-tagging,
+        AI-generated first responses, threaded discussions, and a custom ranking
+        algorithm balancing recency, activity, and historical relevance.
+
+  \item Built internal admin tooling for course and test management, pricing,
+        coupons, pre-booking, and automated ingestion of offline test questions
+        from Word documents.
+\end{cvitems}
+\techline{Node.js, React, Redux, MongoDB, LangChain, Google AI, JWT, Razorpay, AWS}
+
+\rolesep
+
+% ---- Ayla Voice Chat ----
+\entryhead%
+  {Backend Engineer}%
+  {Ayla Voice Chat\enspace\sitelink{https://play.google.com/store/apps/details?id=com.aylavoice.chatapp\&hl=en_IN}{app}}%
+  {Sep 2025 – Dec 2025}%
+  {Freelance · Remote}
+
+\rolecontext{Inherited a broken production backend for a social voice app; stabilized, re-architected, and production-readied it solo within one month.}
+
+\begin{cvitems}
+  \item Took ownership of a fragmented, undocumented Node.js backend; refactored
+        and stabilized the system within one month --- re-architecting into
+        OOP-based, feature-scoped modules --- while preserving all production
+        data and behavior.
+
+  \item Rebuilt the architecture with clear separation of concerns and
+        feature-scoped modules designed for future microservice migration,
+        replacing an ad-hoc codebase with a maintainable, extensible structure.
+
+  \item Stabilized a real-time voice room system with seat-based speaking,
+        gifting, locking, and listener-only modes using an event-driven backend;
+        load-tested under simulated parallel sessions to surface and resolve
+        race conditions before production.
+
+  \item Built hierarchical monetization across a 4-tier principal hierarchy
+        (agents $\rightarrow$ managers $\rightarrow$ admins) including wallet
+        flows, commissions, salaries, moderation, bans, and governance tooling.
+
+  \item Designed reliable background job processing for rewards, event closures,
+        and settlements using Agenda with MongoDB; backed by automated end-to-end
+        tests covering edge cases and settlement correctness.
+\end{cvitems}
+\techline{Node.js, MongoDB, Event-Driven Architecture, Agenda, OAuth, AWS}
+
+\rolesep
+
+% ---- ECOWELL ----
+\entryhead%
+  {Software Engineer}%
+  {ECOWELL Health \& Beauty Pvt Ltd\enspace\sitelink{https://www.ecowellonline.com/}{site}}%
+  {Dec 2025 – Present}%
+  {Delhi, India · Full-time}
+
+\rolecontext{Led all technical systems across a multi-brand group --- web, commerce, analytics, and growth --- as the sole engineer.}
+
+\begin{cvitems}
+  \item Built a React enterprise website
+        (\href{https://jayshreeinternational.in/}{Jayshree International})
+        end-to-end using an atomic design system
+        (atoms $\rightarrow$ molecules $\rightarrow$ organisms $\rightarrow$ pages)
+        with centralized theming and data config; achieved 0.4s LCP on an
+        image-and-video-heavy page.
+
+  \item Reduced LCP from 12s to 1.7s on media-heavy Shopify storefronts through
+        lazy loading, asset optimization, and delivery strategy.
+
+  \item Led technical SEO, analytics, and growth operations across brands ---
+        Meta Pixel debugging, ad script automation (Meta, Amazon), and
+        crawlability fixes --- replacing third-party Shopify apps with in-house
+        components to eliminate recurring costs.
+
+  \item Implemented multi-platform analytics and ad-tracking (Google Analytics,
+        Microsoft Clarity, Meta Pixel) across brands, enabling data-driven
+        growth decisions.
+
+  \item Collaborated cross-functionally with designers, SEO specialists, and
+        sales teams on UX experiments, growth scripts, and campaign measurement.
+\end{cvitems}
+\techline{React, Shopify (Liquid), Google Analytics, Microsoft Clarity, Meta Pixel, Hostinger, Atomic Design}
+
+% ==================== PROJECTS ==============================
+\section{Projects}
+
+% ---- Project 1 ----
+\projecthead%
+  {High-Speed Market Data Ingestion Pipeline}%
+  {Freelance · Hedge Fund · Live NSE Futures Trading System}
+
+\caseoverview{A hedge fund's MATLAB-based trading system had no real-time market data feed --- all data was pulled manually. The goal was a production-grade, low-latency pipeline that could stream live NSE futures data into MATLAB continuously without interrupting the trading system.}
+
+\begin{cvitems}
+  \item Designed and deployed a decoupled ingestion pipeline bridging live NSE
+        futures market feeds into a MATLAB execution environment via a Python
+        WebSocket-to-TCP bridge --- keeping the trading system's interface
+        unchanged.
+
+  \item Built binary serialization (MessagePack) and auto-reconnection to ensure
+        data integrity and feed resilience under sustained throughput across
+        hundreds of symbols.
+
+  \item Implemented in-memory O(1) snapshot access for sub-millisecond reads,
+        integrated with MATLAB's parallel processing (parpool) for concurrent
+        symbol handling; validated across millions of market ticks in live
+        trading conditions with no data loss under sustained load.
+\end{cvitems}
+\techline{Python, MATLAB, WebSockets, TCP/IP, MessagePack, Parallel Computing}
+
+\projectsep
+
+% ---- Project 2 ----
+\projecthead%
+  {Curriculum Analytics \& Exam Pattern Modeling}%
+  {Ongoing · Python · Educational Data Analysis}
+
+\caseoverview{Built a data analytics system to study historical CBSE Class 12 exam patterns --- identifying topic recurrence, cognitive demand distribution (Bloom's taxonomy), and year-over-year shifts --- to inform syllabus prioritization and study strategy.}
+
+\begin{cvitems}
+  \item Built a Python-based analytics pipeline to ingest, label, and analyze
+        historical CBSE Class 12 question papers by topic, subtopic, and
+        Bloom's taxonomy level.
+
+  \item Generated heatmaps and similarity analyses to surface topic recurrence
+        patterns and cognitive demand distribution across exam years.
+
+  \item Implemented reproducible analytics using SQLite for structured querying
+        and controlled experimentation across paper sets.
+\end{cvitems}
+\techline{Python, SQLite, Pandas, Data Visualization}
+
+\projectsep
+
+% ---- Project 3 ----
+\projecthead%
+  {Multi-Level Image Segmentation using Optimised Squirrel Search Algorithm}%
+  {Final Year Research Project · MAKAUT · 2024}
+
+\caseoverview{Research project focused on improving multi-level image thresholding using heuristic optimization. Modified the Squirrel Search Algorithm (SSA) to improve convergence speed and output quality, benchmarked against baseline SSA and other established heuristics.}
+
+\begin{cvitems}
+  \item Developed a multi-level image thresholding system applying a modified SSA
+        to optimize threshold selection across multiple intensity levels.
+
+  \item Modified the Squirrel Search Algorithm to improve convergence speed and
+        PSNR compared to baseline SSA and competing heuristics, validated across
+        multiple benchmark datasets.
+
+  \item Conducted systematic comparative benchmarking across datasets to verify
+        improvement quantitatively over baseline.
+\end{cvitems}
+\techline{Python, MATLAB, Image Processing, Heuristic Optimization}
+
+% ==================== SKILLS ================================
+\section{Skills}
+
+\noindent{\fontsize{8.6}{12}\selectfont%
+\textbf{\color{bodytext}Backend \& Systems}\enspace{\color{ruleline}$|$}\enspace%
+\textcolor{bodytext}{Node.js, MongoDB, REST, Event-Driven Architecture, WebSockets, TCP/IP, AWS, Performance Optimization, Cost-Aware Architecture}\\[3pt]
+\textbf{\color{bodytext}Frontend}\enspace{\color{ruleline}$|$}\enspace%
+\textcolor{bodytext}{React, Redux, Shopify (Liquid), Atomic Design Systems}\\[3pt]
+\textbf{\color{bodytext}AI / Data}\enspace{\color{ruleline}$|$}\enspace%
+\textcolor{bodytext}{LangChain, Google AI, Analytics Pipelines, ML Experimentation, SQLite}\\[3pt]
+\textbf{\color{bodytext}Languages}\enspace{\color{ruleline}$|$}\enspace%
+\textcolor{bodytext}{JavaScript, Python, C, C++, MATLAB}\hspace{2em}%
+\textbf{\color{bodytext}Tools}\enspace{\color{ruleline}$|$}\enspace%
+\textcolor{bodytext}{Figma, Git, VS Code}\\[3pt]
+\textbf{\color{bodytext}Other}\enspace{\color{ruleline}$|$}\enspace%
+\textcolor{bodytext}{Technical SEO, Meta Ads, Core Web Vitals, Rapid Research \& Prototyping}%
+}
+
+% ==================== EDUCATION =============================
+\section{Education}
+
+\entryhead%
+  {B.Tech --- Computer Science \& Engineering\enspace{\normalfont\fontsize{8.5}{10.5}\selectfont\color{subtext}· CGPA 8.75}}%
+  {Cooch Behar Government Engineering College (MAKAUT)}%
+  {2020 – 2024}%
+  {}
+
+% ============================================================
+\end{document}

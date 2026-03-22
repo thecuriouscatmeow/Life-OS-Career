@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "document_type": "portfolio",
+    "pages": 2,
+    "version": "1.0",
+    "date": "2026-02-18"
+  },
+  "personal": {
+    "name": "Saahil Basak",
+    "title": "Backend & Systems Engineer",
+    "location": "Delhi, India",
+    "email": "saahilbasak@gmail.com",
+    "mobile": "+91 90512 62211",
+    "linkedin": "http://www.linkedin.com/in/saahilbasak",
+    "github": "https://github.com/thecuriouscatmeow",
+    "logo": "logo.png"
+  },
+  "summary": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups. Comfortable working at the intersection of product intent and systems design — from real-time infrastructure to AI pipelines to frontend delivery.",
+  "experience": [
+    {
+      "id": "medjeex",
+      "role": "Software Engineer",
+      "company": "Medjeex Edutech Pvt Ltd",
+      "url": "https://medjeex.com/",
+      "dates": "Nov 2024 – Nov 2025",
+      "location": "Delhi, India",
+      "employment_type": "Full-time",
+      "page": 1,
+      "context": "Built an AI-powered edtech platform entirely from scratch — full product, full stack, independently owned across backend and frontend.",
+      "bullets": [
+        "Built a complete edtech platform from scratch — full-stack across 30+ screens in React/Redux and a Node.js/MongoDB backend — covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning; load-tested to 1,000 concurrent users with REST endpoints consistently under 180ms.",
+        "Architected a service-separated backend deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints to isolate peak-load domains and prevent cross-service bottlenecks.",
+        "Built a live class system replacing a paid Zoom integration — optimized streaming with instructor video prioritization, teacher controls, live comments, and in-class polls — eliminating recurring third-party costs.",
+        "Built a custom behavioral analytics pipeline (replacing Google Analytics) modeling engagement metrics — streaks, watch time, playback speed, quiz performance, AI usage — with IndexedDB buffering and batched sync to minimize API load.",
+        "Built a LangChain + Google AI pipeline for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A; validated model outputs against a structured test suite covering factual accuracy, edge cases, and content safety boundaries.",
+        "Built a community discussion platform with syllabus-aware auto-tagging, AI-generated first responses, threaded discussions, and a custom ranking algorithm balancing recency, activity, and historical relevance.",
+        "Built internal admin tooling for course and test management, pricing, coupons, pre-booking, and automated ingestion of offline test questions from Word documents."
+      ],
+      "tech": ["Node.js", "React", "Redux", "MongoDB", "LangChain", "Google AI", "JWT", "Razorpay", "AWS"]
+    },
+    {
+      "id": "ayla",
+      "role": "Backend Engineer",
+      "company": "Ayla Voice Chat",
+      "url": "https://play.google.com/store/apps/details?id=com.aylavoice.chatapp&hl=en_IN",
+      "dates": "Sep 2025 – Dec 2025",
+      "location": "Remote",
+      "employment_type": "Freelance",
+      "page": 1,
+      "context": "Inherited a broken production backend for a social voice app; stabilized, re-architected, and production-readied it solo within one month.",
+      "bullets": [
+        "Took ownership of a fragmented, undocumented Node.js backend; refactored and stabilized the system within one month — re-architecting into OOP-based, feature-scoped modules — while preserving all production data and behavior.",
+        "Rebuilt the architecture with clear separation of concerns and feature-scoped modules designed for future microservice migration, replacing an ad-hoc codebase with a maintainable, extensible structure.",
+        "Stabilized a real-time voice room system with seat-based speaking, gifting, locking, and listener-only modes using an event-driven backend; load-tested under simulated parallel sessions to surface and resolve race conditions before production.",
+        "Built hierarchical monetization across a 4-tier principal hierarchy (agents → managers → admins) including wallet flows, commissions, salaries, moderation, bans, and governance tooling.",
+        "Designed reliable background job processing for rewards, event closures, and settlements using Agenda with MongoDB; backed by automated end-to-end tests covering edge cases and settlement correctness."
+      ],
+      "tech": ["Node.js", "MongoDB", "Event-Driven Architecture", "Agenda", "OAuth", "AWS"]
+    },
+    {
+      "id": "ecowell",
+      "role": "Software Engineer",
+      "company": "ECOWELL Health & Beauty Pvt Ltd",
+      "url": "https://www.ecowellonline.com/",
+      "dates": "Dec 2025 – Present",
+      "location": "Delhi, India",
+      "employment_type": "Full-time",
+      "page": 2,
+      "additional_link": {
+        "label": "Jayshree International",
+        "url": "https://jayshreeinternational.in/"
+      },
+      "context": "Led all technical systems across a multi-brand group — web, commerce, analytics, and growth — as the sole engineer.",
+      "bullets": [
+        "Built a React enterprise website (Jayshree International) end-to-end using an atomic design system (atoms → molecules → organisms → pages) with centralized theming and data config; achieved 0.4s LCP on an image-and-video-heavy page.",
+        "Reduced LCP from 12s to 1.7s on media-heavy Shopify storefronts through lazy loading, asset optimization, and delivery strategy.",
+        "Led technical SEO, analytics, and growth operations across brands — Meta Pixel debugging, ad script automation (Meta, Amazon), and crawlability fixes — replacing third-party Shopify apps with in-house components to eliminate recurring costs.",
+        "Implemented multi-platform analytics and ad-tracking (Google Analytics, Microsoft Clarity, Meta Pixel) across brands, enabling data-driven growth decisions.",
+        "Collaborated cross-functionally with designers, SEO specialists, and sales teams on UX experiments, growth scripts, and campaign measurement."
+      ],
+      "tech": ["React", "Shopify (Liquid)", "Google Analytics", "Microsoft Clarity", "Meta Pixel", "Hostinger", "Atomic Design"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "market_data_pipeline",
+      "name": "High-Speed Market Data Ingestion Pipeline",
+      "context": "Freelance · Hedge Fund · Live NSE Futures Trading System",
+      "overview": "A hedge fund's MATLAB-based trading system had no real-time market data feed — all data was pulled manually. The goal was a production-grade, low-latency pipeline that could stream live NSE futures data into MATLAB continuously without interrupting the trading system.",
+      "bullets": [
+        "Designed and deployed a decoupled ingestion pipeline bridging live NSE futures market feeds into a MATLAB execution environment via a Python WebSocket-to-TCP bridge — keeping the trading system's interface unchanged.",
+        "Built binary serialization (MessagePack) and auto-reconnection into the pipeline to ensure data integrity and feed resilience under sustained throughput across hundreds of symbols.",
+        "Implemented in-memory O(1) snapshot access for sub-millisecond reads by the trading system, integrated with MATLAB's parallel processing (parpool) for concurrent symbol handling.",
+        "Validated across millions of market ticks in live trading conditions with no data loss under sustained load."
+      ],
+      "tech": ["Python", "MATLAB", "WebSockets", "TCP/IP", "MessagePack", "Parallel Computing"]
+    },
+    {
+      "id": "curriculum_analytics",
+      "name": "Curriculum Analytics & Exam Pattern Modeling",
+      "context": "Ongoing · Python · Educational Data Analysis",
+      "overview": "Built a data analytics system to study historical CBSE Class 12 exam patterns — identifying topic recurrence, cognitive demand distribution (Bloom's taxonomy), and year-over-year shifts — to inform syllabus prioritization and study strategy.",
+      "bullets": [
+        "Built a Python-based analytics pipeline to ingest, label, and analyze historical CBSE Class 12 question papers by topic, subtopic, and Bloom's taxonomy level.",
+        "Generated heatmaps and similarity analyses to surface topic recurrence patterns and cognitive demand distribution across exam years.",
+        "Implemented reproducible analytics using SQLite for structured querying and controlled experimentation across paper sets."
+      ],
+      "tech": ["Python", "SQLite", "Pandas", "Data Visualization"]
+    },
+    {
+      "id": "ssa_research",
+      "name": "Multi-Level Image Segmentation using Optimised Squirrel Search Algorithm",
+      "context": "Final Year Research Project · MAKAUT · 2024",
+      "overview": "Research project focused on improving multi-level image thresholding using heuristic optimization. Modified the Squirrel Search Algorithm (SSA) to improve convergence speed and output quality, benchmarked against baseline SSA and other established heuristics.",
+      "bullets": [
+        "Developed a multi-level image thresholding system using heuristic optimization techniques, applying modified SSA to optimize threshold selection across multiple intensity levels.",
+        "Modified the Squirrel Search Algorithm to improve convergence speed and PSNR compared to baseline SSA and competing heuristics, validated across multiple benchmark datasets.",
+        "Conducted systematic comparative benchmarking across datasets to verify improvement over baseline — demonstrating the research output quantitatively."
+      ],
+      "tech": ["Python", "MATLAB", "Image Processing", "Heuristic Optimization"]
+    }
+  ],
+  "skills": {
+    "Backend & Systems": ["Node.js", "MongoDB", "REST APIs", "Event-Driven Architecture", "WebSockets", "TCP/IP", "AWS", "Performance Optimization", "Cost-Aware Architecture"],
+    "Frontend": ["React", "Redux", "Shopify (Liquid)", "Atomic Design Systems"],
+    "AI / Data": ["LangChain", "Google AI", "Analytics Pipelines", "ML Experimentation", "SQLite"],
+    "Languages": ["JavaScript", "Python", "C", "C++", "MATLAB"],
+    "Tools": ["Figma", "Git", "VS Code"],
+    "Other": ["Technical SEO", "Meta Ads", "Core Web Vitals", "Rapid Research & Prototyping"]
+  },
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 – 2024"
+    }
+  ]
+}

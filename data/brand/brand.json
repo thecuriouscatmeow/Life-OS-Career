@@ -1,0 +1,55 @@
+{
+  "$comment": "Personal branding constants — used as underlying layer for all resume, portfolio, and document outputs",
+  "identity": {
+    "name": "Saahil Basak",
+    "title": "Backend & Systems Engineer",
+    "location": "Delhi, India",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "links": {
+      "linkedin": "http://www.linkedin.com/in/saahilbasak",
+      "github": "https://github.com/thecuriouscatmeow"
+    }
+  },
+  "logo": {
+    "png": "data/brand/logo.png",
+    "jpg": "data/brand/logo.jpg",
+    "usage": "Top-right header on portfolio and multi-page documents; omit on single-page resume"
+  },
+  "colors": {
+    "accent": "#A85C38",
+    "accent_note": "Burnt sienna/rust — used for section headers, rules, links, bullet dashes, company names",
+    "name_black": "#1A1A1A",
+    "body_text": "#2B2B2B",
+    "subtext": "#7A7A7A",
+    "rule_line": "#DCDCDC",
+    "tech_gray": "#999999"
+  },
+  "typography": {
+    "font_family": "Lato",
+    "font_note": "Sans-serif, lining figures. Use [lining]{lato} package in LaTeX.",
+    "font_sizes": {
+      "name": "20pt",
+      "section_header": "7pt uppercase bold",
+      "role_title": "9.8pt bold",
+      "company": "8.5pt accent",
+      "dates_location": "8pt subtext",
+      "body": "9pt",
+      "tech_stack": "7.8pt techgray"
+    }
+  },
+  "layout": {
+    "paper": "a4",
+    "margins": {
+      "resume": { "top": "0.44in", "bottom": "0.10in", "left": "0.60in", "right": "0.60in" },
+      "portfolio": { "top": "0.50in", "bottom": "0.45in", "left": "0.60in", "right": "0.60in" }
+    },
+    "section_rule": "0.4pt horizontal rule, color rule_line, below every section header",
+    "bullet_style": "dash (--) in accent color, bold"
+  },
+  "voice": {
+    "summary": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups. Comfortable working at the intersection of product intent and systems design — from real-time infrastructure to AI pipelines to frontend delivery.",
+    "target_roles": ["Backend Engineer", "Full-Stack Engineer", "AI Integration Engineer", "Systems Engineer"],
+    "target_companies": ["Seed to Series B startups", "AI-first product companies", "Fintech/trading startups"]
+  }
+}

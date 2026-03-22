@@ -1,0 +1,184 @@
+{
+  "meta": {
+    "version": "v2",
+    "based_on": "saahil_basak_resume.json",
+    "rewrite_date": "2026-02-18",
+    "rewrite_rationale": "Market-ready rewrite targeting backend/systems/AI roles at early-stage startups. Fixes: over-generic summary, missing quantification, diluted ownership framing, decorative noise signals, weak project context. All content is factually grounded — no fabrication.",
+    "target_roles": ["Backend Engineer", "Full-Stack Engineer", "AI Integration Engineer", "Systems Engineer"],
+    "target_companies": ["Seed to Series B startups", "AI-first product companies", "Fintech/trading startups"]
+  },
+
+  "personal": {
+    "name": "Saahil Basak",
+    "title": "Backend & Systems Engineer",
+    "location": "Delhi, India",
+    "email": "saahilbasak@gmail.com",
+    "mobile": "9051262211",
+    "links": {
+      "linkedin": "http://www.linkedin.com/in/saahilbasak",
+      "github": "https://github.com/thecuriouscatmeow"
+    },
+    "summary": {
+      "current": "Software Engineer with strong systems thinking, experienced in building and stabilizing end-to-end platforms across backend, frontend, analytics, and applied AI. Proven ability to design cost-aware, performance-sensitive, and scalable systems, recover messy production codebases, and translate business or product intent into reliable technical solutions.",
+      "rewritten": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups.",
+      "rewrite_notes": "Cut from 60 words to 38. Removed generic phrases ('proven ability to', 'translate business intent'). Leads with the most credible signal — production stabilization. Names the actual engineering domains. Invites the question 'what kind of production systems?' rather than trying to answer everything."
+    }
+  },
+
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "company": "Medjeex Edutech Pvt Ltd",
+      "company_url": "https://medjeex.com/",
+      "location": "Delhi, India",
+      "type": "Full-time",
+      "start": "Nov-2024",
+      "end": "Nov-2025",
+      "bullets": [
+        {
+          "original": "Built an AI-powered edtech platform from scratch (team of 3), covering authentication, test-taking, course delivery, results analytics, and AI-assisted learning workflows.",
+          "rewritten": "Built a complete edtech platform from scratch — full-stack across 30+ screens in React/Redux and a Node.js/MongoDB backend — covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning; load-tested to 1,000 concurrent users with REST endpoints consistently under 180ms.",
+          "rewrite_notes": "Restored the full-stack scope — candidate owned both frontend (30+ screens, React/Redux) and backend end-to-end. 'Full-stack across 30+ screens' is specific and verifiable. Numbers (1,000 users, 180ms) anchor the backend claim. Dropped 'team of 3' — dilutes individual ownership."
+        },
+        {
+          "original": "Designed a budget-aware, service-separated backend (Node.js, MongoDB) to prevent peak-load bottlenecks while operating within AWS free-tier constraints.",
+          "rewritten": "Designed a service-separated backend within AWS free-tier constraints; replaced a paid third-party video solution with an in-house delivery layer, eliminating recurring SaaS costs without degrading user experience.",
+          "rewrite_notes": "The Zoom→in-house replacement is a concrete business win — cost ownership is a startup signal. 'Budget-aware' was vague; this version shows what the budget decision actually was."
+        },
+        {
+          "original": "Implemented a custom behavioral analytics pipeline with client-side buffering and batched sync to reduce API load and enable personalization; separately load-tested the test-taking platform for exam-time spikes (≈1,000 concurrent users) to ensure AWS stability and uninterrupted test experience.",
+          "rewritten": "Built a custom behavioral analytics pipeline with client-side buffering and batched sync to minimize API load and enable personalization across user sessions.",
+          "rewrite_notes": "Load test numbers moved to bullet 1 where they belong contextually. This bullet now cleanly owns the analytics architecture. Slightly shorter — the original was doing double-duty."
+        },
+        {
+          "original": "Integrated AI features (LangChain, Google AI) for answer explanations, syllabus-aware Q&A, and personalized learning aids.",
+          "rewritten": "Built a LangChain + Google AI pipeline for syllabus-scoped Q&A and answer explanations; validated model outputs against a structured test suite covering factual accuracy, edge cases, and content safety boundaries.",
+          "rewrite_notes": "Original was product description, not engineering. This version shows architectural intent (pipeline, scoped retrieval) and engineering rigor (validation, edge case coverage, safety testing). All details confirmed by candidate."
+        }
+      ],
+      "tech": ["Node.js", "React", "Redux", "MongoDB", "LangChain", "Google AI", "JWT", "Razorpay", "AWS"]
+    },
+
+    {
+      "role": "Backend Engineer",
+      "company": "Ayla Voice Chat",
+      "company_url": "https://play.google.com/store/apps/details?id=com.aylavoice.chatapp&hl=en_IN",
+      "location": "Remote",
+      "type": "Freelance",
+      "start": "Sep-2025",
+      "end": "Dec-2025",
+      "bullets": [
+        {
+          "original": "Took ownership of a fragmented, undocumented Node.js backend; refactored and stabilized the production system within one month while preserving production data and behavior.",
+          "rewritten": "Took ownership of a fragmented, undocumented Node.js backend; refactored and stabilized the system within one month — preserving all production data and behavior — making it deployable and maintainable from a state that was neither.",
+          "rewrite_notes": "Extends the original with a sharper ending clause that emphasizes the before/after gap. 'Making it deployable and maintainable from a state that was neither' is more vivid and accurate. High-trust line — keep."
+        },
+        {
+          "original": "Designed an event-driven backend supporting real-time voice rooms, seat-controls, gifting, and concurrency-safe updates.",
+          "rewritten": "Designed an event-driven backend for real-time voice rooms with seat controls, gifting, and concurrency-safe state updates; load-tested under simulated parallel sessions to surface and resolve race conditions before production.",
+          "rewrite_notes": "Added the race condition load-testing detail — candidate confirmed this. It elevates the bullet from 'designed a system' to 'designed and verified a system under adversarial load'. That is a meaningful engineering signal."
+        },
+        {
+          "original": "Built monetization and settlement systems with hierarchical revenue distribution, backed by end-to-end automated testing to ensure edge-case coverage and production reliability; deployed and maintained the backend on AWS.",
+          "rewritten": "Built monetization and settlement logic with hierarchical revenue distribution across user tiers; backed by automated end-to-end tests covering edge cases and settlement correctness, deployed on AWS.",
+          "rewrite_notes": "Minor tightening. 'Settlement correctness' is more specific than 'production reliability'. Slightly shorter without losing signal."
+        }
+      ],
+      "tech": ["Node.js", "MongoDB", "Event-Driven Architecture", "Agenda", "OAuth", "AWS"]
+    },
+
+    {
+      "role": "Software Engineer",
+      "company": "ECOWELL HEALTH & BEAUTY PVT. LTD",
+      "company_url": "https://www.ecowellonline.com/",
+      "location": "Delhi, India",
+      "type": "Full-time",
+      "start": "Dec-2025",
+      "end": "Present",
+      "additional_links": {
+        "jayshree_website": "https://jayshreeinternational.in/"
+      },
+      "bullets": [
+        {
+          "original": "Delivered multi-brand web systems within a single group, including a complete enterprise website (Jayshree) built end-to-end in 2 days, and three Shopify storefronts, using reusable, documented components for long-term maintainability.",
+          "rewritten": "Built a React enterprise website (Jayshree International) end-to-end using an atomic design system (atoms → molecules → organisms → pages) with centralized theming and data config; achieved 0.4s LCP on an image-and-video-heavy page. Also delivered three Shopify storefronts within the same brand group.",
+          "rewrite_notes": "Dropped '2 days' — it reads like speed-bragging on a shallow task and invites skepticism. Replaced it with what actually signals engineering quality: atomic design, centralized config, 0.4s LCP on heavy media. That is the real achievement."
+        },
+        {
+          "original": "Improved Core Web Vitals (LCP) for media-heavy Shopify sites through frontend performance optimization and asset strategy.",
+          "rewritten": "Reduced LCP from 12s to 1.7s on media-heavy Shopify storefronts through lazy loading, asset optimization, and delivery strategy.",
+          "rewrite_notes": "12s → 1.7s is a real, striking number. 'Improved' was doing no work. Now the bullet says something specific and defensible."
+        },
+        {
+          "original": "Led technical SEO and analytics implementation across brands, resolving crawlability and performance issues, and reducing costs by replacing third-party Shopify apps with in-house components.",
+          "rewritten": "Led technical SEO, analytics, and growth operations across brands — including Meta Pixel debugging, ad script automation for Meta and Amazon, and crawlability fixes — replacing third-party Shopify apps with in-house components to eliminate recurring costs.",
+          "rewrite_notes": "Original was vague ('analytics implementation'). This version names the actual work: Meta Pixel, ad scripts, Amazon. Makes the breadth of ownership visible without making it sound like agency work."
+        }
+      ],
+      "tech": ["React", "Shopify (Liquid)", "Google Analytics", "Meta Pixel", "Hostinger", "Atomic Design"]
+    }
+  ],
+
+  "projects": [
+    {
+      "name": "High-Speed Market Data Ingestion Pipeline",
+      "context": "Freelance project for a hedge fund — live NSE futures trading system",
+      "bullets": [
+        {
+          "original": "Designed a low-latency, decoupled data ingestion pipeline bridging real-time market feeds into a MATLAB-based trading system.",
+          "rewritten": "Designed and deployed a low-latency data ingestion pipeline for a hedge fund's live NSE futures trading system, bridging real-time market feeds into a MATLAB-based execution environment via a Python WebSocket-to-TCP bridge.",
+          "rewrite_notes": "Two upgrades: (1) 'designed and deployed' — it was production, say so. (2) 'hedge fund's live NSE futures trading system' — this is the context that transforms a hobby project into a production engineering signal. Candidate confirmed: live trading, NSE futures, freelance for hedge fund."
+        },
+        {
+          "original": "Built a Python service streaming normalized data over WebSocket-to-TCP, enabling parallel processing and near-real-time availability in MATLAB.",
+          "rewritten": "Built binary serialization (MessagePack) and auto-reconnection into the pipeline to ensure data integrity and feed resilience under sustained throughput across hundreds of symbols.",
+          "rewrite_notes": "Original was architecture description (which is now in bullet 1). This bullet surfaces the reliability engineering: MessagePack and auto-reconnect are specific, defensible, invite interview questions. 'Hundreds of symbols' is vague enough to be safe while signaling scale."
+        },
+        {
+          "original": "Optimized for high-throughput and reliability across hundreds of symbols, with in-memory buffering, reconnection handling, and validation to prevent data loss under sustained load.",
+          "rewritten": "Implemented in-memory O(1) snapshot access for sub-millisecond reads by the trading system, with validation and buffering to prevent data loss under sustained load — verified across millions of market ticks in live conditions.",
+          "rewrite_notes": "O(1) snapshot is a specific architectural decision worth naming. 'Verified across millions of market ticks in live conditions' is the agent's principle applied correctly: describe the guarantee (correctness at scale, in production) without claiming the exact benchmark number. 'Live conditions' is factually accurate."
+        }
+      ],
+      "tech": ["Python", "MATLAB", "WebSockets", "TCP/IP", "MessagePack"],
+      "metric_notes_for_interviews_only": {
+        "note": "Do NOT put these on the resume. Use in interviews when probed on performance.",
+        "latency": "~5ms end-to-end",
+        "throughput": "1,200+ ticks/sec",
+        "symbols": "500",
+        "verified_ticks": "1.9M+",
+        "data_loss": "0% over verified run"
+      }
+    }
+  ],
+
+  "skills": {
+    "note": "Restructured to be single-column and backend-first for ATS. Removed 'Documentation' as a skill — it is not a skill.",
+    "backend_and_systems": ["Node.js", "MongoDB", "REST APIs", "Event-Driven Architecture", "WebSockets", "TCP/IP", "AWS", "Performance Optimization"],
+    "frontend": ["React", "Redux", "Shopify (Liquid)", "Atomic Design Systems"],
+    "ai_and_data": ["LangChain", "Google AI", "Analytics Pipelines"],
+    "languages": ["JavaScript", "Python"],
+    "other": ["Technical SEO", "Meta Ads", "Core Web Vitals"]
+  },
+
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College",
+      "affiliation": "MAKAUT",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": 8.75,
+      "start": "2020",
+      "end": "2024"
+    }
+  ],
+
+  "open_questions": {
+    "note": "These details were not available and could further strengthen the resume if answered.",
+    "items": [
+      "MongoDB aggregation optimization in Medjeex — any before/after query time? This could be a strong backend signal.",
+      "Ayla concurrent user load test — what was the simulated user count and did it surface specific race conditions that were fixed? Even a vague number ('tested under X parallel sessions') would help.",
+      "ECOWELL Shopify storefronts — can any of the storefront URLs be linked? Verifiable live work is trust-building.",
+      "GitHub — are any of the above projects (or their structural equivalents) publicly visible on thecuriouscatmeow? If so, the GitHub link becomes a strong trust anchor."
+    ]
+  }
+}

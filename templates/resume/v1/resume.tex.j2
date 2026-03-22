@@ -1,0 +1,191 @@
+% ============================================================
+%  Resume Template — v1 (Saahil Basak design system)
+%  Jinja2 delimiters: see meta.json — vars, blocks, comments (LaTeX-safe)
+%  Compile: pdflatex resume.tex
+%  DO NOT edit layout/design here — increment version instead.
+%  To update content only: edit source data and re-render.
+% ============================================================
+
+\documentclass[9pt, a4paper]{extarticle}
+
+% --- Encoding & Font ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining]{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% --- Page Layout ---
+\usepackage[top=0.44in, bottom=0.10in, left=0.60in, right=0.60in]{geometry}
+
+% --- Color ---
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{A85C38}
+\definecolor{bodytext}{HTML}{2B2B2B}
+\definecolor{subtext}{HTML}{7A7A7A}
+\definecolor{ruleline}{HTML}{DCDCDC}
+\definecolor{techgray}{HTML}{999999}
+
+% --- Graphics ---
+\usepackage{graphicx}
+
+% --- Section Formatting ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\fontsize{7}{8.5}\selectfont\bfseries\color{accent}}
+  {}{0em}{\MakeUppercase}
+  [\vspace{2.5pt}{\color{ruleline}\hrule height 0.4pt}\vspace{0pt}]
+\titlespacing*{\section}{0pt}{8pt}{4.5pt}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.05em,
+  itemsep=1.6pt,
+  parsep=0pt,
+  topsep=3pt,
+  partopsep=0pt,
+  label={\small\textcolor{accent}{\textbf{--}}}
+}
+
+% --- Tables ---
+\usepackage{tabularx}
+\usepackage{array}
+
+% --- Hyperlinks ---
+\usepackage[hidelinks, colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+% --- Misc ---
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ============================================================
+%  CUSTOM COMMANDS — do not modify, change template version instead
+% ============================================================
+
+\newcommand{\entryhead}[4]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1} &
+    {\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
+    {\fontsize{8.5}{10.5}\selectfont\color{accent}#2} &
+    {\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}
+  \end{tabularx}%
+  \vspace{0.5pt}%
+}
+
+\newcommand{\projecthead}[2]{%
+  \noindent
+  {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
+  {\fontsize{8.2}{10}\selectfont\itshape\color{subtext}#2}%
+  \vspace{0.5pt}%
+}
+
+\newcommand{\techline}[1]{%
+  \vspace{2.5pt}%
+  {\fontsize{7.6}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}\par%
+}
+
+\newcommand{\rolesep}{\vspace{6.5pt}}
+
+\newcommand{\sitelink}[2]{\href{#1}{\fontsize{7}{8.5}\selectfont\color{subtext}[#2]}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ==================== HEADER ================================
+
+\noindent
+\begin{minipage}[c]{0.095\textwidth}
+  \includegraphics[width=1.25cm]{(((header.logo_path)))}
+\end{minipage}%
+\hspace{0.01\textwidth}%
+\begin{minipage}[c]{0.895\textwidth}
+  \raggedright
+  {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}(((header.name)))}%
+  \hfill%
+  {\fontsize{8}{9.5}\selectfont\color{subtext}(((header.location)))}\\[2pt]
+  {\fontsize{9.2}{11}\selectfont\color{accent}(((header.title)))}\\[4pt]
+  {\fontsize{7.8}{9.5}\selectfont\color{subtext}%
+    \href{(((header.linkedin_url)))}{(((header.linkedin_display)))}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{(((header.github_url)))}{(((header.github_display)))}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{mailto:(((header.email)))}{(((header.email)))}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    (((header.phone)))%
+  }%
+\end{minipage}
+
+\vspace{6pt}
+{\color{ruleline}\hrule height 0.5pt}
+\vspace{6.5pt}
+
+% ==================== SUMMARY ===============================
+
+{\fontsize{9}{13}\selectfont\color{bodytext}(((header.summary)))}
+
+% ==================== EXPERIENCE ============================
+\section{Experience}
+
+((* for job in experience *))
+\entryhead%
+  {(((job.role)))}%
+  {(((job.company)))((* if job.company_url *))%
+\enspace\sitelink{(((job.company_url)))}{(((job.company_link_label or 'site')))}((* endif *))}%
+  {(((job.dates)))}%
+  {(((job.location)))((* if job.employment_type *)) · (((job.employment_type)))((* endif *))}
+
+\begin{itemize}
+((* for bullet in job.bullets *))
+  \item (((bullet)))
+((* endfor *))
+\end{itemize}
+\techline{(((job.tech | join(', '))))}
+((* if not loop.last *))\rolesep((* endif *))
+((* endfor *))
+
+% ==================== PROJECTS ==============================
+((* if projects *))\section{Projects}
+
+((* for project in projects *))
+\projecthead%
+  {(((project.name)))}%
+  {(((project.context)))}
+
+\begin{itemize}
+((* for bullet in project.bullets *))
+  \item (((bullet)))
+((* endfor *))
+\end{itemize}
+\techline{(((project.tech | join(', '))))}
+((* if not loop.last *))\vspace{5pt}((* endif *))
+((* endfor *))
+((* endif *))
+
+% ==================== SKILLS ================================
+\section{Skills}
+
+\noindent{\fontsize{8.6}{12}\selectfont%
+((* for category, items in skills.items() *))
+\textbf{\color{bodytext}(((category)))}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{(((items | join(', '))))}((* if not loop.last *))\\[3pt]
+((* endif *))
+((* endfor *))%
+}
+
+% ==================== EDUCATION =============================
+\section{Education}
+
+((* for edu in education *))
+\noindent{\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}(((edu.degree)))}%
+((* if edu.cgpa *))%
+\enspace{\normalfont\fontsize{8.5}{10.5}\selectfont\color{subtext}· CGPA (((edu.cgpa)))}((* endif *))%
+\hfill{\fontsize{8}{9.5}\selectfont\color{subtext}(((edu.institution_short | default(edu.institution)))) · (((edu.years)))}
+((* endfor *))
+
+% ============================================================
+\end{document}

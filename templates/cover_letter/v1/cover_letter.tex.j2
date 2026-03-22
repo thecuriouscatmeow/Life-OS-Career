@@ -1,0 +1,140 @@
+% ============================================================
+%  Cover Letter Template — v1 (Saahil Basak design system)
+%  Jinja2 delimiters: (((var))) for variables, ((* block *)) for logic
+%  Compile: pdflatex cover_letter.tex
+%  DO NOT edit layout/design here — increment version instead.
+% ============================================================
+
+\documentclass[10pt, a4paper]{extarticle}
+
+% --- Encoding & Font ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining]{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% --- Page Layout ---
+\usepackage[top=0.55in, bottom=0.55in, left=0.70in, right=0.70in]{geometry}
+
+% --- Color ---
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{A85C38}
+\definecolor{bodytext}{HTML}{2B2B2B}
+\definecolor{subtext}{HTML}{7A7A7A}
+\definecolor{ruleline}{HTML}{DCDCDC}
+
+% --- Graphics ---
+\usepackage{graphicx}
+
+% --- Tables ---
+\usepackage{tabularx}
+\usepackage{array}
+
+% --- Hyperlinks ---
+\usepackage[hidelinks, colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+% --- Misc ---
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{8pt}
+\color{bodytext}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ==================== HEADER ================================
+
+\noindent
+\begin{minipage}[c]{0.095\textwidth}
+  \includegraphics[width=1.25cm]{(((header.logo_path)))}
+\end{minipage}%
+\hspace{0.01\textwidth}%
+\begin{minipage}[c]{0.895\textwidth}
+  \raggedright
+  {\fontsize{22}{26}\selectfont\bfseries\color{nameblack}(((header.name)))}%
+  \hfill%
+  {\fontsize{8}{9.5}\selectfont\color{subtext}(((header.location)))}\\[2pt]
+  {\fontsize{9.2}{11}\selectfont\color{accent}(((header.title)))}\\[4pt]
+  {\fontsize{7.8}{9.5}\selectfont\color{subtext}%
+    \href{(((header.linkedin_url)))}{(((header.linkedin_display)))}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{(((header.github_url)))}{(((header.github_display)))}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{mailto:(((header.email)))}{(((header.email)))}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    (((header.phone)))%
+  }%
+\end{minipage}
+
+\vspace{5pt}
+{\color{ruleline}\hrule height 0.5pt}
+\vspace{14pt}
+
+% ==================== DATE & RECIPIENT ======================
+
+\noindent
+{\fontsize{9}{11}\selectfont\color{subtext}(((date)))}
+
+\vspace{8pt}
+
+((* if recipient.name *))
+\noindent
+{\fontsize{9.5}{12}\selectfont\color{bodytext}%
+(((recipient.name)))\\
+((* if recipient.title *))(((recipient.title)))\\((* endif *))
+(((recipient.company)))%
+}
+((* else *))
+\noindent
+{\fontsize{9.5}{12}\selectfont\color{bodytext}%
+Hiring Team\\
+(((recipient.company)))%
+}
+((* endif *))
+
+\vspace{4pt}
+
+% ==================== SUBJECT LINE ==========================
+
+\noindent
+{\fontsize{9.5}{12}\selectfont\bfseries\color{accent}Re: (((subject)))}
+
+\vspace{6pt}
+{\color{ruleline}\hrule height 0.3pt}
+\vspace{10pt}
+
+% ==================== SALUTATION ============================
+
+\noindent
+{\fontsize{10}{14}\selectfont\color{bodytext}%
+((* if recipient.name *))Dear (((recipient.name))),((* else *))Dear Hiring Team,((* endif *))%
+}
+
+\vspace{4pt}
+
+% ==================== BODY ==================================
+
+((* for paragraph in body_paragraphs *))
+\noindent
+{\fontsize{10}{15}\selectfont\color{bodytext}(((paragraph)))}
+
+((* endfor *))
+
+% ==================== CLOSING ===============================
+
+\vspace{2pt}
+
+\noindent
+{\fontsize{10}{14}\selectfont\color{bodytext}(((closing | default('Sincerely,')))}
+
+\vspace{18pt}
+
+\noindent
+{\fontsize{10.5}{13}\selectfont\bfseries\color{nameblack}(((header.name)))}\\
+{\fontsize{8.5}{11}\selectfont\color{accent}(((header.title)))}
+
+% ============================================================
+\end{document}

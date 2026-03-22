@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "portfolio.schema.json",
+  "title": "Portfolio",
+  "description": "A portfolio variant: experience showcase + standalone project highlights, Next.js-compatible",
+  "type": "object",
+  "required": ["id", "name", "persona", "generated_at", "header", "experience", "projects", "skills", "education"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Variant name (folder-safe slug)"
+    },
+    "persona": {
+      "type": "string",
+      "description": "Persona used for selection"
+    },
+    "generated_at": {
+      "type": "string",
+      "description": "ISO 8601 generation timestamp"
+    },
+    "header": {
+      "type": "object",
+      "required": ["name", "title", "email"],
+      "properties": {
+        "name":             { "type": "string" },
+        "title":            { "type": "string" },
+        "email":            { "type": "string" },
+        "phone":            { "type": "string" },
+        "location":         { "type": "string" },
+        "linkedin_url":     { "type": "string" },
+        "linkedin_display": { "type": "string" },
+        "github_url":       { "type": "string" },
+        "github_display":   { "type": "string" },
+        "logo_path":        { "type": "string" },
+        "summary":          { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "company", "bullets"],
+        "properties": {
+          "role":              { "type": "string" },
+          "company":          { "type": "string" },
+          "company_url":      { "type": ["string", "null"] },
+          "dates":            { "type": "string" },
+          "location":         { "type": "string" },
+          "employment_type":  { "type": "string" },
+          "context":          { "type": "string", "description": "Italic narrative context line shown above bullets" },
+          "bullets":          { "type": "array", "items": { "type": "string" } },
+          "tech":             { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "bullets"],
+        "properties": {
+          "id":        { "type": "string" },
+          "name":      { "type": "string" },
+          "context":   { "type": "string", "description": "Brief one-line label (e.g. 'Freelance · Hedge Fund')" },
+          "overview":  { "type": "string", "description": "Narrative paragraph before bullets" },
+          "bullets":   { "type": "array", "items": { "type": "string" } },
+          "tech":      { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "skills": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "description": "Category label → ordered list of skill display names"
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["institution", "degree"],
+        "properties": {
+          "institution": { "type": "string" },
+          "degree":      { "type": "string" },
+          "cgpa":        { "type": "string" },
+          "years":       { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "achievement_count":    { "type": "integer" },
+        "generation_timestamp": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

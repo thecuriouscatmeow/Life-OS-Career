@@ -1,0 +1,22 @@
+{
+  "version": "v1",
+  "type": "cover_letter",
+  "created": "2026-03-09",
+  "description": "Single-page cover letter. Same header, colors, and font as resume/portfolio. Subject line in accent color.",
+  "jinja2_delimiters": {
+    "variable": ["(((", ")))"],
+    "block": ["((*", "*))"],
+    "comment": ["((#", "#))"]
+  },
+  "required_data_keys": [
+    "header.name", "header.title", "header.location", "header.email",
+    "header.phone", "header.linkedin_url", "header.linkedin_display",
+    "header.github_url", "header.github_display", "header.logo_path",
+    "date", "recipient.company", "subject", "body_paragraphs"
+  ],
+  "optional_data_keys": [
+    "recipient.name", "recipient.title", "closing"
+  ],
+  "logo_required": true,
+  "pages": 1
+}

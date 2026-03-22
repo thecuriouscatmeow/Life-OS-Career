@@ -1,0 +1,214 @@
+% ============================================================
+%  Portfolio Template — v1 (Saahil Basak design system)
+%  Jinja2 delimiters: see meta.json — vars, blocks, comments (LaTeX-safe)
+%  Compile: pdflatex portfolio.tex
+%  DO NOT edit layout/design here — increment version instead.
+%  To update content only: edit source data and re-render.
+% ============================================================
+
+\documentclass[9pt, a4paper]{extarticle}
+
+% ---------- Encoding ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ---------- Font: Lato ----------
+\usepackage{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% ---------- Layout ----------
+\usepackage[top=0.50in, bottom=0.45in, left=0.60in, right=0.60in]{geometry}
+
+% ---------- Colour ----------
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{A85C38}
+\definecolor{bodytext}{HTML}{2B2B2B}
+\definecolor{subtext}{HTML}{7A7A7A}
+\definecolor{ruleline}{HTML}{DCDCDC}
+\definecolor{techgray}{HTML}{999999}
+
+% ---------- Packages ----------
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+% ---------- Misc ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\color{bodytext}
+
+% ---------- Section style ----------
+\titleformat{\section}
+  {\fontsize{7}{8.5}\selectfont\bfseries\color{accent}\MakeUppercase}
+  {}{0em}{}
+  [\vspace{2pt}{\color{ruleline}\hrule height 0.4pt}\vspace{0pt}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+% ---------- Bullet style ----------
+\newlist{cvitems}{itemize}{1}
+\setlist[cvitems]{
+  label      = {\small\textcolor{accent}{\textbf{--}}},
+  leftmargin = 1.1em,
+  itemsep    = 2pt,
+  topsep     = 3.5pt,
+  parsep     = 0pt,
+  partopsep  = 0pt
+}
+
+% ============================================================
+%  COMMANDS — do not modify, change template version instead
+% ============================================================
+
+\newcommand{\entryhead}[4]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1} &
+    {\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
+    {\fontsize{8.5}{10.5}\selectfont\color{accent}#2} &
+    {\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}
+  \end{tabularx}%
+  \vspace{0.5pt}%
+}
+
+\newcommand{\projecthead}[2]{%
+  \noindent
+  {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
+  {\fontsize{8.2}{10}\selectfont\itshape\color{subtext}#2}%
+  \vspace{1pt}%
+}
+
+\newcommand{\techline}[1]{%
+  \vspace{3pt}%
+  {\fontsize{7.6}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}%
+}
+
+\newcommand{\rolesep}{\vspace{8pt}}
+
+\newcommand{\sitelink}[2]{%
+  \href{#1}{\fontsize{7}{8.5}\selectfont\color{subtext}[#2]}%
+}
+
+\newcommand{\rolecontext}[1]{%
+  \vspace{2pt}%
+  {\fontsize{8.5}{11}\selectfont\itshape\color{subtext}#1}%
+  \vspace{2pt}%
+}
+
+\newcommand{\caseoverview}[1]{%
+  \vspace{3pt}%
+  {\fontsize{9}{13}\selectfont\color{bodytext}#1}%
+  \vspace{3pt}%
+}
+
+\newcommand{\projectsep}{\vspace{9pt}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ==================== HEADER ================================
+
+\noindent
+\begin{minipage}[c]{0.095\textwidth}
+  \includegraphics[width=1.25cm]{(((header.logo_path)))}
+\end{minipage}%
+\hspace{0.012\textwidth}%
+\begin{minipage}[c]{0.893\textwidth}
+  \raggedright
+  {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}(((header.name)))}%
+  \hfill%
+  {\fontsize{8}{9.5}\selectfont\color{subtext}(((header.location)))}\\[2.5pt]
+  {\fontsize{9.5}{11.5}\selectfont\color{accent}(((header.title)))}\\[5pt]
+  {\fontsize{7.8}{9.5}\selectfont\color{subtext}%
+    \href{(((header.linkedin_url)))}{(((header.linkedin_display)))}%
+    \enspace{\color{ruleline}$|$}\enspace%
+    \href{(((header.github_url)))}{(((header.github_display)))}%
+    \enspace{\color{ruleline}$|$}\enspace%
+    \href{mailto:(((header.email)))}{(((header.email)))}%
+    \enspace{\color{ruleline}$|$}\enspace%
+    (((header.phone)))%
+  }%
+\end{minipage}
+
+\vspace{7pt}
+{\color{ruleline}\hrule height 0.5pt}
+\vspace{7pt}
+
+% ==================== SUMMARY ===============================
+
+{\fontsize{9}{13.5}\selectfont\color{bodytext}(((header.summary)))}
+
+% ==================== EXPERIENCE ============================
+\section{Experience}
+
+((* for job in experience *))
+\entryhead%
+  {(((job.role)))}%
+  {(((job.company)))((* if job.company_url *))%
+\enspace\sitelink{(((job.company_url)))}{(((job.company_link_label or 'site')))}((* endif *))((* if job.additional_link *))%
+\enspace\sitelink{(((job.additional_link.url)))}{(((job.additional_link.label)))}((* endif *))}%
+  {(((job.dates)))}%
+  {(((job.location)))((* if job.employment_type *)) · (((job.employment_type)))((* endif *))}
+
+((* if job.context *))\rolecontext{(((job.context)))}((* endif *))
+
+\begin{cvitems}
+((* for bullet in job.bullets *))
+  \item (((bullet)))
+((* endfor *))
+\end{cvitems}
+\techline{(((job.tech | join(', '))))}
+((* if not loop.last *))\rolesep((* endif *))
+((* endfor *))
+
+% ==================== PROJECTS ==============================
+((* if projects *))\section{Projects}
+
+((* for project in projects *))
+\projecthead%
+  {(((project.name)))}%
+  {(((project.context)))}
+
+((* if project.overview *))\caseoverview{(((project.overview)))}((* endif *))
+
+\begin{cvitems}
+((* for bullet in project.bullets *))
+  \item (((bullet)))
+((* endfor *))
+\end{cvitems}
+\techline{(((project.tech | join(', '))))}
+((* if not loop.last *))\projectsep((* endif *))
+((* endfor *))
+((* endif *))
+
+% ==================== SKILLS ================================
+\section{Skills}
+
+\noindent{\fontsize{8.6}{12}\selectfont%
+((* for category, items in skills.items() *))
+\textbf{\color{bodytext}(((category)))}\enspace{\color{ruleline}$|$}\enspace%
+\textcolor{bodytext}{(((items | join(', '))))}((* if not loop.last *))\\[3pt]
+((* endif *))
+((* endfor *))%
+}
+
+% ==================== EDUCATION =============================
+\section{Education}
+
+((* for edu in education *))
+\entryhead%
+  {(((edu.degree)))((* if edu.cgpa *))%
+\enspace{\normalfont\fontsize{8.5}{10.5}\selectfont\color{subtext}· CGPA (((edu.cgpa)))}((* endif *))}%
+  {(((edu.institution)))}%
+  {(((edu.years)))}%
+  {}
+((* endfor *))
+
+% ============================================================
+\end{document}

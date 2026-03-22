@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crm_contact.schema.json",
+  "title": "CRM Contact",
+  "description": "A networking contact with interaction history and follow-up schedule",
+  "type": "object",
+  "required": ["id", "name", "relationship_type"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier"
+    },
+    "notion_page_id": {
+      "type": "string",
+      "description": "Corresponding Notion page ID (authoritative store)"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Full name of the contact"
+    },
+    "company": {
+      "type": "string",
+      "description": "Current company or organization"
+    },
+    "role": {
+      "type": "string",
+      "description": "Contact's role or title"
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Contact email address"
+    },
+    "linkedin_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "LinkedIn profile URL"
+    },
+    "relationship_type": {
+      "type": "string",
+      "enum": ["recruiter", "hiring_manager", "peer", "mentor", "referral"],
+      "description": "How this contact relates to the job search"
+    },
+    "interaction_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["date", "type"],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date of the interaction (ISO 8601)"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["message", "email", "call", "meeting", "referral", "note"],
+            "description": "Interaction channel or type"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Summary of the interaction"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "Chronological log of interactions"
+    },
+    "follow_up_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Next scheduled follow-up date (ISO 8601)"
+    },
+    "linked_job_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      },
+      "description": "Job tracking IDs this contact is linked to"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Free-form notes about the contact"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Record creation timestamp"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last update timestamp"
+    }
+  },
+  "additionalProperties": false
+}
