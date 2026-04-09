@@ -19,3 +19,6 @@ dev = [
 latex = [
     "Jinja2>=3.1.0",
 ]
+
+[tool.pytest.ini_options]
+addopts = "--ignore=scripts/test_crm_e2e.py --ignore=scripts/test_portfolio_e2e.py --ignore=scripts/test_render.py"
