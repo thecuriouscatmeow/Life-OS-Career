@@ -76,7 +76,7 @@ CREATE TABLE IF NOT EXISTS job_tracking (
 );
 
 CREATE INDEX IF NOT EXISTS idx_jobs_status ON job_tracking(status);
-CREATE INDEX IF NOT EXISTS idx_jobs_company ON job_tracking(company);
+CREATE INDEX IF NOT EXISTS idx_jobs_company_id ON job_tracking(company_id);
 
 -- Job-Tag junction table
 CREATE TABLE IF NOT EXISTS job_tags (
@@ -108,7 +108,7 @@ CREATE TABLE IF NOT EXISTS crm_contacts (
     id TEXT PRIMARY KEY,  -- UUID
     notion_page_id TEXT UNIQUE,
     name TEXT NOT NULL,
-    company TEXT,
+    company_id TEXT REFERENCES companies(id),
     role TEXT,
     email TEXT,
     linkedin_url TEXT,
@@ -132,6 +132,25 @@ CREATE TABLE IF NOT EXISTS personas (
     name TEXT PRIMARY KEY,  -- e.g. "default", "ml-engineer"
     display_name TEXT NOT NULL,
     description TEXT,
+    header_json TEXT,       -- JSON object: name, title, email, phone, location, links, summary
+    education_json TEXT,    -- JSON array
+    priority_tags TEXT,     -- JSON array
+    tag_weights TEXT,       -- JSON object
+    min_impact_score INTEGER DEFAULT 5,
+    max_achievements INTEGER DEFAULT 15,
+    updated_at TEXT
+);
+
+-- Sync metadata (track last sync times)
+CREATE TABLE IF NOT EXISTS sync_metadata (
+    table_name TEXT PRIMARY KEY,
+    last_sync_at TEXT,
+    record_count INTEGER,
+    checksum TEXT
+);
+ksum TEXT
+);
+ription TEXT,
     header_json TEXT,       -- JSON object: name, title, email, phone, location, links, summary
     education_json TEXT,    -- JSON array
     priority_tags TEXT,     -- JSON array
