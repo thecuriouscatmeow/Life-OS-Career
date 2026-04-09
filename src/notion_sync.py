@@ -87,7 +87,14 @@ def sync_achievements(notion: Client, conn: sqlite3.Connection) -> int:
         category = (props.get("Category", {}).get("select") or {}).get("name", "technical")
         impact_score = int(props.get("Impact Score", {}).get("number") or 5)
         tags_raw = _extract_multi_select(props.get("Tags", {}).get("multi_select", []))
-        company = _extract_text(props.get("Company", {}).get("rich_text", []))
+        company_relations = props.get("Company", {}).get("relation", [])
+        company_id = None
+        if company_relations:
+            comp_notion_id = company_relations[0].get("id")
+            comp_row = conn.execute("SELECT id FROM companies WHERE notion_page_id = ?", [comp_notion_id]).fetchone()
+            if comp_row:
+                company_id = comp_row[0]
+
         role = _extract_text(props.get("Role", {}).get("rich_text", []))
 
         date_range = props.get("Date Range", {}).get("date") or {}
@@ -177,7 +184,14 @@ def sync_job_tracking(notion: Client, conn: sqlite3.Connection) -> int:
         if not title:
             continue
 
-        company = _extract_text(props.get("Company", {}).get("rich_text", []))
+        company_relations = props.get("Company", {}).get("relation", [])
+        company_id = None
+        if company_relations:
+            comp_notion_id = company_relations[0].get("id")
+            comp_row = conn.execute("SELECT id FROM companies WHERE notion_page_id = ?", [comp_notion_id]).fetchone()
+            if comp_row:
+                company_id = comp_row[0]
+
         location = _extract_text(props.get("Location", {}).get("rich_text", []))
         url = props.get("URL", {}).get("url") or ""
         status = (props.get("Status", {}).get("select") or {}).get("name", "bookmarked")
@@ -200,15 +214,15 @@ def sync_job_tracking(notion: Client, conn: sqlite3.Connection) -> int:
         job_id = existing[0] if existing else str(uuid.uuid4())
 
         conn.execute(
-            """INSERT INTO job_tracking (id, notion_page_id, company, title, location,
+            """INSERT INTO job_tracking (id, notion_page_id, company_id, title, location,
                url, status, applied_date, deadline, narrative_angle, notes, updated_at)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
                ON CONFLICT(notion_page_id) DO UPDATE SET
-               company=excluded.company, title=excluded.title, location=excluded.location,
+               company_id=excluded.company_id, title=excluded.title, location=excluded.location,
                url=excluded.url, status=excluded.status, applied_date=excluded.applied_date,
                deadline=excluded.deadline, narrative_angle=excluded.narrative_angle,
                notes=excluded.notes, updated_at=datetime('now')""",
-            [job_id, notion_id, company, title, location, url, status,
+            [job_id, notion_id, company_id, title, location, url, status,
              applied_date, deadline, narrative, notes],
         )
 
@@ -274,7 +288,14 @@ def sync_crm_contacts(notion: Client, conn: sqlite3.Connection) -> int:
         if not name:
             continue
 
-        company = _extract_text(props.get("Company", {}).get("rich_text", []))
+        company_relations = props.get("Company", {}).get("relation", [])
+        company_id = None
+        if company_relations:
+            comp_notion_id = company_relations[0].get("id")
+            comp_row = conn.execute("SELECT id FROM companies WHERE notion_page_id = ?", [comp_notion_id]).fetchone()
+            if comp_row:
+                company_id = comp_row[0]
+
         role = _extract_text(props.get("Role", {}).get("rich_text", []))
         email = props.get("Email", {}).get("email") or ""
         linkedin_url = props.get("LinkedIn URL", {}).get("url") or ""
@@ -301,17 +322,17 @@ def sync_crm_contacts(notion: Client, conn: sqlite3.Connection) -> int:
 
         conn.execute(
             """INSERT INTO crm_contacts
-               (id, notion_page_id, name, company, role, email, linkedin_url,
+               (id, notion_page_id, name, company_id, role, email, linkedin_url,
                 relationship_type, interaction_log, follow_up_date, notes, updated_at)
                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
                ON CONFLICT(notion_page_id) DO UPDATE SET
-               name=excluded.name, company=excluded.company, role=excluded.role,
+               name=excluded.name, company_id=excluded.company_id, role=excluded.role,
                email=excluded.email, linkedin_url=excluded.linkedin_url,
                relationship_type=excluded.relationship_type,
                interaction_log=excluded.interaction_log,
                follow_up_date=excluded.follow_up_date,
                notes=excluded.notes, updated_at=datetime('now')""",
-            [contact_id, notion_id, name, company, role, email, linkedin_url,
+            [contact_id, notion_id, name, company_id, role, email, linkedin_url,
              relationship_type, interaction_log_json, follow_up_date, notes],
         )
 
@@ -348,6 +369,52 @@ def sync_crm_contacts(notion: Client, conn: sqlite3.Connection) -> int:
     return count
 
 
+
+def sync_companies(notion: Client, conn: sqlite3.Connection) -> int:
+    ds_id = get_env("NOTION_COMPANIES_DS_ID", False) or get_env("NOTION_COMPANIES_DB_ID", False)
+    if not ds_id:
+        return 0
+
+    results = []
+    cursor = None
+    while True:
+        kwargs = {"page_size": 100}
+        if cursor:
+            kwargs["start_cursor"] = cursor
+        response = notion.data_sources.query(ds_id, **kwargs)
+        results.extend(response["results"])
+        if not response.get("has_more"):
+            break
+        cursor = response.get("next_cursor")
+
+    count = 0
+    for page in results:
+        props = page["properties"]
+        notion_id = page["id"]
+
+        name = _extract_text(props.get("Name", {}).get("title", []))
+        if not name:
+            continue
+
+        industry = (props.get("Industry", {}).get("select") or {}).get("name", "")
+
+        existing = conn.execute("SELECT id FROM companies WHERE notion_page_id = ?", [notion_id]).fetchone()
+        
+        import uuid
+        comp_id = existing[0] if existing else str(uuid.uuid4())
+
+        conn.execute(
+            """INSERT INTO companies (id, notion_page_id, name, industry, updated_at)
+               VALUES (?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(notion_page_id) DO UPDATE SET
+               name=excluded.name, industry=excluded.industry, updated_at=datetime('now')""",
+            [comp_id, notion_id, name, industry]
+        )
+        count += 1
+
+    conn.commit()
+    return count
+
 def sync_all() -> dict[str, int]:
     """Sync all Notion databases to SQLite.
 
@@ -359,6 +426,10 @@ def sync_all() -> dict[str, int]:
 
     try:
         results = {}
+
+        print("Syncing companies...")
+        results["companies"] = sync_companies(notion, conn)
+        print(f"  → {results['companies']} records")
 
         print("Syncing achievements...")
         results["achievements"] = sync_achievements(notion, conn)
