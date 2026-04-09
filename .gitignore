@@ -49,3 +49,4 @@ data/source/*.json
 node_modules/
 package-lock.json
 yarn.lock
+\n.worktrees/
