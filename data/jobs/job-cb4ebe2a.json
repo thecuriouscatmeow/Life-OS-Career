@@ -1,0 +1,53 @@
+{
+  "id": "cb4ebe2a-ae50-40e6-a3b6-3ad48e55f4e6",
+  "company": "Asha Health (YC F24)",
+  "title": "Software Engineer, AI Agents",
+  "url": "https://cutshort.io/job/Software-Engineer-AI-Agents-Bengaluru-Bangalore-Asha-Health-YC-F24--bh3Mpa0t",
+  "location": "Bengaluru, India",
+  "description": "Asha Health helps medical practices launch their own AI clinics. We're backed by Y Combinator, General Catalyst, 186 Ventures, Reach Capital and many more. We recently raised an oversubscribed seed round from some of the best investors in Silicon Valley. Our team includes AI product leaders from companies like Google, physician executives from major health systems, and more.\n\nWe're looking for a Software Engineer to join our engineering team in our Bangalore office. We're looking for someone who is an all-rounder, but has particularly exceptional backend engineering skills.\n\nOur ideal candidate has built AI agents at the orchestration layer level and leveraged clever engineering techniques to improve latency & reliability for complex workflows.\n\nAI Engineering:\n- Develop AI agents with a high bar for reliability and performance.\n- Build SOTA LLM-powered tools for providers, practices, and patients.\n- Architect our data annotation, fine tuning, and RLHF workflows.\n- Live on the bleeding-edge ensuring that every week, we have the most cutting edge agents as the industry evolves.\n\nFull-Stack Engineering (80% backend, 20% frontend):\n- Lead the team in designing scalable architecture to support performant web applications.\n- Develop features end-to-end for our web applications with industry leading product and user experience (Typescript, nodeJS, python etc).",
+  "requirements": [
+    "Built AI agents at the orchestration layer level",
+    "Leveraged clever engineering techniques to improve latency & reliability for complex workflows",
+    "Exceptional backend engineering skills",
+    "Experience with full-stack development (80% backend, 20% frontend)",
+    "Proficiency with TypeScript, NodeJS, and Python",
+    "1-4 years of experience"
+  ],
+  "preferred_qualifications": [
+    "Experience with LLM-powered tools and SOTA AI systems",
+    "Experience with data annotation, fine tuning, and RLHF workflows",
+    "Experience building multimodal, multi-agent systems",
+    "Experience with React.js"
+  ],
+  "salary_range": null,
+  "tags": [
+    "ai-agents",
+    "generative-ai",
+    "llm",
+    "backend",
+    "full-stack",
+    "typescript",
+    "nodejs",
+    "python",
+    "rlhf",
+    "fine-tuning",
+    "multimodal",
+    "multi-agent",
+    "orchestration",
+    "react",
+    "healthcare-ai",
+    "latency-optimization"
+  ],
+  "status": "bookmarked",
+  "posted_date": null,
+  "deadline": null,
+  "applied_date": null,
+  "resume_variant_id": null,
+  "cover_letter_path": null,
+  "referral_contact_id": null,
+  "narrative_angle": null,
+  "notes": "",
+  "follow_up_dates": [],
+  "created_at": "2026-03-27T09:19:26.987311+00:00",
+  "updated_at": "2026-03-27T09:19:26.987449+00:00"
+}

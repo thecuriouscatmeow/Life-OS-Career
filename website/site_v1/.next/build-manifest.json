@@ -7,13 +7,14 @@
     "static/chunks/a6dad97d9634a72d.js"
   ],
   "lowPriorityFiles": [
-    "static/8-JDQU3zf_4nHYuSNBAwz/_ssgManifest.js",
-    "static/8-JDQU3zf_4nHYuSNBAwz/_buildManifest.js"
+    "static/FXb28giGkDNTZFX8hM3-C/_ssgManifest.js",
+    "static/FXb28giGkDNTZFX8hM3-C/_buildManifest.js"
   ],
   "rootMainFiles": [
-    "static/chunks/687cd6d0cb376fc1.js",
-    "static/chunks/f2f58a7e93290fbb.js",
-    "static/chunks/74801f56d8636cf9.js",
-    "static/chunks/turbopack-485e35e848852eb5.js"
+    "static/chunks/8c7f8d2771080a82.js",
+    "static/chunks/864b943633de147f.js",
+    "static/chunks/aee6c7720838f8a2.js",
+    "static/chunks/01bf887ab4501022.js",
+    "static/chunks/turbopack-58b79acbdc682f28.js"
   ]
 }

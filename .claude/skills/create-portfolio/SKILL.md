@@ -1,6 +1,9 @@
-# Skill: /create-portfolio
+---
+name: create-portfolio
+description: Generate a portfolio variant from the achievement catalog — JSON for Next.js and LaTeX for PDF output.
+---
 
-Generate a portfolio variant from the achievement catalog — JSON for Next.js and LaTeX for PDF output.
+# Create Portfolio Variant
 
 ---
 

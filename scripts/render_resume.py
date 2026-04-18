@@ -103,13 +103,13 @@ def _enrich_experience(experience: list[dict], escape_fn) -> list[dict]:
             "location": escape_fn(meta.get("location", "")),
             "employment_type": escape_fn(meta.get("employment_type") or ""),
             "tech": meta.get("tech", []),
-            "bullets": [escape_fn(b) for b in job.get("bullets", [])],
+            "bullets": job.get("bullets", []),
         })
     return enriched
 
 
-def _build_education(persona: dict) -> list[dict]:
-    """Normalise education list for template."""
+def _build_education(persona: dict, escape_fn) -> list[dict]:
+    """Normalise education list for template and escape LaTeX characters."""
     out = []
     for edu in persona.get("education", []):
         institution = edu.get("institution", "")
@@ -118,9 +118,9 @@ def _build_education(persona: dict) -> list[dict]:
         if "MAKAUT" in institution or "Cooch Behar" in institution:
             institution_short = "CGEC (MAKAUT)"
         out.append({
-            "degree": edu.get("degree", ""),
-            "institution": institution,
-            "institution_short": institution_short,
+            "degree": escape_fn(edu.get("degree", "")),
+            "institution": escape_fn(institution),
+            "institution_short": escape_fn(institution_short) if institution_short else None,
             "cgpa": edu.get("cgpa"),
             "years": edu.get("years", ""),
         })
@@ -131,6 +131,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Render resume to LaTeX")
     parser.add_argument("--persona", default="default", help="Persona name")
     parser.add_argument("--variant", default=None, help="Output variant folder name")
+    parser.add_argument("--template", default="v1", help="Template version (v1, v1.1, etc)")
     parser.add_argument("--job-id", default=None, help="Target job ID for tailoring")
     args = parser.parse_args()
 
@@ -155,7 +156,7 @@ def main() -> None:
     header = {k: latex_escape(v) if isinstance(v, str) else v for k, v in raw_header.items()}
 
     experience = _enrich_experience(resume["experience"], latex_escape)
-    education = _build_education(persona)
+    education = _build_education(persona, latex_escape)
 
     data = {
         "header": header,
@@ -179,7 +180,7 @@ def main() -> None:
 
     # 4. Render LaTeX
     output_path = variant_dir / "resume.tex"
-    render_latex("resume", data, output_path)
+    render_latex("resume", data, output_path, template_version=args.template)
     print(f"✓ LaTeX rendered: {output_path}")
     print(f"  Roles: {len(experience)}")
     for exp in experience:

@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Fraunces } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { AbSessionCapture } from "@/components/ui/AbSessionCapture";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,6 +26,10 @@ export const metadata: Metadata = {
   title: "Saahil Basak — Backend & Systems Engineer",
   description:
     "Backend and systems engineer. I build real-time infrastructure, AI pipelines, and production backends.",
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
   openGraph: {
     title: "Saahil Basak — Backend & Systems Engineer",
     description:
@@ -46,7 +52,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable}`}>
-      <body>{children}</body>
+      <body>
+        <AbSessionCapture />
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

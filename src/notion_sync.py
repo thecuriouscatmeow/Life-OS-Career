@@ -1,7 +1,20 @@
-"""Sync data between Notion and SQLite (Notion → SQLite direction)."""
+"""Sync data between Notion and SQLite (Notion → SQLite direction).
+
+Architecture note — why notion-client SDK is kept for reads:
+    The MCP Notion plugin (mcp__plugin_Notion_notion__*) provides write tools
+    (create-pages, update-page) and a semantic search tool, but has NO equivalent
+    of databases.query / data_sources.query for bulk paginated row fetching.
+    The notion-client SDK with NOTION_TOKEN is therefore the correct tool for all
+    Notion → SQLite reads. MCP tools should be used by skills that need to write
+    back to Notion (e.g. /import-job, /update-crm).
+
+    If a future version of the MCP plugin exposes a query_data_sources tool, the
+    _query_all_pages() helper below is the only function that needs updating.
+"""
 
 import json
 import sqlite3
+import uuid
 from pathlib import Path
 
 from notion_client import Client
@@ -12,8 +25,37 @@ DB_PATH = get_project_root() / "db" / "career.db"
 
 
 def get_notion_client() -> Client:
-    """Create authenticated Notion client."""
+    """Create authenticated Notion client (used for read/query operations only).
+
+    Requires NOTION_TOKEN in .env. The Notion MCP plugin handles writes via
+    Claude Code skills without needing this token.
+    """
     return Client(auth=get_env("NOTION_TOKEN"))
+
+
+def _query_all_pages(notion: Client, data_source_id: str) -> list[dict]:
+    """Fetch all pages from a Notion data source via paginated query.
+
+    Args:
+        notion: Authenticated notion-client instance.
+        data_source_id: The data source (collection) ID — NOT the database page ID.
+                        Use NOTION_*_DS_ID env vars, not NOTION_*_DB_ID.
+
+    Returns:
+        List of all page objects from the data source.
+    """
+    results = []
+    cursor = None
+    while True:
+        kwargs: dict = {"page_size": 100}
+        if cursor:
+            kwargs["start_cursor"] = cursor
+        response = notion.data_sources.query(data_source_id, **kwargs)
+        results.extend(response["results"])
+        if not response.get("has_more"):
+            break
+        cursor = response.get("next_cursor")
+    return results
 
 
 def get_db_connection() -> sqlite3.Connection:
@@ -53,23 +95,14 @@ def _ensure_tags(conn: sqlite3.Connection, tag_names: list[str]) -> dict[str, in
 def sync_achievements(notion: Client, conn: sqlite3.Connection) -> int:
     """Sync achievements from Notion to SQLite.
 
+    Uses NOTION_ACHIEVEMENTS_DS_ID (data source / collection ID) for the query,
+    not NOTION_ACHIEVEMENTS_DB_ID (the database page ID).
+
     Returns:
         Number of records synced.
     """
-    db_id = get_env("NOTION_ACHIEVEMENTS_DB_ID")
-
-    # Query all pages from Notion
-    results = []
-    cursor = None
-    while True:
-        kwargs: dict = {"page_size": 100}
-        if cursor:
-            kwargs["start_cursor"] = cursor
-        response = notion.data_sources.query(db_id, **kwargs)
-        results.extend(response["results"])
-        if not response.get("has_more"):
-            break
-        cursor = response.get("next_cursor")
+    ds_id = get_env("NOTION_ACHIEVEMENTS_DS_ID")
+    results = _query_all_pages(notion, ds_id)
 
     count = 0
     for page in results:
@@ -87,13 +120,10 @@ def sync_achievements(notion: Client, conn: sqlite3.Connection) -> int:
         category = (props.get("Category", {}).get("select") or {}).get("name", "technical")
         impact_score = int(props.get("Impact Score", {}).get("number") or 5)
         tags_raw = _extract_multi_select(props.get("Tags", {}).get("multi_select", []))
-        company_relations = props.get("Company", {}).get("relation", [])
-        company_id = None
-        if company_relations:
-            comp_notion_id = company_relations[0].get("id")
-            comp_row = conn.execute("SELECT id FROM companies WHERE notion_page_id = ?", [comp_notion_id]).fetchone()
-            if comp_row:
-                company_id = comp_row[0]
+
+        # Company is a rich_text field in Notion (not a relation). Store as plain text;
+        # the SQLite achievements.company column is TEXT.
+        company = _extract_text(props.get("Company", {}).get("rich_text", []))
 
         role = _extract_text(props.get("Role", {}).get("rich_text", []))
 
@@ -109,7 +139,6 @@ def sync_achievements(notion: Client, conn: sqlite3.Connection) -> int:
             "SELECT id FROM achievements WHERE notion_page_id = ?", [notion_id]
         ).fetchone()
 
-        import uuid
         ach_id = existing[0] if existing else str(uuid.uuid4())
 
         conn.execute(
@@ -158,22 +187,13 @@ def sync_achievements(notion: Client, conn: sqlite3.Connection) -> int:
 def sync_job_tracking(notion: Client, conn: sqlite3.Connection) -> int:
     """Sync job tracking from Notion to SQLite.
 
+    Uses NOTION_JOB_TRACKER_DS_ID (data source / collection ID).
+
     Returns:
         Number of records synced.
     """
-    db_id = get_env("NOTION_JOB_TRACKER_DB_ID")
-
-    results = []
-    cursor = None
-    while True:
-        kwargs: dict = {"page_size": 100}
-        if cursor:
-            kwargs["start_cursor"] = cursor
-        response = notion.data_sources.query(db_id, **kwargs)
-        results.extend(response["results"])
-        if not response.get("has_more"):
-            break
-        cursor = response.get("next_cursor")
+    ds_id = get_env("NOTION_JOB_TRACKER_DS_ID")
+    results = _query_all_pages(notion, ds_id)
 
     count = 0
     for page in results:
@@ -184,11 +204,14 @@ def sync_job_tracking(notion: Client, conn: sqlite3.Connection) -> int:
         if not title:
             continue
 
-        company_relations = props.get("Company", {}).get("relation", [])
+        # Company is a rich_text field in Notion. The job_tracking table stores
+        # company_id (FK to companies) — look up by name if available.
+        company_name = _extract_text(props.get("Company", {}).get("rich_text", []))
         company_id = None
-        if company_relations:
-            comp_notion_id = company_relations[0].get("id")
-            comp_row = conn.execute("SELECT id FROM companies WHERE notion_page_id = ?", [comp_notion_id]).fetchone()
+        if company_name:
+            comp_row = conn.execute(
+                "SELECT id FROM companies WHERE name = ?", [company_name]
+            ).fetchone()
             if comp_row:
                 company_id = comp_row[0]
 
@@ -210,19 +233,19 @@ def sync_job_tracking(notion: Client, conn: sqlite3.Connection) -> int:
             "SELECT id FROM job_tracking WHERE notion_page_id = ?", [notion_id]
         ).fetchone()
 
-        import uuid
         job_id = existing[0] if existing else str(uuid.uuid4())
 
         conn.execute(
-            """INSERT INTO job_tracking (id, notion_page_id, company_id, title, location,
-               url, status, applied_date, deadline, narrative_angle, notes, updated_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+            """INSERT INTO job_tracking (id, notion_page_id, company, company_id, title,
+               location, url, status, applied_date, deadline, narrative_angle, notes, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
                ON CONFLICT(notion_page_id) DO UPDATE SET
-               company_id=excluded.company_id, title=excluded.title, location=excluded.location,
+               company=excluded.company, company_id=excluded.company_id,
+               title=excluded.title, location=excluded.location,
                url=excluded.url, status=excluded.status, applied_date=excluded.applied_date,
                deadline=excluded.deadline, narrative_angle=excluded.narrative_angle,
                notes=excluded.notes, updated_at=datetime('now')""",
-            [job_id, notion_id, company_id, title, location, url, status,
+            [job_id, notion_id, company_name, company_id, title, location, url, status,
              applied_date, deadline, narrative, notes],
         )
 
@@ -254,30 +277,19 @@ def sync_job_tracking(notion: Client, conn: sqlite3.Connection) -> int:
 def sync_crm_contacts(notion: Client, conn: sqlite3.Connection) -> int:
     """Sync CRM contacts from Notion to SQLite.
 
+    Uses NOTION_CRM_DS_ID (data source / collection ID).
+
     Maps Notion properties:
-        Name (title), Company (rich_text), Role (rich_text), Email (email),
-        LinkedIn URL (url), Relationship Type (select),
+        Name (title), Company (relation → companies.id), Role (rich_text),
+        Email (email), LinkedIn URL (url), Relationship Type (select),
         Interaction Log (rich_text — JSON array string), Follow Up Date (date),
         Notes (rich_text), Linked Jobs (relation → crm_job_links)
 
     Returns:
         Number of records synced.
     """
-    import uuid
-
-    db_id = get_env("NOTION_CRM_DB_ID")
-
-    results = []
-    cursor = None
-    while True:
-        kwargs: dict = {"page_size": 100}
-        if cursor:
-            kwargs["start_cursor"] = cursor
-        response = notion.data_sources.query(db_id, **kwargs)
-        results.extend(response["results"])
-        if not response.get("has_more"):
-            break
-        cursor = response.get("next_cursor")
+    ds_id = get_env("NOTION_CRM_DS_ID")
+    results = _query_all_pages(notion, ds_id)
 
     count = 0
     for page in results:
@@ -288,11 +300,14 @@ def sync_crm_contacts(notion: Client, conn: sqlite3.Connection) -> int:
         if not name:
             continue
 
+        # Company is a relation field in the CRM database — look up by notion_page_id.
         company_relations = props.get("Company", {}).get("relation", [])
         company_id = None
         if company_relations:
             comp_notion_id = company_relations[0].get("id")
-            comp_row = conn.execute("SELECT id FROM companies WHERE notion_page_id = ?", [comp_notion_id]).fetchone()
+            comp_row = conn.execute(
+                "SELECT id FROM companies WHERE notion_page_id = ?", [comp_notion_id]
+            ).fetchone()
             if comp_row:
                 company_id = comp_row[0]
 
@@ -371,21 +386,16 @@ def sync_crm_contacts(notion: Client, conn: sqlite3.Connection) -> int:
 
 
 def sync_companies(notion: Client, conn: sqlite3.Connection) -> int:
+    """Sync companies from Notion to SQLite.
+
+    Requires NOTION_COMPANIES_DS_ID in .env. Silently skips if not configured —
+    the companies database is optional and may not exist in all setups.
+    """
     ds_id = get_env("NOTION_COMPANIES_DS_ID", False) or get_env("NOTION_COMPANIES_DB_ID", False)
     if not ds_id:
         return 0
 
-    results = []
-    cursor = None
-    while True:
-        kwargs = {"page_size": 100}
-        if cursor:
-            kwargs["start_cursor"] = cursor
-        response = notion.data_sources.query(ds_id, **kwargs)
-        results.extend(response["results"])
-        if not response.get("has_more"):
-            break
-        cursor = response.get("next_cursor")
+    results = _query_all_pages(notion, ds_id)
 
     count = 0
     for page in results:
@@ -399,8 +409,6 @@ def sync_companies(notion: Client, conn: sqlite3.Connection) -> int:
         industry = (props.get("Industry", {}).get("select") or {}).get("name", "")
 
         existing = conn.execute("SELECT id FROM companies WHERE notion_page_id = ?", [notion_id]).fetchone()
-        
-        import uuid
         comp_id = existing[0] if existing else str(uuid.uuid4())
 
         conn.execute(

@@ -39,11 +39,29 @@ Generate a tailored resume by selecting relevant achievements and assembling a s
    )
    ```
 
-4. **Review the generated resume** with the user:
-   - Show number of achievements selected
-   - Show experience section (roles and bullet counts)
-   - Show skills derived from tags
-   - Show tag coverage (if targeting a specific job)
+4. **QA audit the generated resume — ALWAYS do this before reporting to user**:
+
+   **a. Check role distribution** — every company the candidate has worked at should appear.
+   If a company is missing entirely, the builder's tag-scoring dropped all its achievements.
+   Fix by checking the achievements for that company and their tag overlap with the job.
+
+   **b. Check bullet quality** — if a bullet reads like a raw technical action dump rather than
+   a resume-ready sentence, `bullet_variants` is `None` for that achievement and the builder
+   fell back to the raw `action` field. Flag and rewrite those bullets before saving.
+
+   **c. Minimum bullets per role** — the current role (most recent job, no `end_date`) should
+   have at least 2–3 bullets. If it has fewer, top-scoring achievements from that company were
+   blocked by the global `max_achievements` limit being filled by other companies. In this case:
+   - Identify the missing high-impact achievements from that company
+   - Add their polished bullets manually to the `.tex` and `resume.json`
+   - Store `bullet_variants` in SQLite + Notion so future builds catch them automatically
+
+   **d. Check chronological ordering** — roles in Experience must be reverse-chronological
+   (current/most recent first). The builder sorts by bullet count (relevance proxy), NOT date.
+   Always reorder manually if needed after rendering the `.tex`.
+
+   **e. Show the user a summary table** with:
+   - Each company | bullet count | any QA flags (missing, raw fallback, ordering issue)
 
 5. **If the user wants changes**:
    - Adjust persona settings or achievement selection
@@ -51,9 +69,11 @@ Generate a tailored resume by selecting relevant achievements and assembling a s
    - Save the updated variant
 
 6. **Report results**:
-   - Path to generated `resume.json`
+   - Path to generated `resume.json` and `resume.tex`
    - Summary of what was included
-   - Next steps: In Phase 2, this will also generate `.tex` for Overleaf
+   - Any manual fixes applied beyond what the builder produced
+   - Next step: compile with `pdflatex resume.tex` inside the variant folder
+   - Suggest next step: `/create-cover-letter` to upload the resume to Vercel Blob and generate outreach messages with tracking links
 
 ## Error Handling
 - If no database: tell user to run `python scripts/init_sqlite.py`
@@ -64,3 +84,8 @@ Generate a tailored resume by selecting relevant achievements and assembling a s
 - Project root: `/Users/thecuriousbox/Life_OS/Career`
 - Database: `db/career.db`
 - Output: `resume_variants/<variant_name>/resume.json`
+
+
+### Company-Centric Architecture Updates
+- Pre-build step: Query the SQLite `companies` table using `company_id`.
+- Inject `positioning_notes` into the prompt context to tailor LaTeX output.

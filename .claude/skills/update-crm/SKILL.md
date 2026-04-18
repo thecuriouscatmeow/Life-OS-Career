@@ -142,3 +142,8 @@ Suggest next steps:
 - CRM module: `src/crm.py`
 - Notion CRM DB ID: `d8b68798-7718-45cc-8f51-7b3441c4a88a`
 - Notion auth handled by plugin — no `NOTION_TOKEN` needed for MCP calls
+
+
+### Company-Centric Architecture Updates
+- CRM contact retrieval will now be enriched by `company_id`.
+- Group outreach tracking by company.

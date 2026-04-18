@@ -1,7 +1,9 @@
 {
   "/_global-error/page": "/_global-error",
   "/_not-found/page": "/_not-found",
-  "/favicon.ico/route": "/favicon.ico",
+  "/api/download/route": "/api/download",
+  "/icon.png/route": "/icon.png",
   "/opengraph-image/route": "/opengraph-image",
-  "/page": "/"
+  "/page": "/",
+  "/resume/page": "/resume"
 }

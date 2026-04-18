@@ -1,0 +1,194 @@
+{
+  "id": "95808edd-8851-4f49-8289-af694be2ee2a",
+  "name": "pwc-genai-fullstack",
+  "persona": "default",
+  "target_job_id": "cbbf22d0-9513-4ddb-b2ae-2d166898b733",
+  "header": {
+    "name": "Saahil Basak",
+    "title": "GenAI Full Stack Engineer",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "logo.png",
+    "summary": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups."
+  },
+  "experience": [
+    {
+      "company": "Medjeex Edutech Pvt Ltd",
+      "url": "https://medjeex.com/",
+      "display_url": "medjeex.com",
+      "role": "Software Engineer",
+      "start_date": "2024-11-01",
+      "end_date": "2025-11-01",
+      "bullets": [
+        "Built \\textbf{complete edtech platform} from scratch \u2014 \\textbf{full-stack across 30+ screens} in React/Redux and a \\textbf{Node.js/MongoDB backend} \u2014 covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.",
+        "Architected \\textbf{service-separated backend} deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints to isolate peak-load domains. Built \\textbf{live class system} replacing paid Zoom integration \u2014 instructor video prioritization, teacher controls, live comments, and in-class polls.",
+        "Built \\textbf{LangChain pipeline} for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A. Validated model outputs against \\textbf{structured test suite} covering factual accuracy, edge cases, and \\textbf{content safety boundaries}.",
+        "Built custom \\textbf{behavioral analytics pipeline} (replacing Google Analytics) modeling engagement metrics \u2014 streaks, watch time, playback speed, quiz performance, AI usage \u2014 with \\textbf{IndexedDB client-side buffering} and \\textbf{batched sync} to minimize API load."
+      ],
+      "achievement_ids": [
+        "cd62feea-7790-4f23-964c-48353a0d7711",
+        "05804f97-2c62-44d0-bab8-3ae85ed75915",
+        "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
+        "32094f6e-3201-4017-aafc-4a04aae7a742",
+        "63fc057f-0176-404b-8fec-9b3d25652a05"
+      ],
+      "tech": [
+        "react",
+        "nodejs",
+        "mongodb",
+        "amazon-web-services",
+        "langchain",
+        "gemini-api",
+        "python",
+        "microservices"
+      ]
+    },
+    {
+      "company": "Ayla Voice Chat",
+      "url": "https://play.google.com/store/apps/details?id=com.aylavoice.chatapp",
+      "display_url": "Google Play",
+      "role": "Backend Engineer",
+      "start_date": "2025-09-01",
+      "end_date": "2025-12-01",
+      "bullets": [
+        "Built \\textbf{hierarchical monetization} across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by \\textbf{automated end-to-end tests} covering edge cases and settlement correctness, deployed on \\textbf{AWS}.",
+        "Took ownership of \\textbf{fragmented, undocumented Node.js backend}; refactored and \\textbf{stabilized the system} within one month \u2014 re-architecting into OOP-based, feature-scoped modules \u2014 while \\textbf{preserving all production data} and behavior.",
+        "Designed \\textbf{event-driven backend} for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to \\textbf{surface and resolve race conditions} before production.",
+        "Rebuilt architecture with clear separation of concerns and feature-scoped modules designed for \\textbf{future microservice migration}, replacing an ad-hoc codebase with a \\textbf{maintainable, extensible structure}."
+      ],
+      "achievement_ids": [
+        "22d1842d-b301-4d65-a6c8-6c8d25de876f",
+        "dd44f96e-210b-4d2d-942c-7a596de2993c",
+        "90daaa69-7a73-47c1-bac6-f266c387ef44",
+        "8cc6f1b9-b829-4d84-95e1-fcdfcb5943f2",
+        "168b990b-2236-4504-b55c-43db454e71ed"
+      ],
+      "tech": [
+        "nodejs",
+        "amazon-web-services",
+        "mongodb",
+        "websockets",
+        "event-driven-architecture",
+        "microservices",
+        "agenda"
+      ]
+    },
+    {
+      "company": "ECOWELL Health & Beauty Pvt Ltd",
+      "url": "https://www.ecowellonline.com/",
+      "display_url": "ecowellonline.com",
+      "role": "Software Engineer",
+      "start_date": "2025-12-01",
+      "end_date": null,
+      "bullets": [
+        "Architected and delivered the \\href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \\textbf{end-to-end} in React using an atomic design system with centralized theming and data config; achieved \\textbf{1.5s LCP} on an image-and-video-heavy page.",
+        "Diagnosed LCP bottlenecks on \\textbf{media-heavy Shopify storefronts}; drove LCP from \\textbf{12s to 1.7s} (86\\% improvement) through lazy loading, asset optimization, and delivery strategy.",
+        "Built a \\textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) \\textrightarrow{} normalization \\textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \\textrightarrow{} \\textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours."
+      ],
+      "achievement_ids": [
+        "cd4838a1-8ff0-40f4-8385-2d63cb0bf3b8",
+        "60a8980d-64c0-4d6b-b9e9-b63ac38b9502",
+        "f3b750d0-8f62-4559-b267-37ab77f90231"
+      ],
+      "tech": [
+        "react",
+        "core-web-vitals",
+        "shopify"
+      ]
+    },
+    {
+      "company": "Freelance \u2014 Hedge Fund Client",
+      "role": "Freelance Engineer",
+      "start_date": "2026-01-01",
+      "end_date": "2026-02-01",
+      "bullets": [
+        "Designed and deployed decoupled ingestion pipeline bridging live NSE futures market feeds into MATLAB execution environment via Python WebSocket-to-TCP bridge. Built binary serialization (MessagePack) and auto-reconnection for data integrity and feed resilience. Implemented in-memory O(1) snapshot access for sub-millisecond reads by the trading system, integrated with MATLAB's parallel processing (parpool) for concurrent symbol handling."
+      ],
+      "achievement_ids": [
+        "74e1bd12-ca44-4a3f-bb6e-8dbe5d7007c0"
+      ],
+      "tech": [
+        "python",
+        "websockets",
+        "tcp-ip",
+        "matlab",
+        "real-time-systems"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 \u2013 2024"
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "Python",
+      "JavaScript (ES6+)"
+    ],
+    "Frontend \\& Edge": [
+      "React",
+      "Next.js",
+      "Redux",
+      "Core Web Vitals"
+    ],
+    "Backend \\& Cloud": [
+      "Node.js",
+      "AWS",
+      "MongoDB",
+      "Microservices",
+      "WebSockets",
+      "TCP/IP"
+    ],
+    "AI \\& Data Pipelines": [
+      "Generative AI",
+      "LangChain",
+      "Agentic AI (crewAI)",
+      "LLM Integration"
+    ]
+  },
+  "certifications": [],
+  "projects": [],
+  "metadata": {
+    "generation_timestamp": "2026-04-17T11:40:39.855278+00:00",
+    "achievement_count": 15,
+    "tag_coverage": {
+      "generative-ai": 1.0,
+      "react": 1.0,
+      "python": 1.0,
+      "nodejs": 1.0,
+      "nestjs": 0.0,
+      "graphql": 0.0,
+      "restful-api": 0.0,
+      "llm": 1.0,
+      "rag": 0.0,
+      "angular": 0.0,
+      "vuejs": 0.0,
+      "nextjs": 0.0,
+      "typescript": 0.0,
+      "javascript": 1.0,
+      "java-spring-boot": 0.0,
+      "amazon-web-services": 1.0,
+      "azure": 0.0,
+      "google-cloud-platform": 0.0,
+      "docker": 0.0,
+      "kubernetes": 0.0,
+      "ci-cd": 0.0,
+      "postgresql": 0.0,
+      "mongodb": 1.0,
+      "mysql": 0.0,
+      "microservices": 1.0,
+      "full-stack": 1.0,
+      "ai-ml": 0.0
+    }
+  },
+  "created_at": "2026-04-17T11:40:39.855571+00:00"
+}

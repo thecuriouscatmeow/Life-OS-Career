@@ -1,0 +1,60 @@
+{
+  "name": "product_engineer",
+  "display_name": "Software & Systems Engineer",
+  "description": "Product-minded software engineer focused on taking ownership across multiple startups, building Agentic AI, and marketing/SEO automations.",
+  "priority_tags": [
+    "multi-agent-systems", "crawl4ai", "shopify", "react", "node.js", 
+    "mongodb", "event-driven-architecture", "langchain", "aws"
+  ],
+  "priority_categories": ["technical", "leadership", "process", "marketing", "seo"],
+  "tag_weights": {
+    "multi-agent-systems": 2.0,
+    "crawl4ai": 2.0,
+    "shopify": 1.5,
+    "langchain": 1.5,
+    "business-operations": 2.0,
+    "marketing": 2.0,
+    "seo": 2.0,
+    "event-driven-architecture": 1.5,
+    "aws": 1.2
+  },
+  "min_impact_score": 5,
+  "max_achievements": 15,
+  "header": {
+    "name": "Saahil Basak",
+    "title": "Software & Systems Engineer",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "logo.png",
+    "summary": "Product-minded software engineer with a track record of taking ownership and building systems from scratch across multiple early-stage startups. Specialising in leveraging tech to solve actual business problems and drive growth—from architecting scalable event-driven backends and Agentic AI features to developing marketing and SEO automations that accelerate internal creation pipelines. Adept at bridging the gap between engineering, product, and digital presence."
+  },
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 – 2024"
+    }
+  ],
+  "certifications": [],
+  "portfolio_config": {
+    "experience_companies": [
+      "Medjeex Edutech Pvt Ltd",
+      "Ayla Voice Chat",
+      "ECOWELL Health & Beauty Pvt Ltd"
+    ],
+    "experience_contexts": {
+      "Medjeex Edutech Pvt Ltd": "Built an AI-powered edtech platform entirely from scratch — full product, full stack, independently owned across backend and frontend.",
+      "Ayla Voice Chat": "Inherited a broken production backend for a social voice app; stabilized, re-architected, and production-readied it solo within one month.",
+      "ECOWELL Health & Beauty Pvt Ltd": "Led all technical systems across a multi-brand group — web, commerce, analytics, and growth — as the sole engineer."
+    },
+    "max_experience_roles": 4,
+    "max_projects": 0,
+    "showcase_tags": ["multi-agent-systems", "growth", "seo", "agentic-ai", "data-pipeline"]
+  }
+}

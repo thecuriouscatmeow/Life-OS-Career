@@ -1,3 +1,10 @@
+---
+name: new-adr
+description: Create a new Architecture Decision Record (ADR)
+---
+
+# Create New ADR
+
 Read docs/adrs/ADR_TIMELINE.md to find the highest existing ADR number. New ID = that number + 1.
 
 Ask the user: "What decision are you recording? (one sentence)"

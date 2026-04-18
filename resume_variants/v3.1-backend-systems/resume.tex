@@ -1,0 +1,215 @@
+% ============================================================
+%  Resume Template — v1 (Saahil Basak design system)
+%  Jinja2 delimiters: see meta.json — vars, blocks, comments (LaTeX-safe)
+%  Compile: pdflatex resume.tex
+%  DO NOT edit layout/design here — increment version instead.
+%  To update content only: edit source data and re-render.
+% ============================================================
+
+\documentclass[9pt, a4paper]{extarticle}
+
+% --- Encoding & Font ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining]{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% --- Page Layout ---
+\usepackage[top=0.44in, bottom=0.10in, left=0.60in, right=0.60in]{geometry}
+
+% --- Color ---
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{A85C38}
+\definecolor{bodytext}{HTML}{2B2B2B}
+\definecolor{subtext}{HTML}{7A7A7A}
+\definecolor{ruleline}{HTML}{DCDCDC}
+\definecolor{techgray}{HTML}{999999}
+
+% --- Graphics ---
+\usepackage{graphicx}
+
+% --- Section Formatting ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\fontsize{7}{8.5}\selectfont\bfseries\color{accent}}
+  {}{0em}{\MakeUppercase}
+  [\vspace{2.5pt}{\color{ruleline}\hrule height 0.4pt}\vspace{0pt}]
+\titlespacing*{\section}{0pt}{8pt}{4.5pt}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.05em,
+  itemsep=1.6pt,
+  parsep=0pt,
+  topsep=3pt,
+  partopsep=0pt,
+  label={\small\textcolor{accent}{\textbf{--}}}
+}
+
+% --- Tables ---
+\usepackage{tabularx}
+\usepackage{array}
+
+% --- Hyperlinks ---
+\usepackage[hidelinks, colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+% --- Misc ---
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ============================================================
+%  CUSTOM COMMANDS — do not modify, change template version instead
+% ============================================================
+
+\newcommand{\entryhead}[4]{%
+  \noindent
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1} &
+    {\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
+    {\fontsize{8.5}{10.5}\selectfont\color{accent}#2} &
+    {\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}
+  \end{tabularx}%
+  \vspace{0.5pt}%
+}
+
+\newcommand{\projecthead}[2]{%
+  \noindent
+  {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
+  {\fontsize{8.2}{10}\selectfont\itshape\color{subtext}#2}%
+  \vspace{0.5pt}%
+}
+
+\newcommand{\techline}[1]{%
+  \vspace{2.5pt}%
+  {\fontsize{7.6}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}\par%
+}
+
+\newcommand{\rolesep}{\vspace{6.5pt}}
+
+\newcommand{\sitelink}[2]{\href{#1}{\fontsize{7}{8.5}\selectfont\color{subtext}[#2]}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ==================== HEADER ================================
+
+\noindent
+\begin{minipage}[c]{0.095\textwidth}
+  \includegraphics[width=1.25cm]{logo.png}
+\end{minipage}%
+\hspace{0.01\textwidth}%
+\begin{minipage}[c]{0.895\textwidth}
+  \raggedright
+  {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}Saahil Basak}\hfill\\[2pt]
+  {\fontsize{9.2}{11}\selectfont\color{accent}Backend \& Systems Engineer}\\[4pt]
+  {\fontsize{7.8}{9.5}\selectfont\color{subtext}%
+    \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{mailto:saahilbasak@gmail.com}{saahilbasak@gmail.com}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    +91 90512 62211%
+  }%
+\end{minipage}
+
+\vspace{6pt}
+{\color{ruleline}\hrule height 0.5pt}
+\vspace{6.5pt}
+
+% ==================== SUMMARY ===============================
+
+{\fontsize{9}{13}\selectfont\color{bodytext}%
+Backend and systems engineer with production experience across
+\textbf{event-driven architectures, applied AI integration,
+and high-throughput data pipelines}. Track record of
+\textbf{owning systems end-to-end} --- from architecture decisions to
+production deployment --- across early-stage startups.%
+}
+
+% ==================== EXPERIENCE ============================
+\section{Experience}
+
+\entryhead%
+  {Software Engineer}%
+  {ECOWELL Health \& Beauty Pvt Ltd%
+\enspace\sitelink{https://www.ecowellonline.com/}{ecowellonline.com}}%
+  {Dec 2025 – Present}%
+  {Delhi, India · Full-time}
+
+\techline{React, Shopify (Liquid), Python, LiteLLM, Crawl4AI, Multi-Agent Systems, Google Analytics, Meta Pixel}
+\begin{itemize}
+  \item Architected and delivered the \href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \textbf{end-to-end} in React using an atomic design system with centralized theming and data config; achieved \textbf{1.5s LCP} on an image-and-video-heavy page.
+  \item Diagnosed LCP bottlenecks on \textbf{media-heavy Shopify storefronts}; drove LCP from \textbf{12s to 1.7s} (86\% improvement) through lazy loading, asset optimization, and delivery strategy.
+  \item Built a \textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) \textrightarrow{} normalization \textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \textrightarrow{} \textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours.
+\end{itemize}
+\rolesep\entryhead%
+  {Backend Engineer}%
+  {Ayla Voice Chat%
+\enspace\sitelink{https://play.google.com/store/apps/details?id=com.aylavoice.chatapp}{Google Play}}%
+  {Sep 2025 – Dec 2025}%
+  {Remote · Freelance}
+
+\techline{Node.js, MongoDB, Agora SDK, Event-Driven Architecture, Agenda, OAuth, AWS}
+\begin{itemize}
+  \item Took ownership of a \textbf{fragmented, undocumented} Node.js backend; refactored and stabilized the system \textbf{within one month} --- re-architecting into \textbf{OOP-based, feature-scoped modules} --- while preserving all production data and behavior.
+  \item Built an \textbf{event-driven backend} for real-time voice rooms with seat controls, gifting, and concurrency-safe state updates; load-tested under simulated parallel sessions to surface and resolve \textbf{race conditions} before production.
+  \item Engineered hierarchical monetization across a \textbf{4-tier principal hierarchy} --- wallet flows, commissions, and settlements --- backed by \textbf{automated end-to-end tests} and deployed on AWS.
+\end{itemize}
+\rolesep\entryhead%
+  {Software Engineer}%
+  {Medjeex Edutech Pvt Ltd%
+\enspace\sitelink{https://medjeex.com/}{medjeex.com}}%
+  {Nov 2024 – Nov 2025}%
+  {Delhi, India · Full-time}
+
+\techline{Node.js, React, Redux, MongoDB, LangChain, Gemini API, JWT, Razorpay, AWS}
+\begin{itemize}
+  \item Engineered a complete edtech platform from scratch --- \textbf{full-stack across 30+ screens} in React/Redux and a Node.js/MongoDB backend --- covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning; load-tested to \textbf{1,000 concurrent users} with endpoints consistently \textbf{under 180ms}.
+  \item Structured a \textbf{service-separated backend} within AWS free-tier constraints; replaced a paid Zoom integration with a custom live class system, \textbf{eliminating recurring licensing costs}.
+  \item Developed a custom \textbf{behavioral analytics pipeline} with IndexedDB client-side buffering and batched sync to minimize API load and enable personalization across user sessions.
+  \item Architected a \textbf{LangChain} pipeline for syllabus-scoped Q\&A and answer explanations; validated model outputs against a structured test suite covering factual accuracy, edge cases, and \textbf{content safety boundaries}.
+\end{itemize}
+\rolesep\entryhead%
+  {Freelance Engineer}%
+  {Freelance — Hedge Fund Client}%
+  {Jan 2026 – Feb 2026}%
+  {Remote · Freelance}
+
+\techline{Python, MATLAB, WebSockets, TCP/IP, MessagePack}
+\begin{itemize}
+  \item Designed and deployed a \textbf{low-latency data ingestion pipeline} for a hedge fund's live NSE futures trading system --- bridging real-time market feeds into a MATLAB execution environment via a Python WebSocket-to-TCP bridge with \textbf{binary serialization (MessagePack)} and auto-reconnection for feed resilience.
+  \item Implemented \textbf{in-memory O(1) snapshot access} for \textbf{sub-millisecond reads} by the trading system, integrated with MATLAB's parallel processing (parpool) for concurrent symbol handling --- verified across \textbf{millions of market ticks} in live conditions.
+\end{itemize}
+
+% ==================== PROJECTS ==============================
+
+% ==================== SKILLS ================================
+\section{Skills}
+
+\noindent{\fontsize{8.6}{12}\selectfont%
+\textbf{\color{bodytext}Backend \& Systems}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{Node.js, MongoDB, REST APIs, Event-Driven Architecture, WebSockets, TCP/IP, AWS, Performance Optimisation}\\[3pt]
+\textbf{\color{bodytext}Frontend}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{React, Redux, Shopify (Liquid), Atomic Design Systems}\hspace{2em}%
+\textbf{\color{bodytext}Languages}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{JavaScript, Python, MATLAB}\\[3pt]
+\textbf{\color{bodytext}AI / Data}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{LangChain, Google AI, LiteLLM, Crawl4AI, Multi-Agent Orchestration, Analytics Pipelines, Python, SQLite}%
+}
+
+% ==================== EDUCATION =============================
+\section{Education}
+
+\noindent{\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}B.Tech Computer Science \& Engineering}%
+%
+\enspace{\normalfont\fontsize{8.5}{10.5}\selectfont\color{subtext}· CGPA 8.75}%
+\hfill{\fontsize{8}{9.5}\selectfont\color{subtext}CGEC (MAKAUT) · 2020 – 2024}
+
+% ============================================================
+\end{document}

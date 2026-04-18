@@ -39,6 +39,7 @@ Read `.firecrawl/job-scrape.md` and extract the following fields using your LLM 
 | `preferred_qualifications` | Array of preferred / nice-to-have bullets (strings) |
 | `tags` | Skill/tech keywords — lowercase, hyphenated (e.g. `langchain`, `rag`, `python`) |
 | `salary_range` | `{"min": N, "max": N, "currency": "USD"}` or `null` if not stated |
+| `job_id` | Extracted from the URL (e.g. `naukri_bh3Mpa0t`, `cutshort_bh3Mpa0t`). If not easily extractable, generate a short string derived from domain and path. |
 
 For tags — go beyond the explicit key skills listed. Also extract tools, frameworks, and methodologies mentioned in the body of the description.
 
@@ -83,6 +84,7 @@ job_data = parse_job_manual(
     location="<location>",
     requirements=["<req1>", "<req2>"],
     preferred_qualifications=["<pref1>"],
+    job_id="<job_id>",
 )
 
 jobs_dir = get_project_root() / "data" / "jobs"
@@ -107,10 +109,11 @@ Property mapping:
 | `Title` | title | `"<title> @ <company>"` |
 | `Company` | rich_text | company name |
 | `Location` | rich_text | location |
-| `URL` | url | original job URL |
+| `userDefined:URL` | url | original job URL |
 | `Status` | select | `"bookmarked"` |
-| `Tags` | multi_select | list of tag strings |
-| `Notes` | rich_text | first 500 chars of description |
+| `Tags` | multi_select | list of tag strings (mapped to available Notion options) |
+| `Notes` | rich_text | first 500 chars of description + job_id |
+| `Narrative Angle` | rich_text | user's narrative angle (optional — ask user if they have one) |
 
 ### 7. Sync to SQLite
 
@@ -123,13 +126,21 @@ sync_all()
 
 If sync fails due to missing token, skip silently and note it in the report.
 
-### 8. Report results
+### 8. Ask for narrative angle (optional)
+
+Ask: **"What's your narrative angle for this role?"** — the story that connects your background to this specific position.
+
+If the user provides one:
+- Save to local JSON: update the `narrative_angle` field in `data/jobs/job-<id[:8]>.json`
+- Save to Notion: update the `Narrative Angle` property on the Job Tracker page via `mcp__plugin_Notion_notion__notion-update-page`
+
+### 9. Report results
 
 Tell the user:
 - ✅ Notion page created (include the page link)
 - 📁 Local JSON saved to `data/jobs/job-<id[:8]>.json`
 - 🏷️ Tags extracted: (list them)
-- Then ask: **"What's your narrative angle for this role?"** — the story that connects your background to this specific position. Offer to save it into the job record's `narrative_angle` field.
+- 📖 Narrative angle saved (if provided)
 - Suggest next step: `/create-resume` to generate a tailored resume for this job
 
 ## Error Handling
@@ -145,3 +156,9 @@ Tell the user:
 - `.env` contains database IDs — load with `python-dotenv`
 - Notion auth is handled by the Notion plugin — **no `NOTION_TOKEN` needed** for MCP calls
 - Firecrawl output lives in `.firecrawl/` (gitignored)
+
+
+### Company-Centric Architecture Updates
+- Query if the company exists in the local SQLite `companies` table.
+- If it exists, link the new Job Tracker page via Relation ID.
+- If it does not exist, trigger `/research-company` first to establish the anchor record, then associate the job.

@@ -1,0 +1,21 @@
+{
+  "version": "v1.1",
+  "type": "resume",
+  "created": "2026-03-09",
+  "description": "Single-page resume. Lato font, accent #A85C38, logo header. Bold-keyword bullet style.",
+  "jinja2_delimiters": {
+    "variable": ["(((", ")))"],
+    "block": ["((*", "*))"],
+    "comment": ["((#", "#))"]
+  },
+  "required_data_keys": [
+    "header.name", "header.title", "header.location", "header.email",
+    "header.phone", "header.linkedin_url", "header.linkedin_display",
+    "header.github_url", "header.github_display", "header.logo_path",
+    "header.summary", "experience", "skills", "education"
+  ],
+  "optional_data_keys": ["projects"],
+  "source_tex": "resume_variants/v2-backend-systems/resume.tex",
+  "logo_required": true,
+  "pages": 1
+}

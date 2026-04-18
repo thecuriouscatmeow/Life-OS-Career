@@ -74,6 +74,7 @@ No emojis, no suffixes, no "| Open to Work" in the name field. Clean.
 Backend & Systems Engineer | Node.js · Python · AWS | Real-Time Systems, AI Pipelines, Event-Driven Architecture | Building production-grade systems at early-stage startups
 ```
 
+
 **Why this works:**
 - **First 60 chars** ("Backend & Systems Engineer | Node.js · Python · AWS") are what show in search results, comments, and connection requests — this is the "billboard"
 - **Keywords loaded:** Backend Engineer, Systems Engineer, Node.js, Python, AWS, Real-Time Systems, AI Pipelines, Event-Driven Architecture — all high-search-volume terms
@@ -94,21 +95,28 @@ The About section has a **"See more" fold** after ~300 characters (~3 lines). Th
 ```
 I build systems that survive real users.
 
-Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. I've spent the last two years inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems — typically as the primary or sole technical owner at early-stage startups.
+I’ve worked across the full lifecycle of systems — building MVPs from scratch, scaling them with real users, and stepping into existing systems to stabilize and improve them where needed. My focus is on getting systems to a point where they behave predictably under real usage, not just in ideal conditions.
 
-What I've built:
+I primarily work on backend systems, real-time infrastructure, and data-heavy applications. A lot of this has involved picking up new domains quickly — understanding the problem first, then using the right tools to build a solution. I tend to work from fundamentals rather than sticking to a fixed stack, which makes it easier to move across systems when needed.
 
-→ A full edtech platform from scratch — 30+ screens, 1,000 concurrent users, sub-180ms APIs, LangChain-powered AI tutoring — entirely solo, deployed within AWS free-tier constraints.
+Some of the things I’ve built:
 
-→ A live market data pipeline for a hedge fund — streaming NSE futures via WebSocket-to-TCP bridge into a MATLAB trading system, processing millions of ticks with zero data loss.
+→ Built a full edtech platform from scratch — covering backend systems, frontend flows, and AI-assisted learning. Handled ~1,000 concurrent users with API response times under 180ms.
 
-→ Inherited a broken production backend for a social voice app — re-architected, stabilized real-time voice rooms, and shipped production-ready code within one month, without touching production data.
+→ Designed and implemented a low-latency market data system bridging live NSE futures feeds into a MATLAB trading environment, processing millions of ticks with zero data loss and near-native performance.
 
-→ Built the complete digital infrastructure for a multi-brand commerce group — enterprise websites, Shopify performance optimization (LCP 12s → 1.7s), analytics, SEO, and growth operations as the sole engineer.
+→ Took over a broken backend for a voice-based social app — stabilized real-time systems under load, fixed race conditions, and got it into a production-ready state within a month without touching existing production data.
 
-My approach: I design systems under real constraints — not ideal infrastructure, but production-grade results with what's actually available. I care about reliability, cost-awareness, and shipping things that work when it matters.
+→ Built and optimized systems for a multi-brand commerce setup — engineered a 14-phase automated AI pipeline for SEO intelligence, improved performance (LCP 12s → 1.7s), and developed internal business automations.
 
-Stack: Node.js, Python, MongoDB, AWS, React, LangChain, WebSockets, Event-Driven Architecture, REST APIs, PostgreSQL, Redis
+I’ve owned systems end-to-end while working closely with designers, product teams, and external partners to ship complete products.
+
+I don’t approach problems stack-first. Most of my work involves understanding constraints, making trade-offs between speed, reliability, and cost, and then building systems that hold up beyond the first few users.
+
+What I care about is simple:
+systems that work reliably, behave predictably, and don’t break the moment real users show up.
+
+Stack: Node.js, Python, MongoDB, AWS, React, LangChain, Crawl4AI, WebSockets, Event-Driven Architecture, REST APIs, PostgreSQL, Redis
 
 I'm open to backend, systems, or full-stack roles at startups where I can own technical systems end-to-end. If you're building something real, let's talk.
 
@@ -140,18 +148,30 @@ I'm open to backend, systems, or full-stack roles at startups where I can own te
 ```
 Led all technical systems across a multi-brand group — web, commerce, analytics, and growth — as the sole engineer.
 
+• Engineered a 14-phase automated AI SEO pipeline transforming raw website crawls into prioritized, evidence-backed strategy playbooks — leveraging Crawl4AI, LiteLLM, and a multi-agent orchestration pattern (E-E-A-T, SERP, Entity, Psychology) to reduce manual audit time from weeks to hours.
+
+• Built a suite of internal tools and automations to handle daily business operations, including custom pixel tracking, ad script automation (Meta, Amazon), and crawlability fixes — replacing high-cost 3rd-party Shopify apps with in-house technical components to eliminate recurring overhead.
+
 • Built a React enterprise website (Jayshree International) end-to-end using an atomic design system with centralized theming and data config — achieved 0.4s LCP on an image-and-video-heavy page.
 
 • Reduced LCP from 12s to 1.7s on media-heavy Shopify storefronts through lazy loading, asset optimization, and delivery strategy.
 
-• Led technical SEO, analytics, and growth operations across brands — Meta Pixel debugging, ad script automation, and crawlability fixes — replacing third-party Shopify apps with in-house components to eliminate recurring costs.
-
 • Implemented multi-platform analytics and ad-tracking (Google Analytics, Microsoft Clarity, Meta Pixel) across brands, enabling data-driven growth decisions.
 
-Stack: React, Shopify (Liquid), Google Analytics, Microsoft Clarity, Meta Pixel, Atomic Design, Core Web Vitals
+Stack: Node.js, React, Agentic AI, Shopify (Liquid), Crawl4AI, LiteLLM, Google Analytics, Atomic Design, Core Web Vitals
 ```
 
-**Skills to tag:** React, Shopify, Google Analytics, SEO, Performance Optimization, Web Development, JavaScript
+**Skills to tag:** React, Shopify, Agentic AI, Google Analytics, SEO, Web Performance, Core Web Vitals, Asset Optimization, JavaScript
+
+**Media to attach:**
+* **Link: [Enterprise React Website | Performance-First Architecture](https://jayshreeinternational.com)**
+  * *Description:* Built a custom React storefront for Jayshree International from scratch. Focused on an atomic design system and high-performance rendering, achieving a 0.4s LCP on image-heavy pages.
+
+* **Link: [ECOWELL Online Store | Commerce & SEO](https://ecowellonline.com)**
+  * *Description:* Managed technical infrastructure and growth operations for the primary brand storefront. Replaced costly 3rd-party apps with custom internal components to improve margins and performance.
+
+* **Image/Screenshot: [Core Web Vitals Optimization | 12s → 1.7s LCP]**
+  * *Description:* Optimized multiple high-traffic Shopify storefronts (including ECOWELL Online) to meet Core Web Vitals targets. Implemented lazy loading, asset optimization, and script prioritization strategies.
 
 ---
 
@@ -168,16 +188,23 @@ Built an AI-powered edtech platform entirely from scratch — full product, full
 
 • Architected a service-separated backend deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints. Built a live class system replacing paid Zoom integration — instructor video prioritization, teacher controls, live comments, and in-class polls.
 
-• Built a LangChain + Google AI pipeline for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A. Validated outputs against a structured test suite covering factual accuracy and content safety.
+• Built a LangChain + Google AI pipeline for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A. Validated outputs against a structured test suite covering factual accuracy, edge cases, and content safety boundaries.
 
-• Built a custom behavioral analytics pipeline (replacing Google Analytics) modeling engagement metrics — streaks, watch time, playback speed, quiz performance, AI usage — with client-side buffering and batched sync.
+• Built a custom behavioral analytics pipeline (replacing Google Analytics) modeling engagement metrics — streaks, watch time, playback speed, quiz performance, AI usage — with IndexedDB client-side buffering and batched sync.
 
 • Built a community discussion platform with syllabus-aware auto-tagging, AI-generated first responses, threaded discussions, and a custom ranking algorithm.
 
-Stack: Node.js, React, Redux, MongoDB, LangChain, Google AI, JWT, Razorpay, AWS
+Stack: Node.js, React, Redux, MongoDB, LangChain, Agentic AI, Google AI, JWT, IndexedDB, AWS
 ```
 
-**Skills to tag:** Node.js, MongoDB, React, LangChain, AWS, REST APIs, AI/ML, Full-Stack Development, Software Architecture
+**Skills to tag:** Node.js, MongoDB, React, LangChain, Agentic AI, AWS, REST APIs, AI/ML, Full-Stack Development, Software Architecture
+
+**Media to attach:**
+* **Link: [AI-Powered EdTech Platform | Full-Stack Architecture]([URL])**
+  * *Description:* Built a complete edtech platform from scratch—30+ screens in React/Redux with a Node.js/MongoDB backend. Covering authentication, test engine, course delivery, and real-time analytics. Load-tested to 1,000 concurrent users with sub-180ms API responses.
+
+* **Link: [AI Tutoring & Live Class Infrastructure (Testing Environment)]([URL])**
+  * *Description:* Demonstration of the LangChain + Google AI pipeline and service-separated backend. Shows the live class system, syllabus-scoped Q&A, and interactive AI-generated learning tools deployed within AWS free-tier constraints.
 
 ---
 
@@ -190,18 +217,18 @@ Stack: Node.js, React, Redux, MongoDB, LangChain, Google AI, JWT, Razorpay, AWS
 ```
 Inherited a broken production backend for a social voice app; stabilized, re-architected, and production-readied it solo within one month.
 
-• Took ownership of a fragmented, undocumented Node.js backend; refactored and stabilized the system — re-architecting into OOP-based, feature-scoped modules — while preserving all production data and behavior.
+• Took ownership of a fragmented, undocumented Node.js backend; refactored and stabilized the system — re-architecting into OOP-based, feature-scoped modules designed for future microservice migration — while preserving all production data and behavior.
 
-• Stabilized a real-time voice room system with seat-based speaking, gifting, locking, and listener-only modes using an event-driven backend. Load-tested under simulated parallel sessions to surface and resolve race conditions.
+• Stabilized a real-time voice room system with seat-based speaking, gifting, locking, and listener-only modes using an event-driven backend. Load-tested under simulated parallel sessions to surface and resolve race conditions before production.
 
-• Built hierarchical monetization across a 4-tier principal hierarchy — wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by automated end-to-end tests.
+• Built hierarchical monetization across a 4-tier principal hierarchy — wallet flows, commissions, salaries, moderation, bans, and governance tooling.
 
-• Designed reliable background job processing for rewards, event closures, and settlements using Agenda with MongoDB.
+• Designed reliable background job processing for rewards, event closures, and settlements using Agenda with MongoDB; backed by automated end-to-end tests covering edge cases and settlement correctness.
 
 Stack: Node.js, MongoDB, Event-Driven Architecture, Agenda, OAuth, AWS, WebSockets
 ```
 
-**Skills to tag:** Node.js, Event-Driven Architecture, MongoDB, Backend Development, Real-Time Systems, WebSockets, Software Architecture
+**Skills to tag:** Node.js, Event-Driven Architecture, MongoDB, Backend Development, Automated Testing, Distributed Systems, WebSockets, Software Architecture
 
 ---
 
@@ -224,7 +251,7 @@ Engineered a live market data pipeline for a hedge fund's NSE futures trading sy
 Stack: Python, MATLAB, WebSockets, TCP/IP, MessagePack, Parallel Computing
 ```
 
-**Skills to tag:** Python, WebSockets, Data Pipelines, Real-Time Systems, FinTech, Performance Optimization
+**Skills to tag:** Python, MATLAB, WebSockets, Data Engineering, Distributed Systems, FinTech, Scalability
 
 ---
 
@@ -248,7 +275,7 @@ Add these as LinkedIn "Projects" (under the Add Profile Section menu):
 ```
 A production-grade, low-latency pipeline streaming live NSE futures data into a MATLAB trading system. Python WebSocket-to-TCP bridge with binary serialization (MessagePack), auto-reconnection, and in-memory O(1) snapshot access. Validated across millions of market ticks with zero data loss.
 ```
-**Skills:** Python, WebSockets, Data Engineering, Real-Time Systems
+**Skills:** Python, WebSockets, Data Engineering, Distributed Systems
 
 ### Project 2: Curriculum Analytics & Exam Pattern Modeling
 ```
@@ -284,10 +311,10 @@ LinkedIn shows **top 3 skills** prominently. Order matters.
 11. Full-Stack Development
 12. LangChain
 13. Backend Development
-14. Performance Optimization
+14. Scalability
 15. Microservices
-16. Real-Time Systems
-17. Data Pipelines
+16. Distributed Systems
+17. Data Engineering
 18. Git
 19. Redux
 20. SQL / SQLite
@@ -315,7 +342,8 @@ Use the Featured section to pin **2–3 items** that act as visual proof. This s
 
 **Item 2:** Resume PDF
 - Type: Media (upload PDF)
-- This makes your resume instantly downloadable from your profile
+- Title: `Saahil Basak | Systems & Product Engineer | Resume 2026`
+- Description: `Featured experience in 14-phase AI pipelines, low-latency market data bridges, and scalable edtech architectures.`
 
 **Item 3 (optional):** A LinkedIn post or article you've written about a technical topic (see Section 13)
 
@@ -410,20 +438,15 @@ LinkedIn has a "Providing Services" section. Enable it.
 
 **Service page description:**
 ```
-I build production-grade backend systems for startups and technical teams.
+I build backend systems that survive real users. I specialize in scaling production platforms, 14-phase AI pipelines, and low-latency data streams.
 
-What I do:
-• Backend architecture and API development (Node.js, Python, MongoDB, AWS)
-• Real-time system design (WebSockets, event-driven architecture)
-• AI/LLM integration pipelines (LangChain, Google AI)
-• Performance optimization and system stabilization
-• Legacy codebase modernization and refactoring
+Services:
+• Backend & API Design (Node.js, Python, AWS)
+• Real-time Systems & WebSockets
+• AI/LLM Integration (LangChain, Agents)
+• System Stabilization & Refactoring
 
-I've built complete platforms from scratch, stabilized broken production systems under pressure, and engineered low-latency data pipelines for financial trading. I work best when I can own the technical system end-to-end.
-
-Typical engagement: 1–6 month contracts. I scope, build, test, and ship.
-
-Open to freelance, contract, and consulting engagements.
+I own the technical system end-to-end—from scoping to shipping. Available for 1–6 month contracts and technical consulting.
 → saahilbasak@gmail.com
 ```
 

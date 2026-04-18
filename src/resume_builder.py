@@ -106,10 +106,18 @@ def fetch_job_tags(conn: sqlite3.Connection, job_id: str) -> list[str]:
     return [row["name"] for row in cursor.fetchall()]
 
 
-def group_by_role(achievements: list[dict], style: dict) -> list[dict]:
-    """Group achievements by company+role for the experience section."""
+def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[str] | None = None) -> list[dict]:
+    """Group achievements by company+role for the experience section.
+
+    Args:
+        achievements: List of achievement dicts with tags.
+        style: Style guide dict with max_roles, max_bullets_per_role, max_tech_per_role.
+        target_job_tags: Optional list of tags to filter/rank tech by; if provided,
+                        each role's tech is ranked by overlap. Tech is ALWAYS limited to max_tech_per_role.
+    """
     max_roles = style.get("max_roles", 4)
     max_bullets = style.get("max_bullets_per_role", 5)
+    max_tech_per_role = style.get("max_tech_per_role", 8)
 
     roles: dict[str, dict] = {}
     for ach in achievements:
@@ -146,28 +154,79 @@ def group_by_role(achievements: list[dict], style: dict) -> list[dict]:
                 not role_entry["start_date"] or ach["date_start"] < role_entry["start_date"]
             ):
                 role_entry["start_date"] = ach["date_start"]
-            if ach.get("date_end") and (
-                role_entry["end_date"] is None or ach["date_end"] > role_entry["end_date"]
-            ):
-                role_entry["end_date"] = ach["date_end"]
+            # Expand end date (None means Present, which always wins)
+            if role_entry["end_date"] is not None:
+                if ach.get("date_end") is None:
+                    role_entry["end_date"] = None
+                elif ach["date_end"] > role_entry["end_date"]:
+                    role_entry["end_date"] = ach["date_end"]
 
-    # Finalize: convert tag sets to sorted tech lists, remove internal key
+    # Finalize: convert tag sets to tech lists, filtering and ranking by target job tags if provided
     for r in roles.values():
-        r["tech"] = sorted(r.pop("_tags"))
+        all_tags = r.pop("_tags")
+
+        # Calculate frequency for this role's achievements
+        tag_freq = {}
+        for ach in achievements:
+            if ach.get("company") == r["company"] and ach.get("role") == r["role"]:
+                for tag in ach.get("tags", []):
+                    tag_freq[tag] = tag_freq.get(tag, 0) + 1
+
+        if target_job_tags and len(target_job_tags) > 0:
+            # Rank tags: prioritize job matches, then by frequency within this role
+            job_tag_set = set(target_job_tags)
+            is_job_match = lambda tag: 1 if tag in job_tag_set else 0
+            ranked_tags = sorted(
+                all_tags,
+                key=lambda tag: (is_job_match(tag), tag_freq.get(tag, 0)),
+                reverse=True
+            )
+            r["tech"] = sorted(ranked_tags[:max_tech_per_role])
+        else:
+            # No target job — rank by frequency within this role's achievements
+            ranked_tags = sorted(tag_freq.keys(), key=lambda t: tag_freq[t], reverse=True)
+            r["tech"] = sorted(ranked_tags[:max_tech_per_role])
 
     # Return top N roles by number of bullets (proxy for relevance)
     sorted_roles = sorted(roles.values(), key=lambda r: len(r["bullets"]), reverse=True)
     return sorted_roles[:max_roles]
 
 
-def derive_skills(achievements: list[dict]) -> dict[str, list[str]]:
-    """Derive skills summary from selected achievements' tags."""
-    all_tags = set()
-    for ach in achievements:
-        all_tags.update(ach.get("tags", []))
+def derive_skills(achievements: list[dict], target_job_tags: list[str] | None = None, max_skills: int = 15) -> dict[str, list[str]]:
+    """Derive curated skills summary from achievements' tags.
 
-    # Simple grouping — can be enhanced with tag metadata
-    return {"Technologies": sorted(all_tags)}
+    Args:
+        achievements: List of achievement dicts with tags.
+        target_job_tags: Optional list of job tags to rank/filter by.
+                        If provided, skills are ranked by: (1) direct match in job tags,
+                        then (2) frequency in achievements.
+        max_skills: Maximum number of skills in Technologies section (always enforced).
+
+    Returns:
+        Dict with "Technologies" key mapping to a ranked list of skills.
+    """
+    all_tags = set()
+    tag_frequency = {}
+    for ach in achievements:
+        for tag in ach.get("tags", []):
+            all_tags.add(tag)
+            tag_frequency[tag] = tag_frequency.get(tag, 0) + 1
+
+    if target_job_tags and all_tags:
+        # Rank tags: prioritize direct matches in job_tags, then by frequency
+        job_tag_set = set(target_job_tags)
+        is_job_match = lambda tag: 1 if tag in job_tag_set else 0
+        ranked_tags = sorted(
+            all_tags,
+            key=lambda tag: (is_job_match(tag), tag_frequency.get(tag, 0)),
+            reverse=True
+        )
+        # Limit to max_skills, then sort for consistency
+        return {"Technologies": sorted(ranked_tags[:max_skills])}
+    else:
+        # No target job — rank by frequency across achievements, limit to max_skills
+        ranked_tags = sorted(tag_frequency.keys(), key=lambda t: tag_frequency[t], reverse=True)
+        return {"Technologies": sorted(ranked_tags[:max_skills])}
 
 
 def build_resume(
@@ -213,10 +272,10 @@ def build_resume(
             )
 
         # Build experience section
-        experience = group_by_role(achievements, style)
+        experience = group_by_role(achievements, style, target_job_tags=job_tags or None)
 
-        # Derive skills
-        skills = derive_skills(achievements)
+        # Derive skills (curated by job relevance if target job exists)
+        skills = derive_skills(achievements, target_job_tags=job_tags or None, max_skills=15)
 
         # Build resume structure
         resume_id = generate_uuid()

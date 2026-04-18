@@ -1,0 +1,49 @@
+{
+  "id": "23aeb3f8-1be9-4e72-b87e-6325751032da",
+  "company": "Ping Data Intelligence",
+  "title": "Senior Software Engineer",
+  "url": "https://news.ycombinator.com/item?id=47601859",
+  "location": "Delhi, India",
+  "description": "Senior Software Engineer | Ping Data Intelligence | ONSITE (Delhi, India) | Full-Time | https://www.pingintel.com\n\nPing Data Intelligence is a dynamic startup based in Miami, FL, revolutionizing the property insurance sector with cutting-edge web technologies and ML-powered tools. Despite rapid growth, we retain the stability of a self-funded, profitable company. Role Overview: As a Senior Software Engineer at Ping, you will work onsite in Delhi, India, sitting alongside our data entry team to increase efficiency, streamline processes through ML and UI improvements, and triage and fix bugs that occur overnight (US time). You will have a direct, daily impact on production quality and team productivity. Occasional work from home is available. Responsibilities:\n\nWork closely with the data entry team to identify bottlenecks, streamline workflows, and build tooling that increases throughput and accuracy. Develop and implement ML-driven and UI-based improvements to internal processes. Triage and resolve production bugs that arise overnight, ensuring smooth operations for US-based customers each morning. Collaborate with the US-based engineering team to integrate APIs, optimize data flow, and ship frontend and backend improvements. Oversee projects from problem identification through deployment, including architecting solutions, running experiments, and managing rollouts.",
+  "requirements": [
+    "Minimum 5 years of experience in software development",
+    "Strong proficiency in React, TypeScript, and modern frontend practices",
+    "Comfort working across the stack — willingness to dig into backend (Python/Django) and ML pipelines as needed",
+    "Proven track record of deploying and maintaining production web applications",
+    "Strong debugging and problem-solving skills, especially under time pressure"
+  ],
+  "preferred_qualifications": [
+    "Experience with machine learning workflows or data processing pipelines",
+    "Familiarity with Python/Django backend development",
+    "Knowledge of cloud services (AWS) and containerization (Docker)",
+    "Experience in insurance, fintech, or data-intensive industries"
+  ],
+  "salary_range": null,
+  "tags": [
+    "react",
+    "typescript",
+    "python",
+    "django",
+    "scss",
+    "redux-toolkit",
+    "jest",
+    "webpack",
+    "nodejs",
+    "git",
+    "amazon-web-services",
+    "machine-learning",
+    "docker"
+  ],
+  "status": "bookmarked",
+  "posted_date": null,
+  "deadline": null,
+  "applied_date": null,
+  "resume_variant_id": null,
+  "cover_letter_path": null,
+  "referral_contact_id": null,
+  "narrative_angle": null,
+  "notes": "Extracted Job ID: ycombinator_47601859",
+  "follow_up_dates": [],
+  "created_at": "2026-04-09T10:27:28.879055+00:00",
+  "updated_at": "2026-04-09T10:27:28.879384+00:00"
+}

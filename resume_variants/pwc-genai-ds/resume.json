@@ -1,0 +1,178 @@
+{
+  "id": "461d1750-55d2-4a88-880c-b97a717b0386",
+  "name": "pwc-genai-ds",
+  "persona": "product_engineer",
+  "target_job_id": "84b69404-1640-471f-97c2-edc67b511dc3",
+  "header": {
+    "name": "Saahil Basak",
+    "title": "GenAI Data Scientist",
+    "email": "saahilbsk@gmail.com",
+    "phone": "+91 81002 96574",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "logo.png",
+    "summary": "Product-minded GenAI Data Scientist & Systems Engineer with a track record of taking ownership and building systems from scratch. Specializing in leveraging tech to solve actual business challenges\u2014from architecting scalable event-driven backends to developing multi-agent AI features, LangChain pipelines, and high-velocity data ingestion systems."
+  },
+  "experience": [
+    {
+      "company": "ECOWELL Health & Beauty Pvt Ltd",
+      "url": "https://www.ecowellonline.com/",
+      "display_url": "ecowellonline.com",
+      "role": "Software Engineer",
+      "start_date": "2025-12-01",
+      "end_date": null,
+      "bullets": [
+        "Built a \\textbf{14-phase agentic AI pipeline} automating \\textbf{SEO audits}: async crawling (Crawl4AI) \\textrightarrow{} normalization \\textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \\textrightarrow{} \\textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours.",
+        "Diagnosed LCP bottlenecks on \\textbf{media-heavy Shopify storefronts}; drove LCP from \\textbf{12s to 1.7s} (86% improvement) through lazy loading, asset optimization, and delivery strategy.",
+        "\\textbf{Architected and delivered} the \\href{https://jayshreeinternational.in/}{Jayshree International} \\textbf{enterprise website} in React using an atomic design system with centralized theming and data con\ufb01g; achieved \\textbf{1.5s LCP} on an image-and-video-heavy page."
+      ],
+      "achievement_ids": [
+        "60a8980d-64c0-4d6b-b9e9-b63ac38b9502",
+        "cd4838a1-8ff0-40f4-8385-2d63cb0bf3b8",
+        "f3b750d0-8f62-4559-b267-37ab77f90231"
+      ],
+      "tech": [
+        "Generative AI",
+        "crewAI",
+        "React",
+        "Python",
+        "SEO Automation",
+        "Core Web Vitals"
+      ]
+    },
+    {
+      "company": "Ayla Voice Chat",
+      "url": "https://play.google.com/store/apps/details?id=com.aylavoice.chatapp",
+      "display_url": "Google Play",
+      "role": "Backend Engineer",
+      "start_date": "2025-09-01",
+      "end_date": "2025-12-01",
+      "bullets": [
+        "Designed \\textbf{event-driven backend} for real-time voice rooms; load-tested under simulated parallel sessions to \\textbf{resolve race conditions} before production.",
+        "Built \\textbf{hierarchical monetization} including wallet flows and settlements; backed by \\textbf{automated end-to-end tests} on \\textbf{AWS}.",
+        "Took ownership of \\textbf{fragmented Node.js backend}; refactored and \\textbf{stabilized the system} within one month while \\textbf{preserving all production data}."
+      ],
+      "achievement_ids": [
+        "90daaa69-7a73-47c1-bac6-f266c387ef44",
+        "22d1842d-b301-4d65-a6c8-6c8d25de876f",
+        "8cc6f1b9-b829-4d84-95e1-fcdfcb5943f2",
+        "dd44f96e-210b-4d2d-942c-7a596de2993c",
+        "168b990b-2236-4504-b55c-43db454e71ed"
+      ],
+      "tech": [
+        "Node.js",
+        "AWS",
+        "MongoDB",
+        "WebSockets",
+        "Event-Driven Architecture",
+        "Microservices"
+      ]
+    },
+    {
+      "company": "Medjeex Edutech Pvt Ltd",
+      "url": "https://medjeex.com/",
+      "display_url": "medjeex.com",
+      "role": "Software Engineer",
+      "start_date": "2024-11-01",
+      "end_date": "2025-11-01",
+      "bullets": [
+        "Built \\textbf{complete edtech platform} from scratch \\textbf{across 30+ screens} with a \\textbf{Node.js/MongoDB backend} \u2014 covering authentication, test engine, course delivery, and AI-assisted learning.",
+        "Built \\textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated \ufb01rst responses, threaded discussions, and \\textbf{custom ranking algorithm} balancing recency, activity, and historical relevance.",
+        "Built \\textbf{Python analytics pipeline} to model \\textbf{historical CBSE exam patterns} and \\textbf{Bloom's taxonomy distribution} to inform \\textbf{syllabus prioritization}.",
+        "Built \\textbf{LangChain pipeline} for syllabus-scoped Q&A; validated outputs against a \\textbf{structured test suite} covering \\textbf{content safety boundaries}.",
+        "Built custom \\textbf{behavioral analytics pipeline} with \\textbf{IndexedDB client-side buffering} and \\textbf{batched sync} to minimize API load."
+      ],
+      "achievement_ids": [
+        "cd62feea-7790-4f23-964c-48353a0d7711",
+        "63fc057f-0176-404b-8fec-9b3d25652a05",
+        "05804f97-2c62-44d0-bab8-3ae85ed75915",
+        "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
+        "32094f6e-3201-4017-aafc-4a04aae7a742"
+      ],
+      "tech": [
+        "React",
+        "Node.js",
+        "MongoDB",
+        "LangChain",
+        "Generative AI",
+        "Analytics",
+        "AWS",
+        "SQLite",
+        "Pattern Modeling",
+        "Heatmapping"
+      ]
+    },
+    {
+      "company": "Freelance \u2014 Hedge Fund Client",
+      "role": "Freelance Engineer",
+      "start_date": "2026-01-01",
+      "end_date": "2026-02-28",
+      "bullets": [
+        "\\textbf{Designed ingestion pipeline} for \\textbf{live NSE market feeds} via Python WebSocket-to-TCP bridge; achieved \\textbf{sub-millisecond reads} through \\textbf{concurrent symbol handling}."
+      ],
+      "achievement_ids": [
+        "74e1bd12-ca44-4a3f-bb6e-8dbe5d7007c0"
+      ],
+      "tech": [
+        "Python",
+        "TCP/IP",
+        "WebSockets",
+        "Data Pipelines",
+        "Parallel Computing",
+        "MATLAB"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 \u2013 2024"
+    }
+  ],
+  "skills": {
+    "Languages": [
+      "Python",
+      "JavaScript (ES6+)",
+      "SQL"
+    ],
+    "Frontend & Edge": [
+      "React",
+      "Next.js",
+      "Redux",
+      "Shopify",
+      "Core Web Vitals"
+    ],
+    "Backend & Cloud": [
+      "Node.js",
+      "AWS",
+      "MongoDB",
+      "Microservices",
+      "WebSockets",
+      "Event-Driven Architecture",
+      "TCP/IP",
+      "SQLite"
+    ],
+    "AI & Data Pipelines": [
+      "Generative AI",
+      "LangChain",
+      "Agentic AI (crewAI)",
+      "Data Ingestion",
+      "Behavioral Analytics",
+      "Pattern Modeling",
+      "Statistical Analysis"
+    ]
+  },
+  "certifications": [],
+  "projects": [],
+  "metadata": {
+    "generation_timestamp": "2026-04-17T11:46:14.911668+00:00",
+    "achievement_count": 15,
+    "tag_coverage": {}
+  },
+  "created_at": "2026-04-17T11:46:14.911956+00:00"
+}
