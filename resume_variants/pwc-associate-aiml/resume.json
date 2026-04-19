@@ -1,11 +1,11 @@
 {
-  "id": "4ed30c64-7d6a-4e5e-bd36-cc3de9cdfa68",
+  "id": "fb31d5c0-31f5-4f6a-a0fc-bb9c76cd08c1",
   "name": "pwc-associate-aiml",
   "persona": "default",
   "target_job_id": null,
   "header": {
     "name": "Saahil Basak",
-    "title": "Backend & Systems Engineer",
+    "title": "Applied AI Systems Architect",
     "email": "saahilbasak@gmail.com",
     "phone": "+91 90512 62211",
     "location": "Delhi, India",
@@ -13,8 +13,8 @@
     "linkedin_display": "linkedin.com/in/saahilbasak",
     "github_url": "https://github.com/thecuriouscatmeow",
     "github_display": "github.com/thecuriouscatmeow",
-    "logo_path": "logo.jpg",
-    "summary": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups."
+    "logo_path": "logo.png",
+    "summary": "AI Systems Architect with production experience designing and implementing AI agents, RAG pipelines, multi-database systems, and automation workflows. Proven ability to architect at scale across Node.js, Python, C, and MATLAB. Daily practitioner of translating architectural patterns across languages and frameworks — proving that great systems architecture transcends any single toolchain."
   },
   "experience": [
     {
@@ -23,53 +23,29 @@
       "start_date": "2024-11-01",
       "end_date": "2025-11-01",
       "bullets": [
-        "Built \\textbf{complete edtech platform} from scratch — \\textbf{full-stack across 30+ screens} in React/Redux and a \\textbf{Node.js/MongoDB backend} — covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.",
-        "Built \\textbf{LangChain pipeline} for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A. Validated model outputs against \\textbf{structured test suite} covering factual accuracy, edge cases, and \\textbf{content safety boundaries}.",
-        "Built custom \\textbf{behavioral analytics pipeline} (replacing Google Analytics) modeling engagement metrics — streaks, watch time, playback speed, quiz performance, AI usage — with \\textbf{IndexedDB client-side buffering} and \\textbf{batched sync} to minimize API load.",
-        "Built \\textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, threaded discussions, and \\textbf{custom ranking algorithm} balancing recency, activity, and historical relevance.",
-        "Architected \\textbf{service-separated backend} deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints to isolate peak-load domains. Built \\textbf{live class system} replacing paid Zoom integration — instructor video prioritization, teacher controls, live comments, and in-class polls."
+        "Architected \\textbf{multi-stage RAG pipeline} (LangChain) with \\textbf{structured evaluation framework} — validating factual accuracy, edge cases, and safety boundaries through automated test suites. Designed schema for knowledge retrieval (course sections, concept hierarchies) and tuned prompt chains for consistency across Q&A, notes generation, and explanations.",
+        "Designed \\textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, and \\textbf{custom ranking algorithm} balancing recency, activity, and historical relevance — demonstrating architecture for balancing user engagement signals.",
+        "Designed \\textbf{microservice architecture} across independent services (auth, tests, courses, AI, analytics) with clear separation of concerns and async communication patterns. \\textbf{Decision: avoided monolith scaling bottlenecks} by isolating AI-intensive workloads; used AWS free-tier constraints as architectural forcing function.",
+        "Built \\textbf{live class system} replacing paid Zoom integration with instructor video prioritization, teacher controls, and real-time polling — demonstrating event-driven system design for concurrent user interactions.",
+        "Engineered \\textbf{behavioral analytics system} with \\textbf{client-side buffering + batched sync} strategy — traded real-time precision for API efficiency. Designed event schema to capture engagement signals (watch time, quiz performance, AI tool usage) and built ranking algorithms to identify high-engagement content."
       ],
       "achievement_ids": [
-        "cd62feea-7790-4f23-964c-48353a0d7711",
         "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
-        "32094f6e-3201-4017-aafc-4a04aae7a742",
         "63fc057f-0176-404b-8fec-9b3d25652a05",
-        "05804f97-2c62-44d0-bab8-3ae85ed75915"
+        "cd62feea-7790-4f23-964c-48353a0d7711",
+        "05804f97-2c62-44d0-bab8-3ae85ed75915",
+        "32094f6e-3201-4017-aafc-4a04aae7a742"
       ],
       "tech": [
-        "admin-tooling",
-        "ai-integration",
-        "ai-pipeline",
-        "amazon-web-services",
-        "analytics-pipelines",
-        "automation",
-        "behavioral-analytics",
-        "community-platform",
-        "cost-aware-architecture",
-        "document-processing",
-        "edtech",
-        "full-stack",
-        "gemini-api",
-        "indexeddb",
-        "javascript",
-        "jwt",
+        "rag-design",
+        "evaluation-frameworks",
         "langchain",
-        "live-streaming",
         "llm",
-        "load-testing",
         "microservices",
         "mongodb",
-        "natural-language-processing",
         "nodejs",
-        "performance-optimization",
-        "python",
-        "ranking-algorithm",
-        "react",
-        "real-time-systems",
-        "redux",
-        "rest-api",
-        "software-architecture",
-        "voice-interface"
+        "natural-language-processing",
+        "prompt-engineering"
       ]
     },
     {
@@ -78,41 +54,29 @@
       "start_date": "2025-09-01",
       "end_date": "2025-12-01",
       "bullets": [
-        "Designed \\textbf{event-driven backend} for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to \\textbf{surface and resolve race conditions} before production.",
-        "Built \\textbf{hierarchical monetization} across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by \\textbf{automated end-to-end tests} covering edge cases and settlement correctness, deployed on \\textbf{AWS}.",
-        "Designed reliable \\textbf{background job processing} for rewards, event closures, and settlements using \\textbf{Agenda with MongoDB}; backed by automated end-to-end tests covering edge cases and \\textbf{settlement correctness}.",
-        "Took ownership of \\textbf{fragmented, undocumented Node.js backend}; refactored and \\textbf{stabilized the system} within one month — re-architecting into OOP-based, feature-scoped modules — while \\textbf{preserving all production data} and behavior.",
-        "Rebuilt architecture with clear separation of concerns and feature-scoped modules designed for \\textbf{future microservice migration}, replacing an ad-hoc codebase with a \\textbf{maintainable, extensible structure}."
+        "Architected \\textbf{event-driven system} for real-time voice rooms with \\textbf{race condition prevention} through deliberate ordering guarantees. \\textbf{Decision: event-sourcing approach} ensured consistency under concurrent speaker changes, seat locking, and gifting transactions.",
+        "Designed \\textbf{multi-tier settlement system} — commissions, salaries, moderation payouts — with \\textbf{automated end-to-end tests} validating ledger correctness. Built \\textbf{idempotent job processing} (Agenda + MongoDB) to handle failures without double-charging.",
+        "Inherited \\textbf{undocumented, fragmented codebase} and \\textbf{refactored into feature-scoped modules} designed for future microservice migration. Applied OOP patterns to isolate business logic from infrastructure — same architecture pattern used across Node.js, Python, and personal systems.",
+        "Implemented \\textbf{governance tooling} for moderation, bans, and role-based access control — demonstrating principled design of permission systems at scale.",
+        "Demonstrated \\textbf{rapid stabilization under pressure}: refactored and stabilized the system within one month while preserving all production data and behavior, proving ability to inherit and transform legacy systems."
       ],
       "achievement_ids": [
+        "dd44f96e-210b-4d2d-942c-7a596de2993c",
         "90daaa69-7a73-47c1-bac6-f266c387ef44",
         "22d1842d-b301-4d65-a6c8-6c8d25de876f",
         "8cc6f1b9-b829-4d84-95e1-fcdfcb5943f2",
-        "dd44f96e-210b-4d2d-942c-7a596de2993c",
         "168b990b-2236-4504-b55c-43db454e71ed"
       ],
       "tech": [
-        "agenda",
-        "agora-sdk",
-        "amazon-web-services",
+        "event-driven-architecture",
+        "settlement-systems",
+        "idempotent-processing",
+        "refactoring-patterns",
         "automated-testing",
         "background-jobs",
-        "codebase-stabilization",
-        "concurrency",
-        "event-driven-architecture",
-        "load-testing",
-        "microservices",
-        "monetization",
         "mongodb",
         "nodejs",
-        "object-oriented-programming",
-        "production-systems",
-        "real-time-systems",
-        "refactoring",
-        "settlement-systems",
-        "software-architecture",
-        "technical-debt",
-        "websockets"
+        "microservices"
       ]
     },
     {
@@ -121,48 +85,31 @@
       "start_date": "2025-12-01",
       "end_date": null,
       "bullets": [
+        "Diagnosed LCP bottlenecks on \\textbf{media-heavy Shopify storefronts}; drove LCP from \\textbf{12s to 1.7s} (86\\% improvement) through lazy loading, asset optimization, and delivery strategy.",
         "Architected and delivered the \\href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \\textbf{end-to-end} in React using an atomic design system with centralized theming and data config; achieved \\textbf{1.5s LCP} on an image-and-video-heavy page.",
-        "Diagnosed LCP bottlenecks on \\textbf{media-heavy Shopify storefronts}; drove LCP from \\textbf{12s to 1.7s} (86\\% improvement) through lazy loading, asset optimization, and delivery strategy."
+        "Built a \\textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) \\textrightarrow{} normalization \\textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \\textrightarrow{} \\textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours."
       ],
       "achievement_ids": [
+        "60a8980d-64c0-4d6b-b9e9-b63ac38b9502",
         "cd4838a1-8ff0-40f4-8385-2d63cb0bf3b8",
-        "60a8980d-64c0-4d6b-b9e9-b63ac38b9502"
+        "f3b750d0-8f62-4559-b267-37ab77f90231"
       ],
       "tech": [
         "atomic-design",
+        "claude",
         "core-web-vitals",
+        "crewai",
+        "e-commerce",
         "frontend",
         "full-stack",
+        "generative-ai",
+        "langchain",
         "liquid",
-        "performance-optimization",
-        "react",
-        "seo",
-        "shopify"
-      ]
-    },
-    {
-      "company": "Freelance — Hedge Fund Client",
-      "role": "Freelance Engineer",
-      "start_date": "2026-01-01",
-      "end_date": "2026-02-28",
-      "bullets": [
-        "Designed and deployed decoupled ingestion pipeline bridging \\textbf{live NSE futures market feeds} into MATLAB execution environment via Python \\textbf{WebSocket-to-TCP bridge}. Built binary serialization (\\textbf{MessagePack}) and auto-reconnection for data integrity and feed resilience. Implemented in-memory O(1) snapshot access for \\textbf{sub-millisecond reads} by the trading system, integrated with MATLAB's parallel processing (parpool) for \\textbf{concurrent symbol handling}."
-      ],
-      "achievement_ids": [
-        "74e1bd12-ca44-4a3f-bb6e-8dbe5d7007c0"
-      ],
-      "tech": [
-        "data-pipelines",
-        "fintech",
-        "matlab",
-        "messagepack",
-        "parallel-computing",
+        "llm",
         "performance-optimization",
         "python",
-        "real-time-systems",
-        "tcp-ip",
-        "trading-systems",
-        "websockets"
+        "seo",
+        "shopify"
       ]
     }
   ],
@@ -175,86 +122,96 @@
     }
   ],
   "skills": {
-    "Technologies": [
-      "admin-tooling",
-      "agenda",
-      "agent-orchestration",
-      "agora-sdk",
-      "ai-integration",
-      "ai-pipeline",
-      "amazon-web-services",
-      "analytics-pipelines",
-      "async",
-      "atomic-design",
-      "automated-testing",
-      "automation",
-      "background-jobs",
-      "behavioral-analytics",
-      "claude",
-      "codebase-stabilization",
-      "community-platform",
-      "concurrency",
-      "core-web-vitals",
-      "cost-aware-architecture",
-      "crewai",
-      "data-pipeline",
-      "data-pipelines",
-      "document-processing",
-      "e-commerce",
-      "edtech",
-      "event-driven-architecture",
-      "fintech",
-      "frontend",
-      "full-stack",
-      "gemini",
-      "gemini-api",
-      "generative-ai",
-      "indexeddb",
-      "javascript",
-      "jwt",
+    "AI Systems Architecture": [
       "langchain",
-      "liquid",
-      "litemlm",
-      "live-streaming",
       "llm",
-      "load-testing",
-      "matlab",
-      "messagepack",
+      "rag-design",
+      "agents",
+      "prompt-engineering",
+      "multi-database-architecture",
+      "evaluation-frameworks"
+    ],
+    "Core Architecture Patterns": [
+      "event-driven-architecture",
       "microservices",
-      "monetization",
-      "mongodb",
-      "multi-agent",
-      "natural-language-processing",
-      "nodejs",
-      "object-oriented-programming",
-      "parallel-computing",
-      "performance-optimization",
-      "production-systems",
-      "python",
-      "ranking-algorithm",
-      "react",
-      "real-time-systems",
-      "redux",
-      "refactoring",
-      "rest-api",
-      "seo",
       "settlement-systems",
-      "shopify",
-      "software-architecture",
-      "tcp-ip",
-      "technical-debt",
-      "trading-systems",
-      "voice-interface",
-      "web-crawling",
-      "websockets"
+      "idempotent-processing",
+      "refactoring-patterns",
+      "database-design",
+      "software-architecture"
+    ],
+    "Languages & Frameworks": [
+      "javascript",
+      "typescript",
+      "python",
+      "c",
+      "matlab"
+    ],
+    "Technologies & Platforms": [
+      "nodejs",
+      "mongodb",
+      "sqlite",
+      "amazon-web-services",
+      "real-time-systems",
+      "automated-testing",
+      "background-jobs"
+    ],
+    "Domain Expertise": [
+      "natural-language-processing",
+      "edtech",
+      "workflow-orchestration",
+      "frontend",
+      "performance-optimization"
     ]
   },
   "certifications": [],
-  "projects": [],
+  "projects": [
+    {
+      "name": "Career OS — Autonomous Job Application Pipeline",
+      "description": "\\textbf{Autonomous job application pipeline built end-to-end}: \\textbf{Playwright + Chrome CDP} scrapes portals on a cron \\textrightarrow{} \\textbf{LangChain relevance scoring} against expertise profile \\textrightarrow{} \\textbf{multi-variant resume generation} (achievement store, tag/impact ranking) \\textrightarrow{} \\textbf{AI-generated cover letters} \\textrightarrow{} auto-apply. Backed by \\textbf{Notion\\textrightarrow{}SQLite sync engine} with \\textbf{JSON Schema contracts at every data boundary}, \\textbf{CRM workflow agent} with relationship-aware follow-up scheduling and \\textbf{human-in-the-loop escalation}, and \\textbf{portfolio generation pipeline} (LaTeX + Next.js) --- \\textbf{production-grade multi-stage AI orchestration} identical to enterprise LLM pipeline patterns.",
+      "url": "https://github.com/thecuriouscatmeow/Life_OS/tree/main/Career",
+      "tags": [
+        "python",
+        "playwright",
+        "chrome-cdp",
+        "browser-automation",
+        "langchain",
+        "notion-api",
+        "sqlite",
+        "json-schema",
+        "ai-agents",
+        "workflow-orchestration",
+        "crm",
+        "cron",
+        "resume-generation"
+      ]
+    }
+  ],
   "metadata": {
-    "generation_timestamp": "2026-04-18T16:16:33.535202+00:00",
+    "generation_timestamp": "2026-04-18T16:26:33.918408+00:00",
     "achievement_count": 15,
-    "tag_coverage": {}
+    "tag_coverage": {
+      "artificial-intelligence": 0.0,
+      "machine-learning": 0.0,
+      "azure": 0.0,
+      "langchain": 1.0,
+      "semantic-kernel": 0.0,
+      "pytorch": 0.0,
+      "scikit-learn": 0.0,
+      "typescript": 0.0,
+      "csharp": 0.0,
+      "dotnet": 0.0,
+      "natural-language-processing": 1.0,
+      "llm": 1.0,
+      "azure-cognitive-services": 0.0,
+      "azure-machine-learning": 0.0,
+      "vectorization": 0.0,
+      "prompt-engineering": 0.0,
+      "data-engineering": 0.0,
+      "azure-data-factory": 0.0,
+      "azure-devops": 0.0,
+      "cicd": 0.0
+    }
   },
-  "created_at": "2026-04-18T16:16:33.535349+00:00"
+  "created_at": "2026-04-18T16:26:33.918526+00:00"
 }

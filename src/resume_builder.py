@@ -106,8 +106,38 @@ def fetch_job_tags(conn: sqlite3.Connection, job_id: str) -> list[str]:
     return [row["name"] for row in cursor.fetchall()]
 
 
+def _dates_overlap(start1: str | None, end1: str | None, start2: str | None, end2: str | None, tolerance_months: int = 1) -> bool:
+    """Return True if two date ranges overlap or are within tolerance_months of each other.
+
+    None end_date means "Present" (treated as today for comparison purposes).
+    Dates are ISO strings (YYYY-MM-DD or YYYY-MM).
+    """
+    from datetime import date
+
+    def _parse(d: str | None) -> date:
+        if d is None:
+            return date.today()
+        try:
+            parts = d[:7].split("-")
+            return date(int(parts[0]), int(parts[1]), 1)
+        except (ValueError, IndexError):
+            return date.today()
+
+    s1, e1 = _parse(start1), _parse(end1)
+    s2, e2 = _parse(start2), _parse(end2)
+
+    # Ranges overlap if one starts before the other ends (with tolerance)
+    from datetime import timedelta
+    tolerance = timedelta(days=tolerance_months * 31)
+    return s1 <= e2 + tolerance and s2 <= e1 + tolerance
+
+
 def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[str] | None = None) -> list[dict]:
     """Group achievements by company+role for the experience section.
+
+    If two different roles share the same company and overlapping/same date range
+    (within 1 month tolerance), they are merged into a combined role title
+    ("Role A / Role B") to avoid showing the same company twice.
 
     Args:
         achievements: List of achievement dicts with tags.
@@ -123,15 +153,39 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
     for ach in achievements:
         key = f"{ach.get('company', 'Unknown')}|{ach.get('role', 'Unknown')}"
         if key not in roles:
-            roles[key] = {
-                "company": ach.get("company", "Unknown"),
-                "role": ach.get("role", "Unknown"),
-                "start_date": ach.get("date_start", ""),
-                "end_date": ach.get("date_end"),
-                "bullets": [],
-                "achievement_ids": [],
-                "_tags": set(),
-            }
+            # Check if there's an existing entry for the same company with an overlapping date range
+            # If so, merge this role into that entry instead of creating a separate one.
+            company = ach.get("company", "Unknown")
+            role = ach.get("role", "Unknown")
+            merged_key = None
+            for existing_key, existing_entry in roles.items():
+                if (
+                    existing_entry["company"] == company
+                    and existing_entry["role"] != role
+                    and _dates_overlap(
+                        existing_entry["start_date"], existing_entry["end_date"],
+                        ach.get("date_start"), ach.get("date_end"),
+                    )
+                ):
+                    # Merge: combine role titles if not already combined
+                    existing_roles = existing_entry["role"].split(" / ")
+                    if role not in existing_roles:
+                        existing_entry["role"] = existing_entry["role"] + " / " + role
+                    # Point this key to the existing entry
+                    roles[key] = existing_entry
+                    merged_key = key
+                    break
+
+            if merged_key is None:
+                roles[key] = {
+                    "company": company,
+                    "role": role,
+                    "start_date": ach.get("date_start", ""),
+                    "end_date": ach.get("date_end"),
+                    "bullets": [],
+                    "achievement_ids": [],
+                    "_tags": set(),
+                }
 
         role_entry = roles[key]
         # Collect all tags across achievements for tech derivation
@@ -161,14 +215,24 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
                 elif ach["date_end"] > role_entry["end_date"]:
                     role_entry["end_date"] = ach["date_end"]
 
+    # Deduplicate: multiple keys may point to the same merged entry object.
+    # Use id() to find unique entries.
+    seen_ids: set[int] = set()
+    unique_roles: list[dict] = []
+    for entry in roles.values():
+        if id(entry) not in seen_ids:
+            seen_ids.add(id(entry))
+            unique_roles.append(entry)
+
     # Finalize: convert tag sets to tech lists, filtering and ranking by target job tags if provided
-    for r in roles.values():
+    for r in unique_roles:
         all_tags = r.pop("_tags")
 
-        # Calculate frequency for this role's achievements
+        # Calculate frequency for this role's achievements (match by company, any of the merged roles)
+        merged_role_names = set(r["role"].split(" / "))
         tag_freq = {}
         for ach in achievements:
-            if ach.get("company") == r["company"] and ach.get("role") == r["role"]:
+            if ach.get("company") == r["company"] and ach.get("role", "") in merged_role_names:
                 for tag in ach.get("tags", []):
                     tag_freq[tag] = tag_freq.get(tag, 0) + 1
 
@@ -188,7 +252,7 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
             r["tech"] = sorted(ranked_tags[:max_tech_per_role])
 
     # Return top N roles by number of bullets (proxy for relevance)
-    sorted_roles = sorted(roles.values(), key=lambda r: len(r["bullets"]), reverse=True)
+    sorted_roles = sorted(unique_roles, key=lambda r: len(r["bullets"]), reverse=True)
     return sorted_roles[:max_roles]
 
 
@@ -233,13 +297,16 @@ def build_resume(
     persona_name: str = "default",
     target_job_id: str | None = None,
     variant_name: str | None = None,
+    target_job_tags: list[str] | None = None,
 ) -> dict:
     """Build a resume variant.
 
     Args:
         persona_name: Name of persona to use for filtering.
-        target_job_id: Optional job ID to tailor the resume to.
+        target_job_id: Optional job ID to tailor the resume to (queries DB for tags).
         variant_name: Name for the output variant folder.
+        target_job_tags: Optional list of job tags to tailor skills and roles by.
+                        Used directly if provided; overrides target_job_id.
 
     Returns:
         The validated resume JSON dict.
@@ -250,8 +317,8 @@ def build_resume(
 
     try:
         # Determine filter tags
-        job_tags = []
-        if target_job_id:
+        job_tags = target_job_tags or []
+        if not job_tags and target_job_id:
             job_tags = fetch_job_tags(conn, target_job_id)
 
         filter_tags = job_tags or persona.get("priority_tags", [])

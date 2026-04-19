@@ -66,14 +66,11 @@
 % ============================================================
 
 \newcommand{\entryhead}[4]{%
-  \noindent
-  \begin{tabularx}{\linewidth}{@{}X r@{}}
-    {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1} &
-    {\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
-    {\fontsize{8.5}{10.5}\selectfont\color{accent}#2} &
-    {\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}
-  \end{tabularx}%
-  \vspace{0.5pt}%
+  \noindent{\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}%
+  \hfill{\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
+  \noindent{\fontsize{8.5}{10.5}\selectfont\color{accent}#2}%
+  \hfill{\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}%
+  \vspace{0.5pt}\par%
 }
 
 \newcommand{\projecthead}[2]{%
@@ -133,12 +130,11 @@
 
 ((* for job in experience *))
 \entryhead%
-  {(((job.role)))}%
-  {(((job.company)))((* if job.company_url *))%
+  {(((job.role | latex_escape)))}%
+  {(((job.company | latex_escape)))((* if job.company_url *))%
 \enspace\sitelink{(((job.company_url)))}{(((job.company_link_label or 'site')))}((* endif *))}%
-  {(((job.dates)))}%
-  {(((job.location)))((* if job.employment_type *)) · (((job.employment_type)))((* endif *))}
-
+  {(((job.dates | latex_escape)))}%
+  {(((job.location | latex_escape)))((* if job.employment_type *)) · (((job.employment_type | latex_escape)))((* endif *))}
 \begin{itemize}
 ((* for bullet in job.bullets *))
   \item (((bullet)))
@@ -149,20 +145,19 @@
 ((* endfor *))
 
 % ==================== PROJECTS ==============================
-((* if projects *))\section{Projects}
+((* if projects *))\section{Personal Projects}
 
 ((* for project in projects *))
-\projecthead%
-  {(((project.name)))}%
-  {(((project.context)))}
-
-\begin{itemize}
-((* for bullet in project.bullets *))
-  \item (((bullet)))
-((* endfor *))
-\end{itemize}
-\techline{(((project.tech | join(', '))))}
-((* if not loop.last *))\vspace{5pt}((* endif *))
+\par\noindent\textbf{(((project.name | latex_escape)))}%
+((* if project.url is defined and project.url *))%
+\enspace\sitelink{(((project.url)))}{link}%
+((* endif *))%
+((* if project.tags is defined and project.tags *))%
+\hfill{\fontsize{7.6}{9}\selectfont\color{techgray}(((project.tags | join(', ') | latex_escape)))}%
+((* endif *))
+\\[2pt]
+(((project.description)))\par
+\vspace{6pt}
 ((* endfor *))
 ((* endif *))
 

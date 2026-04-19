@@ -66,14 +66,11 @@
 % ============================================================
 
 \newcommand{\entryhead}[4]{%
-  \noindent
-  \begin{tabularx}{\linewidth}{@{}X r@{}}
-    {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1} &
-    {\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
-    {\fontsize{8.5}{10.5}\selectfont\color{accent}#2} &
-    {\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}
-  \end{tabularx}%
-  \vspace{0.5pt}%
+  \noindent{\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}%
+  \hfill{\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
+  \noindent{\fontsize{8.5}{10.5}\selectfont\color{accent}#2}%
+  \hfill{\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}%
+  \vspace{0.5pt}\par%
 }
 
 \newcommand{\projecthead}[2]{%
@@ -108,7 +105,7 @@
   {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}Saahil Basak}%
   \hfill%
   {\fontsize{8}{9.5}\selectfont\color{subtext}Delhi, India}\\[2pt]
-  {\fontsize{9.2}{11}\selectfont\color{accent}Backend & Systems Engineer}\\[4pt]
+  {\fontsize{9.2}{11}\selectfont\color{accent}Applied AI Systems Architect}\\[4pt]
   {\fontsize{7.8}{9.5}\selectfont\color{subtext}%
     \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
     \enspace\textcolor{ruleline}{$|$}\enspace%
@@ -126,7 +123,7 @@
 
 % ==================== SUMMARY ===============================
 
-{\fontsize{9}{13}\selectfont\color{bodytext}Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups.}
+{\fontsize{9}{13}\selectfont\color{bodytext}AI Systems Architect with production experience designing and implementing AI agents, RAG pipelines, multi-database systems, and automation workflows. Proven ability to architect at scale across Node.js, Python, C, and MATLAB. Daily practitioner of translating architectural patterns across languages and frameworks — proving that great systems architecture transcends any single toolchain.}
 
 % ==================== EXPERIENCE ============================
 \section{Experience}
@@ -134,61 +131,68 @@
 \entryhead%
   {Software Engineer}%
   {Medjeex Edutech Pvt Ltd}%
-  {}%
+  {Nov 2024 – Nov 2025}%
   {}
-
 \begin{itemize}
-  \item Built \textbf{complete edtech platform} from scratch — \textbf{full-stack across 30+ screens} in React/Redux and a \textbf{Node.js/MongoDB backend} — covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.
-  \item Built \textbf{LangChain pipeline} for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A. Validated model outputs against \textbf{structured test suite} covering factual accuracy, edge cases, and \textbf{content safety boundaries}.
-  \item Built custom \textbf{behavioral analytics pipeline} (replacing Google Analytics) modeling engagement metrics — streaks, watch time, playback speed, quiz performance, AI usage — with \textbf{IndexedDB client-side buffering} and \textbf{batched sync} to minimize API load.
-  \item Built \textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, threaded discussions, and \textbf{custom ranking algorithm} balancing recency, activity, and historical relevance.
-  \item Architected \textbf{service-separated backend} deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints to isolate peak-load domains. Built \textbf{live class system} replacing paid Zoom integration — instructor video prioritization, teacher controls, live comments, and in-class polls.
+  \item Architected \textbf{multi-stage RAG pipeline} (LangChain) with \textbf{structured evaluation framework} — validating factual accuracy, edge cases, and safety boundaries through automated test suites. Designed schema for knowledge retrieval (course sections, concept hierarchies) and tuned prompt chains for consistency across Q&A, notes generation, and explanations.
+  \item Designed \textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, and \textbf{custom ranking algorithm} balancing recency, activity, and historical relevance — demonstrating architecture for balancing user engagement signals.
+  \item Designed \textbf{microservice architecture} across independent services (auth, tests, courses, AI, analytics) with clear separation of concerns and async communication patterns. \textbf{Decision: avoided monolith scaling bottlenecks} by isolating AI-intensive workloads; used AWS free-tier constraints as architectural forcing function.
+  \item Built \textbf{live class system} replacing paid Zoom integration with instructor video prioritization, teacher controls, and real-time polling — demonstrating event-driven system design for concurrent user interactions.
+  \item Engineered \textbf{behavioral analytics system} with \textbf{client-side buffering + batched sync} strategy — traded real-time precision for API efficiency. Designed event schema to capture engagement signals (watch time, quiz performance, AI tool usage) and built ranking algorithms to identify high-engagement content.
 \end{itemize}
-\techline{admin-tooling, ai-integration, ai-pipeline, amazon-web-services, analytics-pipelines, automation, behavioral-analytics, community-platform, cost-aware-architecture, document-processing, edtech, full-stack, gemini-api, indexeddb, javascript, jwt, langchain, live-streaming, llm, load-testing, microservices, mongodb, natural-language-processing, nodejs, performance-optimization, python, ranking-algorithm, react, real-time-systems, redux, rest-api, software-architecture, voice-interface}
+\techline{rag-design, evaluation-frameworks, langchain, llm, microservices, mongodb, nodejs, natural-language-processing, prompt-engineering}
 \rolesep\entryhead%
   {Backend Engineer}%
   {Ayla Voice Chat}%
-  {}%
+  {Sep 2025 – Dec 2025}%
   {}
-
 \begin{itemize}
-  \item Designed \textbf{event-driven backend} for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to \textbf{surface and resolve race conditions} before production.
-  \item Built \textbf{hierarchical monetization} across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by \textbf{automated end-to-end tests} covering edge cases and settlement correctness, deployed on \textbf{AWS}.
-  \item Designed reliable \textbf{background job processing} for rewards, event closures, and settlements using \textbf{Agenda with MongoDB}; backed by automated end-to-end tests covering edge cases and \textbf{settlement correctness}.
-  \item Took ownership of \textbf{fragmented, undocumented Node.js backend}; refactored and \textbf{stabilized the system} within one month — re-architecting into OOP-based, feature-scoped modules — while \textbf{preserving all production data} and behavior.
-  \item Rebuilt architecture with clear separation of concerns and feature-scoped modules designed for \textbf{future microservice migration}, replacing an ad-hoc codebase with a \textbf{maintainable, extensible structure}.
+  \item Architected \textbf{event-driven system} for real-time voice rooms with \textbf{race condition prevention} through deliberate ordering guarantees. \textbf{Decision: event-sourcing approach} ensured consistency under concurrent speaker changes, seat locking, and gifting transactions.
+  \item Designed \textbf{multi-tier settlement system} — commissions, salaries, moderation payouts — with \textbf{automated end-to-end tests} validating ledger correctness. Built \textbf{idempotent job processing} (Agenda + MongoDB) to handle failures without double-charging.
+  \item Inherited \textbf{undocumented, fragmented codebase} and \textbf{refactored into feature-scoped modules} designed for future microservice migration. Applied OOP patterns to isolate business logic from infrastructure — same architecture pattern used across Node.js, Python, and personal systems.
+  \item Implemented \textbf{governance tooling} for moderation, bans, and role-based access control — demonstrating principled design of permission systems at scale.
+  \item Demonstrated \textbf{rapid stabilization under pressure}: refactored and stabilized the system within one month while preserving all production data and behavior, proving ability to inherit and transform legacy systems.
 \end{itemize}
-\techline{agenda, agora-sdk, amazon-web-services, automated-testing, background-jobs, codebase-stabilization, concurrency, event-driven-architecture, load-testing, microservices, monetization, mongodb, nodejs, object-oriented-programming, production-systems, real-time-systems, refactoring, settlement-systems, software-architecture, technical-debt, websockets}
+\techline{event-driven-architecture, settlement-systems, idempotent-processing, refactoring-patterns, automated-testing, background-jobs, mongodb, nodejs, microservices}
 \rolesep\entryhead%
   {Software Engineer}%
-  {ECOWELL Health & Beauty Pvt Ltd}%
-  {}%
+  {ECOWELL Health \& Beauty Pvt Ltd}%
+  {Dec 2025 – Present}%
   {}
-
 \begin{itemize}
-  \item Architected and delivered the \href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \textbf{end-to-end} in React using an atomic design system with centralized theming and data config; achieved \textbf{1.5s LCP} on an image-and-video-heavy page.
   \item Diagnosed LCP bottlenecks on \textbf{media-heavy Shopify storefronts}; drove LCP from \textbf{12s to 1.7s} (86\% improvement) through lazy loading, asset optimization, and delivery strategy.
+  \item Architected and delivered the \href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \textbf{end-to-end} in React using an atomic design system with centralized theming and data config; achieved \textbf{1.5s LCP} on an image-and-video-heavy page.
+  \item Built a \textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) \textrightarrow{} normalization \textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \textrightarrow{} \textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours.
 \end{itemize}
-\techline{atomic-design, core-web-vitals, frontend, full-stack, liquid, performance-optimization, react, seo, shopify}
-\rolesep\entryhead%
-  {Freelance Engineer}%
-  {Freelance — Hedge Fund Client}%
-  {}%
-  {}
-
-\begin{itemize}
-  \item Designed and deployed decoupled ingestion pipeline bridging \textbf{live NSE futures market feeds} into MATLAB execution environment via Python \textbf{WebSocket-to-TCP bridge}. Built binary serialization (\textbf{MessagePack}) and auto-reconnection for data integrity and feed resilience. Implemented in-memory O(1) snapshot access for \textbf{sub-millisecond reads} by the trading system, integrated with MATLAB's parallel processing (parpool) for \textbf{concurrent symbol handling}.
-\end{itemize}
-\techline{data-pipelines, fintech, matlab, messagepack, parallel-computing, performance-optimization, python, real-time-systems, tcp-ip, trading-systems, websockets}
+\techline{atomic-design, claude, core-web-vitals, crewai, e-commerce, frontend, full-stack, generative-ai, langchain, liquid, llm, performance-optimization, python, seo, shopify}
 
 % ==================== PROJECTS ==============================
+\section{Personal Projects}
+
+\par\noindent\textbf{Career OS — Autonomous Job Application Pipeline}%
+%
+\enspace\sitelink{https://github.com/thecuriouscatmeow/Life_OS/tree/main/Career}{link}%
+%
+%
+\hfill{\fontsize{7.6}{9}\selectfont\color{techgray}python, playwright, chrome-cdp, browser-automation, langchain, notion-api, sqlite, json-schema, ai-agents, workflow-orchestration, crm, cron, resume-generation}%
+\\[2pt]
+\textbf{Autonomous job application pipeline built end-to-end}: \textbf{Playwright + Chrome CDP} scrapes portals on a cron \textrightarrow{} \textbf{LangChain relevance scoring} against expertise profile \textrightarrow{} \textbf{multi-variant resume generation} (achievement store, tag/impact ranking) \textrightarrow{} \textbf{AI-generated cover letters} \textrightarrow{} auto-apply. Backed by \textbf{Notion\textrightarrow{}SQLite sync engine} with \textbf{JSON Schema contracts at every data boundary}, \textbf{CRM workflow agent} with relationship-aware follow-up scheduling and \textbf{human-in-the-loop escalation}, and \textbf{portfolio generation pipeline} (LaTeX + Next.js) --- \textbf{production-grade multi-stage AI orchestration} identical to enterprise LLM pipeline patterns.\par
+\vspace{6pt}
 
 % ==================== SKILLS ================================
 \section{Skills}
 
 \noindent{\fontsize{8.6}{12}\selectfont%
-\textbf{\color{bodytext}Technologies}\enspace\textcolor{ruleline}{$|$}\enspace%
-\textcolor{bodytext}{admin-tooling, agenda, agent-orchestration, agora-sdk, ai-integration, ai-pipeline, amazon-web-services, analytics-pipelines, async, atomic-design, automated-testing, automation, background-jobs, behavioral-analytics, claude, codebase-stabilization, community-platform, concurrency, core-web-vitals, cost-aware-architecture, crewai, data-pipeline, data-pipelines, document-processing, e-commerce, edtech, event-driven-architecture, fintech, frontend, full-stack, gemini, gemini-api, generative-ai, indexeddb, javascript, jwt, langchain, liquid, litemlm, live-streaming, llm, load-testing, matlab, messagepack, microservices, monetization, mongodb, multi-agent, natural-language-processing, nodejs, object-oriented-programming, parallel-computing, performance-optimization, production-systems, python, ranking-algorithm, react, real-time-systems, redux, refactoring, rest-api, seo, settlement-systems, shopify, software-architecture, tcp-ip, technical-debt, trading-systems, voice-interface, web-crawling, websockets}%
+\textbf{\color{bodytext}AI Systems Architecture}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{langchain, llm, rag-design, agents, prompt-engineering, multi-database-architecture, evaluation-frameworks}\\[3pt]
+\textbf{\color{bodytext}Core Architecture Patterns}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{event-driven-architecture, microservices, settlement-systems, idempotent-processing, refactoring-patterns, database-design, software-architecture}\\[3pt]
+\textbf{\color{bodytext}Languages & Frameworks}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{javascript, typescript, python, c, matlab}\\[3pt]
+\textbf{\color{bodytext}Technologies & Platforms}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{nodejs, mongodb, sqlite, amazon-web-services, real-time-systems, automated-testing, background-jobs}\\[3pt]
+\textbf{\color{bodytext}Domain Expertise}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{natural-language-processing, edtech, workflow-orchestration, frontend, performance-optimization}%
 }
 
 % ==================== EDUCATION =============================
