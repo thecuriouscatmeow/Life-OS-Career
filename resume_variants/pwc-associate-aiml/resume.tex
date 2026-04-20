@@ -7,6 +7,7 @@
 % ============================================================
 
 \documentclass[9pt, a4paper]{extarticle}
+\linespread{0.93}
 
 % --- Encoding & Font ---
 \usepackage[T1]{fontenc}
@@ -33,10 +34,10 @@
 % --- Section Formatting ---
 \usepackage{titlesec}
 \titleformat{\section}
-  {\fontsize{7}{8.5}\selectfont\bfseries\color{accent}}
+  {\fontsize{7}{9}\selectfont\bfseries\color{accent}}
   {}{0em}{\MakeUppercase}
   [\vspace{2.5pt}{\color{ruleline}\hrule height 0.4pt}\vspace{0pt}]
-\titlespacing*{\section}{0pt}{8pt}{4.5pt}
+\titlespacing*{\section}{0pt}{8pt}{5pt}
 
 % --- Lists ---
 \usepackage{enumitem}
@@ -66,28 +67,28 @@
 % ============================================================
 
 \newcommand{\entryhead}[4]{%
-  \noindent{\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}%
-  \hfill{\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
-  \noindent{\fontsize{8.5}{10.5}\selectfont\color{accent}#2}%
-  \hfill{\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}%
+  \noindent{\fontsize{10}{12}\selectfont\bfseries\color{bodytext}#1}%
+  \hfill{\fontsize{8}{10}\selectfont\color{subtext}#3}\\[-2pt]
+  \noindent{\fontsize{9}{11}\selectfont\color{accent}#2}%
+  \hfill{\fontsize{8}{10}\selectfont\itshape\color{subtext}#4}%
   \vspace{0.5pt}\par%
 }
 
 \newcommand{\projecthead}[2]{%
   \noindent
-  {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
-  {\fontsize{8.2}{10}\selectfont\itshape\color{subtext}#2}%
+  {\fontsize{10}{12}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
+  {\fontsize{8}{10}\selectfont\itshape\color{subtext}#2}%
   \vspace{0.5pt}%
 }
 
 \newcommand{\techline}[1]{%
   \vspace{2.5pt}%
-  {\fontsize{7.6}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}\par%
+  {\fontsize{8}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}\par%
 }
 
 \newcommand{\rolesep}{\vspace{6.5pt}}
 
-\newcommand{\sitelink}[2]{\href{#1}{\fontsize{7}{8.5}\selectfont\color{subtext}[#2]}}
+\newcommand{\sitelink}[2]{\href{#1}{\fontsize{7}{9}\selectfont\color{subtext}[#2]}}
 
 % ============================================================
 \begin{document}
@@ -104,9 +105,9 @@
   \raggedright
   {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}Saahil Basak}%
   \hfill%
-  {\fontsize{8}{9.5}\selectfont\color{subtext}Delhi, India}\\[2pt]
-  {\fontsize{9.2}{11}\selectfont\color{accent}Applied AI Systems Architect}\\[4pt]
-  {\fontsize{7.8}{9.5}\selectfont\color{subtext}%
+  {\fontsize{8}{10}\selectfont\color{subtext}Delhi, India}\\[2pt]
+  {\fontsize{9}{11}\selectfont\color{accent}Applied AI Systems Architect}\\[4pt]
+  {\fontsize{8}{10}\selectfont\color{subtext}%
     \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
     \enspace\textcolor{ruleline}{$|$}\enspace%
     \href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}%
@@ -130,32 +131,6 @@
 
 \entryhead%
   {Software Engineer}%
-  {Medjeex Edutech Pvt Ltd}%
-  {Nov 2024 – Nov 2025}%
-  {}
-\begin{itemize}
-  \item Architected \textbf{multi-stage RAG pipeline} (LangChain) with \textbf{structured evaluation framework} — validating factual accuracy, edge cases, and safety boundaries through automated test suites. Designed schema for knowledge retrieval (course sections, concept hierarchies) and tuned prompt chains for consistency across Q&A, notes generation, and explanations.
-  \item Designed \textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, and \textbf{custom ranking algorithm} balancing recency, activity, and historical relevance — demonstrating architecture for balancing user engagement signals.
-  \item Designed \textbf{microservice architecture} across independent services (auth, tests, courses, AI, analytics) with clear separation of concerns and async communication patterns. \textbf{Decision: avoided monolith scaling bottlenecks} by isolating AI-intensive workloads; used AWS free-tier constraints as architectural forcing function.
-  \item Built \textbf{live class system} replacing paid Zoom integration with instructor video prioritization, teacher controls, and real-time polling — demonstrating event-driven system design for concurrent user interactions.
-  \item Engineered \textbf{behavioral analytics system} with \textbf{client-side buffering + batched sync} strategy — traded real-time precision for API efficiency. Designed event schema to capture engagement signals (watch time, quiz performance, AI tool usage) and built ranking algorithms to identify high-engagement content.
-\end{itemize}
-\techline{rag-design, evaluation-frameworks, langchain, llm, microservices, mongodb, nodejs, natural-language-processing, prompt-engineering}
-\rolesep\entryhead%
-  {Backend Engineer}%
-  {Ayla Voice Chat}%
-  {Sep 2025 – Dec 2025}%
-  {}
-\begin{itemize}
-  \item Architected \textbf{event-driven system} for real-time voice rooms with \textbf{race condition prevention} through deliberate ordering guarantees. \textbf{Decision: event-sourcing approach} ensured consistency under concurrent speaker changes, seat locking, and gifting transactions.
-  \item Designed \textbf{multi-tier settlement system} — commissions, salaries, moderation payouts — with \textbf{automated end-to-end tests} validating ledger correctness. Built \textbf{idempotent job processing} (Agenda + MongoDB) to handle failures without double-charging.
-  \item Inherited \textbf{undocumented, fragmented codebase} and \textbf{refactored into feature-scoped modules} designed for future microservice migration. Applied OOP patterns to isolate business logic from infrastructure — same architecture pattern used across Node.js, Python, and personal systems.
-  \item Implemented \textbf{governance tooling} for moderation, bans, and role-based access control — demonstrating principled design of permission systems at scale.
-  \item Demonstrated \textbf{rapid stabilization under pressure}: refactored and stabilized the system within one month while preserving all production data and behavior, proving ability to inherit and transform legacy systems.
-\end{itemize}
-\techline{event-driven-architecture, settlement-systems, idempotent-processing, refactoring-patterns, automated-testing, background-jobs, mongodb, nodejs, microservices}
-\rolesep\entryhead%
-  {Software Engineer}%
   {ECOWELL Health \& Beauty Pvt Ltd}%
   {Dec 2025 – Present}%
   {}
@@ -163,26 +138,53 @@
   \item Diagnosed LCP bottlenecks on \textbf{media-heavy Shopify storefronts}; drove LCP from \textbf{12s to 1.7s} (86\% improvement) through lazy loading, asset optimization, and delivery strategy.
   \item Architected and delivered the \href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \textbf{end-to-end} in React using an atomic design system with centralized theming and data config; achieved \textbf{1.5s LCP} on an image-and-video-heavy page.
   \item Built a \textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) \textrightarrow{} normalization \textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \textrightarrow{} \textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours.
+  \item Built \textbf{internal AI automation layer} for daily operations: \textbf{agentic pipelines} for repeating task automation, \textbf{quick-capture information systems} surfacing relevant content to the right departments, and \textbf{RAG-based quality control} workflows for content review --- demonstrating practical \textbf{multi-agent orchestration} applied to real business operations.
 \end{itemize}
 \techline{atomic-design, claude, core-web-vitals, crewai, e-commerce, frontend, full-stack, generative-ai, langchain, liquid, llm, performance-optimization, python, seo, shopify}
+\rolesep\entryhead%
+  {Backend Engineer}%
+  {Ayla Voice Chat}%
+  {Sep 2025 – Dec 2025}%
+  {}
+\begin{itemize}
+  \item Architected \textbf{event-driven system} for real-time voice rooms with \textbf{race condition prevention} through deliberate ordering guarantees — \textbf{event-sourcing approach} ensured consistency under concurrent speaker changes, seat locking, and gifting transactions.
+  \item Designed \textbf{multi-tier settlement system} (commissions, salaries, moderation payouts) with \textbf{automated end-to-end tests} validating ledger correctness and \textbf{idempotent job processing} (Agenda + MongoDB) to handle failures without double-charging.
+  \item Inherited \textbf{undocumented, fragmented codebase} and \textbf{refactored into feature-scoped modules} for future microservice migration, isolating business logic from infrastructure using consistent OOP patterns.
+  \item Implemented \textbf{governance tooling} for moderation, bans, and role-based access control — demonstrating principled design of permission systems at scale.
+  \item Demonstrated \textbf{rapid stabilization under pressure}: refactored and stabilized within one month, preserving all production data and behavior.
+\end{itemize}
+\techline{event-driven-architecture, settlement-systems, idempotent-processing, refactoring-patterns, automated-testing, background-jobs, mongodb, nodejs, microservices}
+\rolesep\entryhead%
+  {Software Engineer}%
+  {Medjeex Edutech Pvt Ltd}%
+  {Nov 2024 – Nov 2025}%
+  {}
+\begin{itemize}
+  \item Architected \textbf{multi-stage RAG pipeline} (LangChain) with \textbf{structured evaluation framework} — validating factual accuracy, edge cases, and safety boundaries through automated test suites. Designed knowledge retrieval schema (course sections, concept hierarchies) and tuned prompt chains across Q\&A, notes generation, and explanations.
+  \item Designed \textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, and \textbf{custom ranking algorithm} balancing recency, activity, and relevance.
+  \item Designed \textbf{microservice architecture} across auth, tests, courses, AI, and analytics services with async communication patterns — \textbf{isolated AI-intensive workloads} to avoid monolith bottlenecks, using AWS free-tier constraints as architectural forcing function.
+  \item Built \textbf{live class system} replacing Zoom with instructor video prioritization, teacher controls, and real-time polling.
+  \item Engineered \textbf{behavioral analytics system} with \textbf{client-side buffering + batched sync} — traded real-time precision for API efficiency. Event schema captured engagement signals (watch time, quiz performance, AI tool usage) for content ranking.
+\end{itemize}
+\techline{rag-design, evaluation-frameworks, langchain, llm, microservices, mongodb, nodejs, natural-language-processing, prompt-engineering}
 
 % ==================== PROJECTS ==============================
 \section{Personal Projects}
 
 \par\noindent\textbf{Career OS — Autonomous Job Application Pipeline}%
 %
-\enspace\sitelink{https://github.com/thecuriouscatmeow/Life_OS/tree/main/Career}{link}%
+\enspace\sitelink{https://github.com/thecuriouscatmeow/Life-OS-Career}{link}%
 %
 %
-\hfill{\fontsize{7.6}{9}\selectfont\color{techgray}python, playwright, chrome-cdp, browser-automation, langchain, notion-api, sqlite, json-schema, ai-agents, workflow-orchestration, crm, cron, resume-generation}%
+\hfill{\fontsize{8}{9}\selectfont\color{techgray}python, playwright, chrome-cdp, langchain, sqlite, notion-api, json-schema, nextjs, latex}%
 \\[2pt]
-\textbf{Autonomous job application pipeline built end-to-end}: \textbf{Playwright + Chrome CDP} scrapes portals on a cron \textrightarrow{} \textbf{LangChain relevance scoring} against expertise profile \textrightarrow{} \textbf{multi-variant resume generation} (achievement store, tag/impact ranking) \textrightarrow{} \textbf{AI-generated cover letters} \textrightarrow{} auto-apply. Backed by \textbf{Notion\textrightarrow{}SQLite sync engine} with \textbf{JSON Schema contracts at every data boundary}, \textbf{CRM workflow agent} with relationship-aware follow-up scheduling and \textbf{human-in-the-loop escalation}, and \textbf{portfolio generation pipeline} (LaTeX + Next.js) --- \textbf{production-grade multi-stage AI orchestration} identical to enterprise LLM pipeline patterns.\par
+\textbf{Autonomous job application system}: portal scraping \textrightarrow{} \textbf{AI relevance scoring} \textrightarrow{} \textbf{quality-controlled multi-variant resumes} \textrightarrow{} AI cover letters \textrightarrow{} auto-apply --- backed by a \textbf{living achievement knowledge base} with schema-enforced data contracts, \textbf{CRM with automated follow-up scheduling}, and \textbf{portfolio generation} --- cutting application effort to near-zero while maintaining consistency and quality across every submission.\par
 \vspace{6pt}
 
 % ==================== SKILLS ================================
 \section{Skills}
 
-\noindent{\fontsize{8.6}{12}\selectfont%
+\noindent{\fontsize{9}{12}\selectfont%
 \textbf{\color{bodytext}AI Systems Architecture}\enspace\textcolor{ruleline}{$|$}\enspace%
 \textcolor{bodytext}{langchain, llm, rag-design, agents, prompt-engineering, multi-database-architecture, evaluation-frameworks}\\[3pt]
 \textbf{\color{bodytext}Core Architecture Patterns}\enspace\textcolor{ruleline}{$|$}\enspace%
@@ -198,10 +200,10 @@
 % ==================== EDUCATION =============================
 \section{Education}
 
-\noindent{\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}B.Tech Computer Science & Engineering}%
+\noindent{\fontsize{10}{12}\selectfont\bfseries\color{bodytext}B.Tech Computer Science & Engineering}%
 %
-\enspace{\normalfont\fontsize{8.5}{10.5}\selectfont\color{subtext}· CGPA 8.75}%
-\hfill{\fontsize{8}{9.5}\selectfont\color{subtext}Cooch Behar Government Engineering College (MAKAUT) · 2020 – 2024}
+\enspace{\normalfont\fontsize{9}{11}\selectfont\color{subtext}· CGPA 8.75}%
+\hfill{\fontsize{8}{10}\selectfont\color{subtext}Cooch Behar Government Engineering College (MAKAUT) · 2020 – 2024}
 
 % ============================================================
 \end{document}

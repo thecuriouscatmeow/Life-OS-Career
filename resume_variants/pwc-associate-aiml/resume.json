@@ -14,71 +14,9 @@
     "github_url": "https://github.com/thecuriouscatmeow",
     "github_display": "github.com/thecuriouscatmeow",
     "logo_path": "logo.png",
-    "summary": "AI Systems Architect with production experience designing and implementing AI agents, RAG pipelines, multi-database systems, and automation workflows. Proven ability to architect at scale across Node.js, Python, C, and MATLAB. Daily practitioner of translating architectural patterns across languages and frameworks — proving that great systems architecture transcends any single toolchain."
+    "summary": "AI Systems Architect with production experience designing and implementing AI agents, RAG pipelines, multi-database systems, and automation workflows. Proven ability to architect at scale across Node.js, Python, C, and MATLAB. Daily practitioner of translating architectural patterns across languages and frameworks \u2014 proving that great systems architecture transcends any single toolchain."
   },
   "experience": [
-    {
-      "company": "Medjeex Edutech Pvt Ltd",
-      "role": "Software Engineer",
-      "start_date": "2024-11-01",
-      "end_date": "2025-11-01",
-      "bullets": [
-        "Architected \\textbf{multi-stage RAG pipeline} (LangChain) with \\textbf{structured evaluation framework} — validating factual accuracy, edge cases, and safety boundaries through automated test suites. Designed schema for knowledge retrieval (course sections, concept hierarchies) and tuned prompt chains for consistency across Q&A, notes generation, and explanations.",
-        "Designed \\textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, and \\textbf{custom ranking algorithm} balancing recency, activity, and historical relevance — demonstrating architecture for balancing user engagement signals.",
-        "Designed \\textbf{microservice architecture} across independent services (auth, tests, courses, AI, analytics) with clear separation of concerns and async communication patterns. \\textbf{Decision: avoided monolith scaling bottlenecks} by isolating AI-intensive workloads; used AWS free-tier constraints as architectural forcing function.",
-        "Built \\textbf{live class system} replacing paid Zoom integration with instructor video prioritization, teacher controls, and real-time polling — demonstrating event-driven system design for concurrent user interactions.",
-        "Engineered \\textbf{behavioral analytics system} with \\textbf{client-side buffering + batched sync} strategy — traded real-time precision for API efficiency. Designed event schema to capture engagement signals (watch time, quiz performance, AI tool usage) and built ranking algorithms to identify high-engagement content."
-      ],
-      "achievement_ids": [
-        "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
-        "63fc057f-0176-404b-8fec-9b3d25652a05",
-        "cd62feea-7790-4f23-964c-48353a0d7711",
-        "05804f97-2c62-44d0-bab8-3ae85ed75915",
-        "32094f6e-3201-4017-aafc-4a04aae7a742"
-      ],
-      "tech": [
-        "rag-design",
-        "evaluation-frameworks",
-        "langchain",
-        "llm",
-        "microservices",
-        "mongodb",
-        "nodejs",
-        "natural-language-processing",
-        "prompt-engineering"
-      ]
-    },
-    {
-      "company": "Ayla Voice Chat",
-      "role": "Backend Engineer",
-      "start_date": "2025-09-01",
-      "end_date": "2025-12-01",
-      "bullets": [
-        "Architected \\textbf{event-driven system} for real-time voice rooms with \\textbf{race condition prevention} through deliberate ordering guarantees. \\textbf{Decision: event-sourcing approach} ensured consistency under concurrent speaker changes, seat locking, and gifting transactions.",
-        "Designed \\textbf{multi-tier settlement system} — commissions, salaries, moderation payouts — with \\textbf{automated end-to-end tests} validating ledger correctness. Built \\textbf{idempotent job processing} (Agenda + MongoDB) to handle failures without double-charging.",
-        "Inherited \\textbf{undocumented, fragmented codebase} and \\textbf{refactored into feature-scoped modules} designed for future microservice migration. Applied OOP patterns to isolate business logic from infrastructure — same architecture pattern used across Node.js, Python, and personal systems.",
-        "Implemented \\textbf{governance tooling} for moderation, bans, and role-based access control — demonstrating principled design of permission systems at scale.",
-        "Demonstrated \\textbf{rapid stabilization under pressure}: refactored and stabilized the system within one month while preserving all production data and behavior, proving ability to inherit and transform legacy systems."
-      ],
-      "achievement_ids": [
-        "dd44f96e-210b-4d2d-942c-7a596de2993c",
-        "90daaa69-7a73-47c1-bac6-f266c387ef44",
-        "22d1842d-b301-4d65-a6c8-6c8d25de876f",
-        "8cc6f1b9-b829-4d84-95e1-fcdfcb5943f2",
-        "168b990b-2236-4504-b55c-43db454e71ed"
-      ],
-      "tech": [
-        "event-driven-architecture",
-        "settlement-systems",
-        "idempotent-processing",
-        "refactoring-patterns",
-        "automated-testing",
-        "background-jobs",
-        "mongodb",
-        "nodejs",
-        "microservices"
-      ]
-    },
     {
       "company": "ECOWELL Health & Beauty Pvt Ltd",
       "role": "Software Engineer",
@@ -87,7 +25,8 @@
       "bullets": [
         "Diagnosed LCP bottlenecks on \\textbf{media-heavy Shopify storefronts}; drove LCP from \\textbf{12s to 1.7s} (86\\% improvement) through lazy loading, asset optimization, and delivery strategy.",
         "Architected and delivered the \\href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \\textbf{end-to-end} in React using an atomic design system with centralized theming and data config; achieved \\textbf{1.5s LCP} on an image-and-video-heavy page.",
-        "Built a \\textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) \\textrightarrow{} normalization \\textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \\textrightarrow{} \\textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours."
+        "Built a \\textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) \\textrightarrow{} normalization \\textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \\textrightarrow{} \\textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours.",
+        "Built \\textbf{internal AI automation layer} for daily operations: \\textbf{agentic pipelines} for repeating task automation, \\textbf{quick-capture information systems} surfacing relevant content to the right departments, and \\textbf{RAG-based quality control} workflows for content review --- demonstrating practical \\textbf{multi-agent orchestration} applied to real business operations."
       ],
       "achievement_ids": [
         "60a8980d-64c0-4d6b-b9e9-b63ac38b9502",
@@ -111,6 +50,68 @@
         "seo",
         "shopify"
       ]
+    },
+    {
+      "company": "Ayla Voice Chat",
+      "role": "Backend Engineer",
+      "start_date": "2025-09-01",
+      "end_date": "2025-12-01",
+      "bullets": [
+        "Architected \\textbf{event-driven system} for real-time voice rooms with \\textbf{race condition prevention} through deliberate ordering guarantees \u2014 \\textbf{event-sourcing approach} ensured consistency under concurrent speaker changes, seat locking, and gifting transactions.",
+        "Designed \\textbf{multi-tier settlement system} (commissions, salaries, moderation payouts) with \\textbf{automated end-to-end tests} validating ledger correctness and \\textbf{idempotent job processing} (Agenda + MongoDB) to handle failures without double-charging.",
+        "Inherited \\textbf{undocumented, fragmented codebase} and \\textbf{refactored into feature-scoped modules} for future microservice migration, isolating business logic from infrastructure using consistent OOP patterns.",
+        "Implemented \\textbf{governance tooling} for moderation, bans, and role-based access control \u2014 demonstrating principled design of permission systems at scale.",
+        "Demonstrated \\textbf{rapid stabilization under pressure}: refactored and stabilized within one month, preserving all production data and behavior."
+      ],
+      "achievement_ids": [
+        "dd44f96e-210b-4d2d-942c-7a596de2993c",
+        "90daaa69-7a73-47c1-bac6-f266c387ef44",
+        "22d1842d-b301-4d65-a6c8-6c8d25de876f",
+        "8cc6f1b9-b829-4d84-95e1-fcdfcb5943f2",
+        "168b990b-2236-4504-b55c-43db454e71ed"
+      ],
+      "tech": [
+        "event-driven-architecture",
+        "settlement-systems",
+        "idempotent-processing",
+        "refactoring-patterns",
+        "automated-testing",
+        "background-jobs",
+        "mongodb",
+        "nodejs",
+        "microservices"
+      ]
+    },
+    {
+      "company": "Medjeex Edutech Pvt Ltd",
+      "role": "Software Engineer",
+      "start_date": "2024-11-01",
+      "end_date": "2025-11-01",
+      "bullets": [
+        "Architected \\textbf{multi-stage RAG pipeline} (LangChain) with \\textbf{structured evaluation framework} \u2014 validating factual accuracy, edge cases, and safety boundaries through automated test suites. Designed knowledge retrieval schema (course sections, concept hierarchies) and tuned prompt chains across Q\\&A, notes generation, and explanations.",
+        "Designed \\textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, and \\textbf{custom ranking algorithm} balancing recency, activity, and relevance.",
+        "Designed \\textbf{microservice architecture} across auth, tests, courses, AI, and analytics services with async communication patterns \u2014 \\textbf{isolated AI-intensive workloads} to avoid monolith bottlenecks, using AWS free-tier constraints as architectural forcing function.",
+        "Built \\textbf{live class system} replacing Zoom with instructor video prioritization, teacher controls, and real-time polling.",
+        "Engineered \\textbf{behavioral analytics system} with \\textbf{client-side buffering + batched sync} \u2014 traded real-time precision for API efficiency. Event schema captured engagement signals (watch time, quiz performance, AI tool usage) for content ranking."
+      ],
+      "achievement_ids": [
+        "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
+        "63fc057f-0176-404b-8fec-9b3d25652a05",
+        "cd62feea-7790-4f23-964c-48353a0d7711",
+        "05804f97-2c62-44d0-bab8-3ae85ed75915",
+        "32094f6e-3201-4017-aafc-4a04aae7a742"
+      ],
+      "tech": [
+        "rag-design",
+        "evaluation-frameworks",
+        "langchain",
+        "llm",
+        "microservices",
+        "mongodb",
+        "nodejs",
+        "natural-language-processing",
+        "prompt-engineering"
+      ]
     }
   ],
   "education": [
@@ -118,7 +119,7 @@
       "institution": "Cooch Behar Government Engineering College (MAKAUT)",
       "degree": "B.Tech Computer Science & Engineering",
       "cgpa": "8.75",
-      "years": "2020 – 2024"
+      "years": "2020 \u2013 2024"
     }
   ],
   "skills": {
@@ -167,23 +168,19 @@
   "certifications": [],
   "projects": [
     {
-      "name": "Career OS — Autonomous Job Application Pipeline",
-      "description": "\\textbf{Autonomous job application pipeline built end-to-end}: \\textbf{Playwright + Chrome CDP} scrapes portals on a cron \\textrightarrow{} \\textbf{LangChain relevance scoring} against expertise profile \\textrightarrow{} \\textbf{multi-variant resume generation} (achievement store, tag/impact ranking) \\textrightarrow{} \\textbf{AI-generated cover letters} \\textrightarrow{} auto-apply. Backed by \\textbf{Notion\\textrightarrow{}SQLite sync engine} with \\textbf{JSON Schema contracts at every data boundary}, \\textbf{CRM workflow agent} with relationship-aware follow-up scheduling and \\textbf{human-in-the-loop escalation}, and \\textbf{portfolio generation pipeline} (LaTeX + Next.js) --- \\textbf{production-grade multi-stage AI orchestration} identical to enterprise LLM pipeline patterns.",
-      "url": "https://github.com/thecuriouscatmeow/Life_OS/tree/main/Career",
+      "name": "Career OS \u2014 Autonomous Job Application Pipeline",
+      "description": "\\textbf{Autonomous job application system}: portal scraping \\textrightarrow{} \\textbf{AI relevance scoring} \\textrightarrow{} \\textbf{quality-controlled multi-variant resumes} \\textrightarrow{} AI cover letters \\textrightarrow{} auto-apply --- backed by a \\textbf{living achievement knowledge base} with schema-enforced data contracts, \\textbf{CRM with automated follow-up scheduling}, and \\textbf{portfolio generation} --- cutting application effort to near-zero while maintaining consistency and quality across every submission.",
+      "url": "https://github.com/thecuriouscatmeow/Life-OS-Career",
       "tags": [
         "python",
         "playwright",
         "chrome-cdp",
-        "browser-automation",
         "langchain",
-        "notion-api",
         "sqlite",
+        "notion-api",
         "json-schema",
-        "ai-agents",
-        "workflow-orchestration",
-        "crm",
-        "cron",
-        "resume-generation"
+        "nextjs",
+        "latex"
       ]
     }
   ],

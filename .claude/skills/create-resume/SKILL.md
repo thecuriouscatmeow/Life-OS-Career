@@ -39,7 +39,31 @@ Generate a tailored resume by selecting relevant achievements and assembling a s
    )
    ```
 
-4. **QA audit the generated resume — ALWAYS do this before reporting to user**:
+4. **Run post-build audit before rendering**:
+   ```python
+   from src.resume_auditor import audit_resume
+   warnings = audit_resume(resume)
+   ```
+   Show all warnings to the user as a numbered list. If empty, confirm "Audit clean ✓".
+   
+   Show a QA summary table:
+   | Company | Bullets | Flags |
+   |---|---|---|
+   | ... | ... | ... |
+   
+   Fix any warnings before proceeding to render.
+
+5. **Render the .tex file**:
+   ```bash
+   python scripts/render_tex.py $variant_name
+   ```
+   
+   > **Render rule:** Use `render_tex.py` for ALL renders — initial render after build,
+   > re-renders after manual JSON edits, and format/spacing iterations.  
+   > Only use `render_resume.py` (or call `build_resume()` directly) when regenerating
+   > content from SQLite — new job target, persona change, or achievement updates.
+
+6. **QA audit the generated resume — ALWAYS do this before reporting to user**:
 
    **a. Check role distribution** — every company the candidate has worked at should appear.
    If a company is missing entirely, the builder's tag-scoring dropped all its achievements.
@@ -63,12 +87,12 @@ Generate a tailored resume by selecting relevant achievements and assembling a s
    **e. Show the user a summary table** with:
    - Each company | bullet count | any QA flags (missing, raw fallback, ordering issue)
 
-5. **If the user wants changes**:
+7. **If the user wants changes**:
    - Adjust persona settings or achievement selection
    - Re-run the build with updated parameters
    - Save the updated variant
 
-6. **Report results**:
+8. **Report results**:
    - Path to generated `resume.json` and `resume.tex`
    - Summary of what was included
    - Any manual fixes applied beyond what the builder produced
