@@ -456,6 +456,21 @@ def latex_escape(text: str) -> str:
     return str(text).translate(_LATEX_ESCAPE_MAP)
 
 
+def bold_apply(text: str, spans: list[str] | None) -> str:
+    """Wrap each span in \\textbf{} within text. Spans must be exact substrings.
+
+    Processes spans longest-first to handle nested/overlapping cases correctly.
+    Skips any span not found in the current text (already bolded or missing).
+    """
+    if not spans:
+        return text
+    result = text
+    for span in sorted(spans, key=len, reverse=True):
+        if span and span in result:
+            result = result.replace(span, f"\\textbf{{{span}}}", 1)
+    return result
+
+
 def _get_jinja_env(template_type: str, version: str = "v1"):
     """Build a Jinja2 Environment configured for LaTeX (custom delimiters)."""
     try:
@@ -489,6 +504,7 @@ def _get_jinja_env(template_type: str, version: str = "v1"):
 
     # Register the latex_escape filter so templates can use (((var | latex_escape)))
     env.filters["latex_escape"] = latex_escape
+    env.filters["bold_apply"] = bold_apply
 
     return env
 

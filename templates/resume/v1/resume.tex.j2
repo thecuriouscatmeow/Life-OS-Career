@@ -137,7 +137,11 @@
   {(((job.location | latex_escape)))((* if job.employment_type *)) · (((job.employment_type | latex_escape)))((* endif *))}
 \begin{itemize}
 ((* for bullet in job.bullets *))
+((* if bullet is string *))
   \item (((bullet)))
+((* else *))
+  \item (((bullet.text | bold_apply(bullet.bold_spans))))
+((* endif *))
 ((* endfor *))
 \end{itemize}
 \techline{(((job.tech | join(', '))))}
