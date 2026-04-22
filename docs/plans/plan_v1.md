@@ -6,7 +6,7 @@ Created: 2026-03-09 | Source: infra_docs/SRS.md | Status: Active
 - Phase 2: LaTeX Rendering — Resume polish + PDF output (Steps 16–20)
 - Phase 3: CRM & Daily Workflow — Networking + prioritization (Steps 21–27)
 - Phase 4: Portfolio Generation — Web portfolio metadata (Steps 28–31)
-- Phase 5: Analytics — Resume effectiveness tracking (Steps 32–35)
+- Phase 5: Career OS v2 — Data model v2, subagents, archetypes, skill rewrites, bolding model, benchmarks (Steps 32–48)
 
 ## Step Index
 | Step | Phase | Description | Status |
@@ -42,10 +42,23 @@ Created: 2026-03-09 | Source: infra_docs/SRS.md | Status: Active
 | 29 | 4 | Achievement/project selection for portfolio | ✅ Done |
 | 30 | 4 | /create-portfolio skill | ✅ Done |
 | 31 | 4 | Next.js-compatible metadata output | ✅ Done |
-| 32 | 5 | Analytics data model (per-variant tracking) | ⬜ Not started |
-| 33 | 5 | Resume effectiveness metrics | ⬜ Not started |
-| 34 | 5 | High-performing combination detection | ⬜ Not started |
-| 35 | 5 | Analytics dashboard / report output | ⬜ Not started |
+| 32 | 5a | Data model v2: roles, bullet_variants, archetypes, narratives, benchmarks tables | ✅ Done |
+| 33 | 5a | Updated schemas: role, bullet_variant, archetype, narrative, benchmark | ✅ Done |
+| 34 | 5a | Updated achievement (role_id FK), job_application, resume_version schemas | ✅ Done |
+| 35 | 5b | Subagent library: 10 prompt files in .claude/subagents/ | ✅ Done |
+| 36 | 5b | Subagent model assignments (Sonnet/Haiku) | ✅ Done |
+| 37 | 5c | Seed 3 archetypes JSON files | ✅ Done |
+| 38 | 5c | Seed 5 narratives JSON files | ✅ Done |
+| 39 | 5d | Rewrite /import-job skill (subagent-driven) | ✅ Done |
+| 40 | 5d | Rewrite /create-resume skill (subagent-driven) | ✅ Done |
+| 41 | 5d | Rewrite /create-cover-letter skill (subagent-driven) | ✅ Done |
+| 42 | 5e | Add bold_apply() Jinja2 filter to resume_builder.py | ✅ Done |
+| 43 | 5e | Update resume.tex.j2 for dict bullet bold_spans branch | ✅ Done |
+| 44 | 5f | Benchmark suite: baseline resume quality metrics | ⬜ Not started |
+| 45 | 5f | Benchmark CI integration / regression detection | ⬜ Not started |
+| 46 | 5g | End-to-end v2 test run | ⬜ Not started |
+| 47 | 5g | Documentation updates (RESEARCH.md, DEPENDENCY_MAP) | ⬜ Not started |
+| 48 | 5g | Phase 5 sign-off | ⬜ Not started |
 
 ## Key Decisions (v1)
 - Notion authoritative, SQLite mirror, sync direction Notion → SQLite

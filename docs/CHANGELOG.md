@@ -5,6 +5,14 @@
 
 ---
 
+## 2026-04-22 (session 10)
+[2026-04-22] Ph5 St32-43 — complete Career OS v2 rebuild: v2 data model, subagent library, archetypes/narratives, skill rewrites, bold_apply filter | scripts/migrate_v2.py, schemas/, src/notion_sync.py, src/resume_builder.py, templates/resume/v1/resume.tex.j2
+[2026-04-22] Ph5 misc — create versioned branches: v1-March2026 (pre-merge), v2-April2026 (post-merge) | git
+[2026-04-22] Ph5 St35-36 — add 10 subagent prompt files with Sonnet/Haiku model assignments | .claude/subagents/
+[2026-04-22] Ph5 St37-38 — seed 3 archetypes + 5 narratives as JSON data files | data/archetypes/, data/narratives/
+[2026-04-22] Ph5 St39-41 — rewrite import-job, create-resume, create-cover-letter skills (subagent-driven, no inline LLM) | .claude/skills/
+[2026-04-22] Ph5 St42-43 — add bold_apply() Jinja2 filter + template branch for dict bullets with bold_spans | src/resume_builder.py, templates/resume/v1/resume.tex.j2
+
 ## 2026-03-11 (session 9)
 [2026-03-11] Ph4 St28 — Portfolio data model: schemas/portfolio.schema.json + portfolio_config added to data/personas/default.json | schemas/portfolio.schema.json, data/personas/default.json
 [2026-03-11] Ph4 St29 — Created src/portfolio_builder.py: build_portfolio(), _split_experience_projects(), _build_project_entries(), _enrich_experience_entries() | src/portfolio_builder.py

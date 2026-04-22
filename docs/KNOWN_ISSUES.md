@@ -4,12 +4,7 @@
 
 ## Active Issues
 
-**[2026-03-09] NOTION_TOKEN missing — notion_sync.py blocked**
-- `NOTION_TOKEN` empty in `.env`; `src/notion_sync.py` will fail until token is added.
-- Workaround: `scripts/seed_achievements.py` seeds SQLite directly.
-- Blocking: Steps 20+ (live Notion → SQLite sync).
-
-**[2026-03-09] infra_docs/ contains stale copies**
+**[2026-03-09] infra_docs/ contains stale copies only (moved here from active)**
 - `infra_docs/STATUS.md`, `infra_docs/CHANGELOG.md` are superseded by `docs/`.
 - Safe to ignore `infra_docs/` for all dev work.
 
@@ -20,6 +15,20 @@
 
 ## Resolved Issues
 
+**[2026-04-22] RESOLVED — inline LLM judgment in import-job and create-resume skills**
+- Skills previously made judgment calls inline (tag selection, score weighting) without subagents.
+- Resolved in session 10: all skills rewritten to be subagent-driven. | .claude/skills/
+
+**[2026-04-22] RESOLVED — achievement schema lacked role FK**
+- achievements had inline company/role/bullet_variants instead of a role_id foreign key.
+- Resolved in session 10: role_id FK added; roles table created. | schemas/achievement.schema.json, scripts/migrate_v2.py
+
+**[2026-03-09] RESOLVED — NOTION_TOKEN missing — notion_sync.py blocked**
+- Resolved in session 7: token added to .env; notion_sync.py fully operational.
+
+**[2026-03-09] RESOLVED — infra_docs/ stale copies**
+- infra_docs/STATUS.md and CHANGELOG.md superseded by docs/. Safe to ignore.
+
 **[2026-03-11] RESOLVED — portfolio.tex.j2 line 3 comment had live Jinja2 block delimiter**
 - Comment on line 3 used `((* ... *))` syntax which was parsed as a live block; fixed to plain text comment.
 - Resolved in session 9 | templates/portfolio/v1/portfolio.tex.j2
@@ -28,4 +37,4 @@
 - In portfolio and resume templates, `| default('site')` caused a Jinja2 parse error due to paren ambiguity.
 - Resolved in session 9 | templates/portfolio/v1/portfolio.tex.j2, templates/resume/v1/resume.tex.j2
 
-Last updated: 2026-03-11
+Last updated: 2026-04-22

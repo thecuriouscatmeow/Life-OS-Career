@@ -36,7 +36,7 @@ For "what was decided / what do we know" — read RESEARCH.md only.
 | v1 | `plans/plan_v1.md` | Phases 1–5 (MVP → Analytics) | 2026-03-09 |
 
 ## Resume Point (mirror of STATUS.md)
-**Phase 4 complete (4/4). Next: Step 32 — Analytics data model (Phase 5).**
+**Phase 5 in progress (12/17). Next: Step 44 — Benchmark Suite (Phase 5f).**
 Details → `STATUS.md`
 
 ## Slash Commands
