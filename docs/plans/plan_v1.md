@@ -54,11 +54,11 @@ Created: 2026-03-09 | Source: infra_docs/SRS.md | Status: Active
 | 41 | 5d | Rewrite /create-cover-letter skill (subagent-driven) | ✅ Done |
 | 42 | 5e | Add bold_apply() Jinja2 filter to resume_builder.py | ✅ Done |
 | 43 | 5e | Update resume.tex.j2 for dict bullet bold_spans branch | ✅ Done |
-| 44 | 5f | Benchmark suite: baseline resume quality metrics | ⬜ Not started |
-| 45 | 5f | Benchmark CI integration / regression detection | ⬜ Not started |
-| 46 | 5g | End-to-end v2 test run | ⬜ Not started |
-| 47 | 5g | Documentation updates (RESEARCH.md, DEPENDENCY_MAP) | ⬜ Not started |
-| 48 | 5g | Phase 5 sign-off | ⬜ Not started |
+| 44 | 5f | Benchmark suite: baseline resume quality metrics | ✅ Done |
+| 45 | 5f | Benchmark CI integration / regression detection | ✅ Done |
+| 46 | 5g | End-to-end v2 test run | ✅ Done |
+| 47 | 5g | Documentation updates (RESEARCH.md, DEPENDENCY_MAP) | ✅ Done |
+| 48 | 5g | Phase 5 sign-off | ✅ Done |
 
 ## Key Decisions (v1)
 - Notion authoritative, SQLite mirror, sync direction Notion → SQLite

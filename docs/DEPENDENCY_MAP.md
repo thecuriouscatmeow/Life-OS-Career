@@ -12,5 +12,10 @@
 | Tag canonicalization | `data/tag_canon.json` | `src/utils.py`, `data/tag_canon.json` | 1, all |
 | Persona profile | nothing | `data/personas/default.json` | 1, 2, 3, 4 |
 | Notion MCP connection | Notion plugin (not NOTION_TOKEN), `.mcp.json` | `.mcp.json` | 1, 3 |
+| v2 data model | `scripts/migrate_v2.py` run on DB, `roles`+`bullet_variants` tables populated | `db/schema.sql`, `scripts/migrate_v2.py` | 5 |
+| Archetype/narrative seed | `data/archetypes/*.json`, `data/narratives/*.json`, SQLite DB | `scripts/seed_archetypes.py` | 5 — run after migrate_v2.py |
+| Subagent pipeline | `.claude/subagents/*.md` prompt files, model availability (Sonnet/Haiku) | `.claude/subagents/`, `.claude/skills/` | 5 |
+| bold_apply filter | `bullet_variants.bold_spans` populated, `src/resume_builder.py`, `templates/resume/v1/` | `src/resume_builder.py:541`, `templates/resume/v1/resume.tex.j2` | 5e |
+| Benchmark | `resume_variants/*/resume.json` exist, SQLite benchmarks table | `scripts/benchmark.py`, `db/career.db` | 5f |
 
-Last updated: 2026-03-10
+Last updated: 2026-04-22

@@ -1,5 +1,5 @@
 # Phase 5 — Career OS v2
-Plan: v1 | Steps: 32–48 | Status: In Progress — Steps 32-43 complete, resume at Step 44
+Plan: v1 | Steps: 32–48 | Status: ✅ COMPLETE — all 17 steps done (2026-04-22)
 
 ## Sub-phase 5a — Data Model v2 (Steps 32–34)
 - [x] **Step 32** — Analytics data model: roles, bullet_variants, archetypes, narratives, benchmarks tables (scripts/migrate_v2.py)
@@ -24,13 +24,13 @@ Plan: v1 | Steps: 32–48 | Status: In Progress — Steps 32-43 complete, resume
 - [x] **Step 43** — Updated templates/resume/v1/resume.tex.j2: string vs dict bullet branch for bold_spans
 
 ## Sub-phase 5f — Benchmark Suite (Steps 44–45)
-- [ ] **Step 44** — Benchmark suite: baseline metrics for resume quality
-- [ ] **Step 45** — Benchmark CI integration / regression detection
+- [x] **Step 44** — Benchmark suite: `scripts/benchmark.py` — generic, any variant, tag-error-safe
+- [x] **Step 45** — Pre-commit hook: auto-runs benchmark when pipeline files change
 
 ## Sub-phase 5g — Polish (Steps 46–48)
-- [ ] **Step 46** — End-to-end v2 test run
-- [ ] **Step 47** — Documentation updates (RESEARCH.md, DEPENDENCY_MAP)
-- [ ] **Step 48** — Phase 5 sign-off
+- [x] **Step 46** — End-to-end v2 test: migrate_v2 idempotent ✓, render ✓, schema validate ✓, dict bullets ✓
+- [x] **Step 47** — RESEARCH.md + DEPENDENCY_MAP updated with v2 decisions
+- [x] **Step 48** — Phase 5 sign-off ✅
 
 ## Key Files
 - `scripts/migrate_v2.py` — 485-line idempotent SQLite migration

@@ -1,5 +1,5 @@
 # Research & Planning Status
-Last updated: 2026-03-10 | Updated by: session
+Last updated: 2026-04-22 | Updated by: session 10 (Phase 5 v2 rebuild)
 
 ---
 
@@ -18,6 +18,11 @@ Last updated: 2026-03-10 | Updated by: session
 | Tag format | lowercase hyphenated (e.g., `machine-learning`) | Consistency for filtering and matching | 2026-03-09 | data/tag_canon.json, all phases |
 | Notion MCP | Notion plugin (not manual token) | Plugin handles auth; no NOTION_TOKEN needed for MCP | 2026-03-09 | .mcp.json, src/notion_sync.py, Ph 1, 3 |
 | Doc standard | Universal 3-dimension tracking system (ADR-001) | Preserve context across sessions; prevent decision re-evaluation | 2026-03-10 | All docs, all phases |
+| Subagent pipeline | Named cold subagents with JSON I/O schemas (ADR-002) | Main context = orchestration only; subagents are testable + model-assigned | 2026-04-22 | .claude/subagents/, .claude/skills/, Ph 5 |
+| Data model v2 | Normalized roles FK + bullet_variants table + archetypes + narratives (ADR-002) | Enables bullet reuse, bold_spans portability, archetype-weighted scoring | 2026-04-22 | schemas/, db/schema.sql, src/resume_builder.py, Ph 5 |
+| Bolding model | bold_apply() Jinja2 filter at render time (ADR-002) | Decouples storage format from template; bold_spans survive template redesigns | 2026-04-22 | src/resume_builder.py, templates/resume/v1/, Ph 5 |
+| Model selection | Sonnet for orchestration; Haiku for lookup/scoring; Sonnet for synthesis (ADR-002) | Architecture complete — remaining work is implementation, not design | 2026-04-22 | .claude/subagents/, Ph 5 |
+| Benchmark regression | Exit 1 on regression vs baseline only; known baseline issues = WARN | Prevents false CI failures from pre-existing fixture quality issues | 2026-04-22 | scripts/benchmark.py, Ph 5 |
 
 ---
 
@@ -35,9 +40,10 @@ Last updated: 2026-03-10 | Updated by: session
 
 | # | Question | Blocking | Priority |
 |---|---|---|---|
-| 1 | LaTeX template structure — single-column or two-column? | Phase 2 Step 16 | MED |
-| 2 | Persona definition format — how to specify tag weights? (e.g., `{"python": 1.5, "ml": 2.0}`) | Phase 1 Step 14 (end-to-end test) | LOW |
-| 3 | Notion database property types for each field — confirm before running init_notion_dbs.py | Phase 1 Step 13 | HIGH |
+| ~~1~~ | ~~LaTeX template structure — single-column or two-column?~~ | ~~Phase 2 Step 16~~ | Resolved: single-column |
+| ~~2~~ | ~~Persona definition format — how to specify tag weights?~~ | ~~Phase 1 Step 14~~ | Resolved: archetype tag_weights dict |
+| ~~3~~ | ~~Notion database property types for each field~~ | ~~Phase 1 Step 13~~ | Resolved: init_notion_dbs.py complete |
+| 4 | Where do archetypes/narratives live as the single source of truth — Notion, JSON files, or SQLite? | Phase 6 (if any) | LOW — currently JSON → SQLite via seed_archetypes.py; Notion not yet seeded |
 
 ---
 
@@ -46,11 +52,14 @@ Last updated: 2026-03-10 | Updated by: session
 
 - **SQLite as authoritative store:** Rejected because Notion provides a richer human editing UI. SQLite is the mirror.
 - **Direct API from Claude Code without MCP:** Rejected in favor of MCP server pattern for cleaner tool integration.
+- **Inline LLM judgment in skills:** Rejected — unreliable across runs, untestable, no I/O contract. Replaced by named subagents with JSON schemas (ADR-002).
+- **Storing pre-bolded LaTeX in bullet_variants:** Rejected — couples storage to template. bold_spans strings are template-agnostic.
+- **Opus for main-context orchestration:** Rejected — architecture design is complete; all remaining work is implementation-following-spec, which Sonnet handles.
 
 ---
 
 ## Next Planning Task
-Confirm Notion database property types before running `scripts/init_notion_dbs.py`. Review `src/notion_sync.py` to validate field mappings match the schemas.
+Phase 5 complete. No immediate planning task. Next work: run `/import-job` + `/create-resume` against a real job posting to exercise the full v2 subagent pipeline end-to-end with live LLM calls.
 
 ---
 
