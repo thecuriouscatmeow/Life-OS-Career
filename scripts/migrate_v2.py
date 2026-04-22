@@ -112,7 +112,6 @@ CREATE_NARRATIVES = """
 CREATE TABLE IF NOT EXISTS narratives (
     id TEXT PRIMARY KEY,
     name TEXT NOT NULL UNIQUE,
-    description TEXT,
     trigger_conditions TEXT,
     narrative_text TEXT,
     ats_keyword_bank TEXT,
@@ -319,7 +318,7 @@ def backfill_bullet_variants(conn: sqlite3.Connection) -> None:
                     ach_id,
                     plain_text,
                     json.dumps(bold_spans),
-                    json.dumps(["backend-systems"]),
+                    json.dumps([]),
                     token_length,
                 ),
             )
@@ -380,11 +379,53 @@ def parity_check(conn: sqlite3.Connection) -> bool:
             all_ok = False
 
     if all_ok:
-        print("\n  PASS: Parity check passed — safe to run DROP COLUMN statements")
+        print("\n  PASS: role_id parity check passed")
     else:
         print("\n  FAIL: Spot-check found mismatches — DO NOT drop columns yet")
 
-    return all_ok and (unmatched == 0)
+    # -- bullet_variants parity check ------------------------------------------
+    print("\n  Checking bullet_variants parity...")
+
+    # Achievements that had a non-null, non-empty bullet_variants blob
+    bv_source_count = conn.execute("""
+        SELECT COUNT(*) FROM achievements
+        WHERE bullet_variants IS NOT NULL
+          AND bullet_variants != ''
+          AND bullet_variants != '[]'
+    """).fetchone()[0]
+
+    # Achievements that now have at least one row in the new bullet_variants table
+    bv_migrated_count = conn.execute("""
+        SELECT COUNT(DISTINCT achievement_id) FROM bullet_variants
+    """).fetchone()[0]
+
+    # Find any achievement with a source blob but zero rows migrated
+    bv_missing_count = conn.execute("""
+        SELECT COUNT(*) FROM achievements
+        WHERE bullet_variants IS NOT NULL
+          AND bullet_variants != ''
+          AND bullet_variants != '[]'
+          AND id NOT IN (SELECT DISTINCT achievement_id FROM bullet_variants)
+    """).fetchone()[0]
+
+    print(f"  Achievements with bullet_variants source blob: {bv_source_count}")
+    print(f"  Achievements with migrated bullet_variant rows: {bv_migrated_count}")
+    print(f"  Achievements missing migration:                 {bv_missing_count}")
+
+    bv_ok = (bv_missing_count == 0)
+    if not bv_ok:
+        print(
+            f"\n  FAIL: {bv_missing_count} achievement(s) had bullet_variants data "
+            "but have no rows in the bullet_variants table — aborting"
+        )
+        raise RuntimeError(
+            f"bullet_variants parity failed: {bv_missing_count} achievement(s) not migrated"
+        )
+    else:
+        print("\n  PASS: bullet_variants parity check passed — safe to DROP bullet_variants column")
+
+    role_parity_ok = all_ok and (unmatched == 0)
+    return role_parity_ok and bv_ok
 
 
 # ---------------------------------------------------------------------------
@@ -434,6 +475,7 @@ def main() -> None:
     if passed:
         print("Parity: PASS — old columns (company, role, bullet_variants) are safe to drop.")
         print("See the TODO block at the bottom of this script for DROP statements.")
+        print("bullet_variants column DROP is also safe — parity verified above.")
     else:
         print("Parity: FAIL — review output above before dropping any columns.")
         sys.exit(1)
