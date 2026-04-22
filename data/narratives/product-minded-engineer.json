@@ -1,0 +1,16 @@
+{
+  "id": "c73dba00-58c5-4f3f-b8ef-105b39c4a405",
+  "name": "product-minded-engineer",
+  "narrative_text": "Engineering as product discipline — I measure success by outcomes, not output. I've worked closely with PMs and customers to define what to build before building it, and I write code that ships business value, not just technical artifacts.",
+  "trigger_conditions": {
+    "description_keywords": ["metrics", "outcomes", "OKRs", "product sense", "customer", "business impact"]
+  },
+  "ats_keyword_bank": [
+    "product thinking", "outcome-driven", "metrics", "customer focus", "business impact", "cross-functional"
+  ],
+  "proof_point_ids": [],
+  "usage_count": 0,
+  "last_used": null,
+  "notion_page_id": null,
+  "created_at": "2026-04-22T00:00:00Z"
+}
