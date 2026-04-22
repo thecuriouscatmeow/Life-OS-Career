@@ -98,7 +98,7 @@ Expected output:
 }
 ```
 
-Schema validation: `portal_cover_letter` must be non-empty string. `linkedin_messages` array must exist. On invalid: re-dispatch with diff hint, max 2 retries. On 3rd failure: halt and show raw output.
+Schema validation: all three fields must be present and valid — `portal_cover_letter` non-empty string, `linkedin_messages` non-empty array, `emails` array. On invalid: re-dispatch with diff hint (max 2 retries). On 3rd failure: halt and show raw output.
 
 ### Step 6 — Validate character counts (code, not LLM)
 
@@ -136,14 +136,12 @@ Subject: {subject}
 ```[paste here]```
 ```
 
-After presenting ALL messages, ask: **"Any messages to revise? Enter contact name + instructions, or 'done'."**
+For each message block, immediately after showing it ask: **"[Accept / Revise]"**
 
-For each revision request: re-dispatch `outreach-message-gen` with:
-- Full original input (same as Step 5)
-- Additional constraint: `"Revise the message for {contact_name}: {user_instruction}"`
-- Replace only the revised message in the output; keep others unchanged
+- `Accept`: move to the next message
+- `Revise`: ask "What should change?" → re-dispatch `outreach-message-gen` with full original input + `"Revise the message for {contact_name}: {user_instruction}"` → show revised version → ask Accept/Revise again
 
-Repeat until user says "done".
+Repeat until all messages are accepted.
 
 Then:
 - Update Notion job status to `"applied"` via `mcp__plugin_Notion_notion__notion-update-page`
