@@ -1,0 +1,29 @@
+{
+  "id": "f6fd0ae9-7c2e-4d34-9e3e-9a90674c11ad",
+  "name": "ai-engineering",
+  "description": "LLM application engineering — RAG pipelines, agents, prompt engineering, vector databases",
+  "priority_tags": [
+    "llm", "rag", "agents", "langchain", "vector-db", "openai", "anthropic",
+    "embeddings", "prompt-engineering", "python", "fastapi", "ai-engineering"
+  ],
+  "tag_weights": {
+    "llm": 1.5,
+    "rag": 1.4,
+    "agents": 1.4,
+    "vector-db": 1.3,
+    "langchain": 1.2,
+    "prompt-engineering": 1.2,
+    "python": 1.1,
+    "fastapi": 1.0
+  },
+  "skill_categories": [
+    "LLM & Agents",
+    "RAG & Retrieval",
+    "Vector Databases",
+    "AI Infrastructure",
+    "Python Backend"
+  ],
+  "seed_variant_path": null,
+  "notion_page_id": "",
+  "created_at": "2026-04-22T00:00:00Z"
+}

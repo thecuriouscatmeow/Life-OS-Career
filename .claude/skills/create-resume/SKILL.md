@@ -1,115 +1,209 @@
 ---
 name: create-resume
-description: Generate a tailored resume variant from achievements
+description: Generate a tailored resume via subagent-driven bullet selection, audit, and rendering
 arguments:
-  - name: persona
-    description: "Persona to use (default: 'default')"
-    required: false
   - name: job_id
-    description: "Target job ID to tailor resume to (optional)"
-    required: false
+    description: "Target job ID (from SQLite job_tracking table)"
+    required: true
   - name: name
-    description: "Variant name for the output folder (auto-generated if omitted)"
+    description: "Variant name for output folder (auto-generated if omitted)"
     required: false
 ---
 
-# Create Resume Variant
+# Create Resume — v2
 
-Generate a tailored resume by selecting relevant achievements and assembling a structured resume JSON.
+Generate a tailored resume via deterministic assembly + subagent-driven bullet selection and audit.
+
+**No free-form synthesis in main context.** Role ordering, bullet scoring, and audit all route through named subagents or deterministic code. Main context = orchestration only.
 
 ## Steps
 
-1. **Determine parameters**:
-   - Persona: use `$persona` if provided, otherwise "default"
-   - Target job: use `$job_id` if provided (look up in SQLite for tag matching)
-   - Variant name: use `$name` if provided, otherwise auto-generate
+### Step 1 — Load context from SQLite
 
-2. **Check prerequisites**:
-   - Verify SQLite database exists at `db/career.db`
-   - Verify achievements exist in the database
-   - If no achievements, inform user they need to import data first (Phase 2)
+```python
+import sqlite3, json
+conn = sqlite3.connect('db/career.db')
 
-3. **Build the resume** using `src/resume_builder.py`:
-   ```python
-   from src.resume_builder import build_resume
-   resume = build_resume(
-       persona_name="$persona" or "default",
-       target_job_id="$job_id" or None,
-       variant_name="$name" or None,
-   )
-   ```
+# Load job
+job = conn.execute("SELECT * FROM job_tracking WHERE id LIKE ? OR id = ?", [f"{job_id}%", job_id]).fetchone()
+# → get job title, description, tags (via job_tags JOIN tags), company
 
-4. **Run post-build audit before rendering**:
-   ```python
-   from src.resume_auditor import audit_resume
-   warnings = audit_resume(resume)
-   ```
-   Show all warnings to the user as a numbered list. If empty, confirm "Audit clean ✓".
-   
-   Show a QA summary table:
-   | Company | Bullets | Flags |
-   |---|---|---|
-   | ... | ... | ... |
-   
-   Fix any warnings before proceeding to render.
+# Load company
+company = conn.execute("SELECT * FROM companies WHERE name = ?", [job["company"]]).fetchone()
 
-5. **Render the .tex file**:
-   ```bash
-   python scripts/render_tex.py $variant_name
-   ```
-   
-   > **Render rule:** Use `render_tex.py` for ALL renders — initial render after build,
-   > re-renders after manual JSON edits, and format/spacing iterations.  
-   > Only use `render_resume.py` (or call `build_resume()` directly) when regenerating
-   > content from SQLite — new job target, persona change, or achievement updates.
+# Load job tags
+job_tags = [r[0] for r in conn.execute(
+    "SELECT t.name FROM tags t JOIN job_tags jt ON t.id=jt.tag_id WHERE jt.job_id=?", [job["id"]]
+).fetchall()]
+```
 
-6. **QA audit the generated resume — ALWAYS do this before reporting to user**:
+If job not found: "Job {job_id} not found in SQLite. Run /import-job first." and halt.
 
-   **a. Check role distribution** — every company the candidate has worked at should appear.
-   If a company is missing entirely, the builder's tag-scoring dropped all its achievements.
-   Fix by checking the achievements for that company and their tag overlap with the job.
+### Step 2 — Confirm archetype (Haiku if not set)
 
-   **b. Check bullet quality** — if a bullet reads like a raw technical action dump rather than
-   a resume-ready sentence, `bullet_variants` is `None` for that achievement and the builder
-   fell back to the raw `action` field. Flag and rewrite those bullets before saving.
+Check `job_tracking.archetype_id`:
+- **Set:** Load archetype from `data/archetypes/<name>.json` or `archetypes` table. Confirm to user: "Using archetype: {name}".
+- **Not set:** Dispatch `archetype-selector` subagent (Haiku) with job_tags, job_title, seniority. Present result to user: "Suggested archetype: {name} ({confidence:.0%}). Confirm? [yes/change]". Update job_tracking.archetype_id on confirm.
 
-   **c. Minimum bullets per role** — the current role (most recent job, no `end_date`) should
-   have at least 2–3 bullets. If it has fewer, top-scoring achievements from that company were
-   blocked by the global `max_achievements` limit being filled by other companies. In this case:
-   - Identify the missing high-impact achievements from that company
-   - Add their polished bullets manually to the `.tex` and `resume.json`
-   - Store `bullet_variants` in SQLite + Notion so future builds catch them automatically
+### Step 3 — Load achievements filtered by archetype
 
-   **d. Check chronological ordering** — roles in Experience must be reverse-chronological
-   (current/most recent first). The builder sorts by bullet count (relevance proxy), NOT date.
-   Always reorder manually if needed after rendering the `.tex`.
+```python
+# Load archetype
+archetype = json.loads(Path(f"data/archetypes/{archetype_name}.json").read_text())
+priority_tags = archetype["priority_tags"]
+tag_weights = archetype["tag_weights"]
 
-   **e. Show the user a summary table** with:
-   - Each company | bullet count | any QA flags (missing, raw fallback, ordering issue)
+# Fetch achievements that have ANY overlap with priority_tags
+placeholders = ",".join("?" * len(priority_tags))
+achievements = conn.execute(f"""
+    SELECT a.*, r.title as role_title, r.start_date, r.end_date, c.name as company_name
+    FROM achievements a
+    JOIN roles r ON a.role_id = r.id
+    JOIN companies c ON r.company_id = c.id
+    JOIN achievement_tags at ON a.id = at.achievement_id
+    JOIN tags t ON at.tag_id = t.id
+    WHERE t.name IN ({placeholders})
+    GROUP BY a.id
+    HAVING a.impact_score >= ?
+""", [*priority_tags, archetype.get("min_impact_score", 5)]).fetchall()
+```
 
-7. **If the user wants changes**:
-   - Adjust persona settings or achievement selection
-   - Re-run the build with updated parameters
-   - Save the updated variant
+Score each achievement: `score = sum(tag_weights.get(tag, 1.0) for tag in achievement_tags if tag in priority_tags)`. Sort descending. Take top 15.
 
-8. **Report results**:
-   - Path to generated `resume.json` and `resume.tex`
-   - Summary of what was included
-   - Any manual fixes applied beyond what the builder produced
-   - Next step: compile with `pdflatex resume.tex` inside the variant folder
-   - Suggest next step: `/create-cover-letter` to upload the resume to Vercel Blob and generate outreach messages with tracking links
+### Step 4 — Bullet variant selection per achievement (Haiku picker → Sonnet generator on miss)
+
+For each selected achievement:
+
+1. Query bullet_variants table: `SELECT * FROM bullet_variants WHERE achievement_id = ?`
+2. If variants exist: dispatch `bullet-variant-picker` subagent (Haiku) with achievement, variants, job_tags, archetype_name
+   - mode=`picked`: use that variant_id
+   - mode=`none_suitable`: dispatch `bullet-variant-generator` subagent (Sonnet) → insert new row into bullet_variants table + Notion
+3. If no variants: dispatch `bullet-variant-generator` (Sonnet) directly → insert new row
+
+Collect: list of `{achievement_id, variant: {id, text, bold_spans, ats_keywords}}`
+
+### Step 5 — Assemble resume.json (deterministic, no LLM)
+
+Group selected achievements by role. Sort roles reverse-chronologically by `role.end_date` (NULL = current role = sort first).
+
+```python
+resume = {
+    "header": persona_header,  # from data/personas/default.json
+    "experience": [
+        {
+            "company": company_name,
+            "role": role_title,
+            "start_date": role.start_date,
+            "end_date": role.end_date,
+            "location": role.location,
+            "bullets": [
+                {"text": v["text"], "bold_spans": v["bold_spans"]}
+                for v in role_variants sorted by achievement.impact_score desc
+            ]
+        }
+        for role in sorted_roles
+    ],
+    "skills": derive_skills(canonical_tags + job_tags, archetype),  # from resume_builder.py
+    "education": persona_education,
+    "archetype_id": archetype["id"],
+    "narrative_id": job.get("narrative_id") or None
+}
+```
+
+Write to `resume_variants/{variant_name}/resume.json`.
+
+### Step 6 — Dispatch `resume-auditor-v2` subagent (Haiku)
+
+Dispatch with: `{resume: resume_dict, job_tags: job_tags, archetype_name: archetype_name}`
+
+Expected output: `{score: 0-1, warnings: [{severity, field, message}], pass: bool}`
+
+### Step 7 — Dispatch `ats-bolding-check` subagent (Haiku) for each bullet
+
+For each bullet: dispatch `ats-bolding-check` with `{text, bold_spans}`.
+Collect all bullets where `passes=false` — include in review table as "bolding needs fix".
+
+After all bullets checked, compute ATS coverage:
+```python
+all_ats_keywords = set(kw for v in selected_variants for kw in v["variant"]["ats_keywords"])
+ats_coverage = len(all_ats_keywords & set(job_tags)) / max(len(job_tags), 1)
+```
+
+### Step 8 — User review gate
+
+Present audit results:
+
+```
+Audit score: {score:.0%} — {'✅ PASS' if pass else '❌ FAIL'}
+
+Warnings:
+{each warning as: [severity] field: message}
+
+Bolding issues:
+{each failing bullet — show text + current bold_spans + suggested_spans}
+
+QA table:
+| Role | Company | Bullets | Flags |
+|---|---|---|---|
+```
+
+Ask: **"Accept this resume, revise specific bullets, or regenerate? [accept/revise/regenerate]"**
+
+- `accept`: proceed to Step 9
+- `revise`: ask which bullets to fix → re-dispatch picker or generator for those achievements only → re-run audit → loop back to this step
+- `regenerate`: restart from Step 3 with different parameters (e.g. lower min_impact_score)
+
+### Step 9 — Render .tex
+
+```bash
+python scripts/render_tex.py {variant_name}
+```
+
+If render fails: show full error, ask user to fix template/data.
+
+### Step 10 — Persist resume_versions
+
+```python
+from src.schema_validator import validate
+import uuid, json
+from datetime import datetime
+
+record = {
+    "id": str(uuid.uuid4()),
+    "name": variant_name,
+    "persona": "default",
+    "target_job_id": job_id,
+    "archetype_id": archetype["id"],
+    "narrative_id": job.get("narrative_id"),
+    "output_dir": f"resume_variants/{variant_name}",
+    "created_at": datetime.utcnow().isoformat()
+}
+validate(record, "resume_version")  # from src/schema_validator.py
+# Insert into resume_versions table
+# Create Notion page in Resume Versions DB
+```
+
+### Step 11 — Report
+
+```
+✅ Resume generated: {variant_name}
+
+Files:
+  resume_variants/{variant_name}/resume.json
+  resume_variants/{variant_name}/resume.tex
+
+Audit: {score:.0%} {'✅' if pass else '⚠️'}
+Roles: {len(roles)} | Bullets: {total_bullets} | ATS coverage: {ats_coverage:.0%}
+
+Next step: /create-cover-letter --job_id={job_id} to generate outreach messages
+```
 
 ## Error Handling
-- If no database: tell user to run `python scripts/init_sqlite.py`
-- If no achievements: tell user to import data or sync from Notion
-- If persona not found: list available personas
 
-## Environment
-- Project root: `/Users/thecuriousbox/Life_OS/Career`
-- Database: `db/career.db`
-- Output: `resume_variants/<variant_name>/resume.json`
-
-
-### Company-Centric Architecture Updates
-- Pre-build step: Query the SQLite `companies` table using `company_id`.
-- Inject `positioning_notes` into the prompt context to tailor LaTeX output.
+| Error | Action |
+|---|---|
+| Job not found | Halt, suggest /import-job |
+| No achievements after filtering | Lower min_impact_score or check tag coverage |
+| Subagent failure (schema invalid, timeout, empty response) after 2 retries | Halt, show full error output, ask user for direction |
+| Render .tex fails | Show pdflatex error, ask user to fix template |
+| Audit score < 0.85 | Surface warnings, require user accept or revise before proceeding |

@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Role",
+  "type": "object",
+  "required": ["id", "title"],
+  "properties": {
+    "id": {"type": "string", "format": "uuid"},
+    "company_id": {"type": "string"},
+    "title": {"type": "string"},
+    "seniority": {"type": "string"},
+    "start_date": {"type": ["string", "null"], "format": "date"},
+    "end_date": {"type": ["string", "null"], "format": "date"},
+    "location": {"type": ["string", "null"]},
+    "employment_type": {"type": ["string", "null"], "enum": ["full-time", "part-time", "contract", "internship", "freelance", null]},
+    "narrative_context": {"type": ["string", "null"]},
+    "notion_page_id": {"type": ["string", "null"]},
+    "created_at": {"type": "string"},
+    "updated_at": {"type": "string"}
+  },
+  "additionalProperties": false
+}

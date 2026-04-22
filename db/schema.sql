@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS achievements (
     evidence_links TEXT,      -- JSON array
     created_at TEXT DEFAULT (datetime('now')),
     updated_at TEXT DEFAULT (datetime('now'))
+    -- role_id added via migrate_v2.py
 );
 
 CREATE INDEX IF NOT EXISTS idx_achievements_company ON achievements(company);
@@ -73,10 +74,12 @@ CREATE TABLE IF NOT EXISTS job_tracking (
     follow_up_dates TEXT,  -- JSON array
     created_at TEXT DEFAULT (datetime('now')),
     updated_at TEXT DEFAULT (datetime('now'))
+    -- archetype_id added via migrate_v2.py
+    -- narrative_id added via migrate_v2.py
 );
 
 CREATE INDEX IF NOT EXISTS idx_jobs_status ON job_tracking(status);
-CREATE INDEX IF NOT EXISTS idx_jobs_company_id ON job_tracking(company_id);
+CREATE INDEX IF NOT EXISTS idx_jobs_company ON job_tracking(company);
 
 -- Job-Tag junction table
 CREATE TABLE IF NOT EXISTS job_tags (
@@ -127,7 +130,7 @@ CREATE TABLE IF NOT EXISTS crm_job_links (
     PRIMARY KEY (contact_id, job_id)
 );
 
--- Personas (role-specific filtering lenses; source of truth is data/personas/*.json)
+-- Personas: role-specific filtering lenses, source of truth is data/personas/
 CREATE TABLE IF NOT EXISTS personas (
     name TEXT PRIMARY KEY,  -- e.g. "default", "ml-engineer"
     display_name TEXT NOT NULL,
@@ -141,23 +144,81 @@ CREATE TABLE IF NOT EXISTS personas (
     updated_at TEXT
 );
 
--- Sync metadata (track last sync times)
-CREATE TABLE IF NOT EXISTS sync_metadata (
-    table_name TEXT PRIMARY KEY,
-    last_sync_at TEXT,
-    record_count INTEGER,
-    checksum TEXT
+-- Roles (work history, linked to companies)
+CREATE TABLE IF NOT EXISTS roles (
+    id TEXT PRIMARY KEY,  -- UUID
+    company_id TEXT REFERENCES companies(id),
+    title TEXT NOT NULL,
+    seniority TEXT,
+    start_date TEXT,      -- ISO 8601 date
+    end_date TEXT,        -- ISO 8601 date, NULL if current role
+    location TEXT,
+    employment_type TEXT CHECK (employment_type IN ('full-time', 'part-time', 'contract', 'internship', 'freelance')),
+    narrative_context TEXT,
+    notion_page_id TEXT,
+    created_at TEXT DEFAULT (datetime('now')),
+    updated_at TEXT DEFAULT (datetime('now'))
 );
-ksum TEXT
+
+CREATE INDEX IF NOT EXISTS idx_roles_company ON roles(company_id);
+
+-- Bullet Variants (structured resume bullets per achievement)
+CREATE TABLE IF NOT EXISTS bullet_variants (
+    id TEXT PRIMARY KEY,
+    achievement_id TEXT NOT NULL REFERENCES achievements(id) ON DELETE CASCADE,
+    text TEXT NOT NULL,           -- plain text, no LaTeX
+    bold_spans TEXT,              -- JSON array of exact substrings to bold
+    archetype_tags TEXT,          -- JSON array
+    ats_keywords TEXT,            -- JSON array
+    tone TEXT CHECK (tone IN ('technical', 'narrative', 'impact')),
+    token_length INTEGER,
+    notion_page_id TEXT,
+    last_used_at TEXT,
+    created_at TEXT DEFAULT (datetime('now'))
 );
-ription TEXT,
-    header_json TEXT,       -- JSON object: name, title, email, phone, location, links, summary
-    education_json TEXT,    -- JSON array
+
+CREATE INDEX IF NOT EXISTS idx_bv_achievement ON bullet_variants(achievement_id);
+
+-- Archetypes (resume persona archetypes)
+CREATE TABLE IF NOT EXISTS archetypes (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    description TEXT,
     priority_tags TEXT,     -- JSON array
     tag_weights TEXT,       -- JSON object
-    min_impact_score INTEGER DEFAULT 5,
-    max_achievements INTEGER DEFAULT 15,
-    updated_at TEXT
+    skill_categories TEXT,  -- JSON array
+    seed_variant_path TEXT,
+    notion_page_id TEXT,
+    created_at TEXT DEFAULT (datetime('now'))
+);
+
+-- Narratives (resume narrative templates)
+CREATE TABLE IF NOT EXISTS narratives (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE,
+    trigger_conditions TEXT,  -- JSON object
+    narrative_text TEXT,
+    ats_keyword_bank TEXT,    -- JSON array
+    proof_point_ids TEXT,     -- JSON array of achievement_ids
+    usage_count INTEGER DEFAULT 0,
+    last_used TEXT,
+    notion_page_id TEXT,
+    created_at TEXT DEFAULT (datetime('now'))
+);
+
+-- Benchmarks (pipeline quality tracking)
+CREATE TABLE IF NOT EXISTS benchmarks (
+    id TEXT PRIMARY KEY,
+    skill_name TEXT NOT NULL,
+    run_id TEXT NOT NULL,
+    golden_job_id TEXT,
+    inputs_hash TEXT,
+    outputs_hash TEXT,
+    audit_score REAL,
+    model_used TEXT,
+    token_cost INTEGER,
+    passed INTEGER,  -- SQLite boolean (0/1)
+    timestamp TEXT DEFAULT (datetime('now'))
 );
 
 -- Sync metadata (track last sync times)

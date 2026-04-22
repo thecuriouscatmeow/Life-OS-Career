@@ -70,20 +70,9 @@
       },
       "required": ["start"]
     },
-    "company": {
-      "type": "string",
-      "description": "Company or organization where this occurred"
-    },
-    "role": {
-      "type": "string",
-      "description": "Role/title held when this was accomplished"
-    },
-    "bullet_variants": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Pre-written resume bullet variations"
+    "role_id": {
+      "type": ["string", "null"],
+      "description": "Reference to the role where this achievement occurred"
     },
     "evidence_links": {
       "type": "array",

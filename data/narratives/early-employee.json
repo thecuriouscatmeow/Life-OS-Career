@@ -1,0 +1,17 @@
+{
+  "id": "e3118863-ee2b-459a-abcf-2a49a6371951",
+  "name": "early-employee",
+  "narrative_text": "First-engineer comfort: I've worn every hat — architect, implementer, infra, product partner — and shipped outcomes at companies where 'we'll figure that out later' wasn't an option. I know how to move fast without leaving a mess.",
+  "trigger_conditions": {
+    "company_size": "early-stage",
+    "description_keywords": ["founding", "early", "seed", "series a", "greenfield"]
+  },
+  "ats_keyword_bank": [
+    "startup", "founding engineer", "greenfield", "0 to 1", "full ownership", "product engineering"
+  ],
+  "proof_point_ids": [],
+  "usage_count": 0,
+  "last_used": null,
+  "notion_page_id": null,
+  "created_at": "2026-04-22T00:00:00Z"
+}

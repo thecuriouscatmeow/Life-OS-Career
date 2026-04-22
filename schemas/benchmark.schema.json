@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Benchmark",
+  "type": "object",
+  "required": ["id", "skill_name", "run_id"],
+  "properties": {
+    "id": {"type": "string"},
+    "skill_name": {"type": "string"},
+    "run_id": {"type": "string"},
+    "golden_job_id": {"type": ["string", "null"]},
+    "inputs_hash": {"type": ["string", "null"]},
+    "outputs_hash": {"type": ["string", "null"]},
+    "audit_score": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+    "model_used": {"type": ["string", "null"]},
+    "token_cost": {"type": ["integer", "null"]},
+    "passed": {"type": ["boolean", "null"]},
+    "timestamp": {"type": "string"}
+  },
+  "additionalProperties": false
+}

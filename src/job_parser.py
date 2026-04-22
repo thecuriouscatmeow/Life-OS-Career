@@ -140,6 +140,8 @@ def parse_job_url(url: str) -> dict:
             title_guess = stripped
             break
 
+    # Note: 'company' here is a field on job_application (job_tracking table), NOT on
+    # achievements. The v2 migration affects achievements only — this field is unaffected.
     job_data = {
         "id": generate_uuid(),
         "company": company_guess,
@@ -206,6 +208,8 @@ def parse_job_manual(
     if tags is None:
         tags = extract_tags_from_text(description) if description else []
 
+    # Note: 'company' is a field on job_application (job_tracking table), NOT on achievements.
+    # The v2 migration (role_id FK) affects achievements only — this field is schema-correct here.
     job_data = {
         "id": generate_uuid(),
         "company": company,

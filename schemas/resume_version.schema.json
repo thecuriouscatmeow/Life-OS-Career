@@ -51,7 +51,19 @@
           "location": { "type": "string" },
           "bullets": {
             "type": "array",
-            "items": { "type": "string" },
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["text"],
+                  "properties": {
+                    "text": { "type": "string" },
+                    "bold_spans": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              ]
+            },
             "minItems": 1
           },
           "achievement_ids": {
@@ -116,6 +128,26 @@
             "type": "array",
             "items": { "type": "string" }
           }
+        }
+      }
+    },
+    "archetype_id": {
+      "type": ["string", "null"],
+      "description": "Reference to the archetype used for this resume variant"
+    },
+    "narrative_id": {
+      "type": ["string", "null"],
+      "description": "Reference to the narrative used for this resume variant"
+    },
+    "bolded_bullets": {
+      "type": "array",
+      "description": "Bullet variants with bolding applied (variant_id, text, bold_spans)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "variant_id": {"type": "string"},
+          "text": {"type": "string"},
+          "bold_spans": {"type": "array", "items": {"type": "string"}}
         }
       }
     },

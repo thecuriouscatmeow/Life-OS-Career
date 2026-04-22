@@ -87,6 +87,14 @@
       "format": "uuid",
       "description": "Reference to CRM contact"
     },
+    "archetype_id": {
+      "type": ["string", "null"],
+      "description": "Reference to the archetype used for this application"
+    },
+    "narrative_id": {
+      "type": ["string", "null"],
+      "description": "Reference to the narrative used for this application"
+    },
     "narrative_angle": {
       "type": ["string", "null"],
       "description": "Story arc connecting user to this role"

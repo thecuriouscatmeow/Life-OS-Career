@@ -51,17 +51,39 @@ def fetch_achievements(
     category_filter: list[str] | None = None,
     min_impact: int = 1,
     limit: int = 50,
+    archetype: dict | None = None,
 ) -> list[dict]:
-    """Fetch achievements from SQLite with optional filters."""
-    query = "SELECT * FROM achievements WHERE impact_score >= ?"
+    """Fetch achievements from SQLite with optional filters.
+
+    When archetype is provided, the base query joins roles and companies to
+    populate role_title, company_name, role_start_date, role_end_date, and
+    role_location.  Tag scoring uses archetype tag_weights instead of flat
+    overlap when both archetype and tags_filter are supplied.
+    """
+    if archetype is not None:
+        # Extended query: join roles + companies for FK-based fields
+        query = (
+            "SELECT a.*, "
+            "r.title AS role_title, r.start_date AS role_start_date, "
+            "r.end_date AS role_end_date, r.location AS role_location, "
+            "r.employment_type AS role_employment_type, "
+            "c.name AS company_name "
+            "FROM achievements a "
+            "LEFT JOIN roles r ON a.role_id = r.id "
+            "LEFT JOIN companies c ON r.company_id = c.id "
+            "WHERE a.impact_score >= ?"
+        )
+    else:
+        query = "SELECT * FROM achievements WHERE impact_score >= ?"
+
     params: list = [min_impact]
 
     if category_filter:
         placeholders = ", ".join("?" for _ in category_filter)
-        query += f" AND category IN ({placeholders})"
+        query += f" AND a.category IN ({placeholders})" if archetype is not None else f" AND category IN ({placeholders})"
         params.extend(category_filter)
 
-    query += " ORDER BY impact_score DESC, updated_at DESC"
+    query += " ORDER BY a.impact_score DESC, a.updated_at DESC" if archetype is not None else " ORDER BY impact_score DESC, updated_at DESC"
     query += f" LIMIT {limit}"
 
     cursor = conn.execute(query, params)
@@ -81,12 +103,22 @@ def fetch_achievements(
         achievement["tags"] = [r["name"] for r in tag_cursor.fetchall()]
         achievements.append(achievement)
 
-    # If tags_filter is set, score by tag overlap and re-sort
+    # If tags_filter is set, score and re-sort
     if tags_filter:
         tags_set = set(tags_filter)
-        for ach in achievements:
-            overlap = len(set(ach["tags"]) & tags_set)
-            ach["_tag_score"] = overlap
+        if archetype is not None:
+            # Weighted scoring using archetype tag_weights
+            tag_weights = archetype.get("tag_weights", {})
+            if isinstance(tag_weights, str):
+                tag_weights = json.loads(tag_weights)
+            for ach in achievements:
+                ach["_tag_score"] = sum(
+                    tag_weights.get(tag, 1.0) for tag in ach["tags"] if tag in tags_set
+                )
+        else:
+            # Flat overlap scoring
+            for ach in achievements:
+                ach["_tag_score"] = len(set(ach["tags"]) & tags_set)
         achievements.sort(key=lambda a: (a["_tag_score"], a["impact_score"]), reverse=True)
         # Clean up internal field
         for ach in achievements:
@@ -132,7 +164,12 @@ def _dates_overlap(start1: str | None, end1: str | None, start2: str | None, end
     return s1 <= e2 + tolerance and s2 <= e1 + tolerance
 
 
-def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[str] | None = None) -> list[dict]:
+def group_by_role(
+    achievements: list[dict],
+    style: dict,
+    conn: sqlite3.Connection | None = None,
+    target_job_tags: list[str] | None = None,
+) -> list[dict]:
     """Group achievements by company+role for the experience section.
 
     If two different roles share the same company and overlapping/same date range
@@ -142,6 +179,8 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
     Args:
         achievements: List of achievement dicts with tags.
         style: Style guide dict with max_roles, max_bullets_per_role, max_tech_per_role.
+        conn: Optional SQLite connection — used to look up bullet text from
+              bullet_variants table. Falls back to JSON blob / action field if None.
         target_job_tags: Optional list of tags to filter/rank tech by; if provided,
                         each role's tech is ranked by overlap. Tech is ALWAYS limited to max_tech_per_role.
     """
@@ -151,12 +190,14 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
 
     roles: dict[str, dict] = {}
     for ach in achievements:
-        key = f"{ach.get('company', 'Unknown')}|{ach.get('role', 'Unknown')}"
+        # Support both v2 FK fields and legacy TEXT fields
+        company = ach.get("company_name") or ach.get("company", "Unknown")
+        role = ach.get("role_title") or ach.get("role", "Unknown")
+        key = f"{company}|{role}"
+
         if key not in roles:
             # Check if there's an existing entry for the same company with an overlapping date range
             # If so, merge this role into that entry instead of creating a separate one.
-            company = ach.get("company", "Unknown")
-            role = ach.get("role", "Unknown")
             merged_key = None
             for existing_key, existing_entry in roles.items():
                 if (
@@ -164,7 +205,8 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
                     and existing_entry["role"] != role
                     and _dates_overlap(
                         existing_entry["start_date"], existing_entry["end_date"],
-                        ach.get("date_start"), ach.get("date_end"),
+                        ach.get("role_start_date") or ach.get("date_start"),
+                        ach.get("role_end_date") or ach.get("date_end"),
                     )
                 ):
                     # Merge: combine role titles if not already combined
@@ -177,11 +219,13 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
                     break
 
             if merged_key is None:
+                ach_start = ach.get("role_start_date") or ach.get("date_start", "")
+                ach_end = ach.get("role_end_date") or ach.get("date_end")
                 roles[key] = {
                     "company": company,
                     "role": role,
-                    "start_date": ach.get("date_start", ""),
-                    "end_date": ach.get("date_end"),
+                    "start_date": ach_start,
+                    "end_date": ach_end,
                     "bullets": [],
                     "achievement_ids": [],
                     "_tags": set(),
@@ -192,28 +236,61 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
         role_entry["_tags"].update(ach.get("tags", []))
 
         if len(role_entry["bullets"]) < max_bullets:
-            # Use first bullet variant, or fall back to action + result
-            bullet_variants = ach.get("bullet_variants")
-            if bullet_variants:
-                import json
-                variants = json.loads(bullet_variants) if isinstance(bullet_variants, str) else bullet_variants
-                bullet = variants[0] if variants else f"{ach['action']} — {ach['result']}"
+            # Try bullet_variants table first (v2), fall back to JSON blob / action field
+            bullet: dict | str
+            if conn is not None:
+                bv = conn.execute(
+                    "SELECT text, bold_spans FROM bullet_variants "
+                    "WHERE achievement_id = ? "
+                    "ORDER BY last_used_at DESC NULLS LAST, rowid ASC LIMIT 1",
+                    [ach["id"]],
+                ).fetchone()
+                if bv:
+                    bullet = {
+                        "text": bv["text"],
+                        "bold_spans": json.loads(bv["bold_spans"] or "[]"),
+                    }
+                else:
+                    bullet_variants_blob = ach.get("bullet_variants")
+                    if bullet_variants_blob:
+                        variants = (
+                            json.loads(bullet_variants_blob)
+                            if isinstance(bullet_variants_blob, str)
+                            else bullet_variants_blob
+                        )
+                        bullet = variants[0] if variants else ach.get("action", "")
+                    else:
+                        bullet = ach.get("action", "")
             else:
-                bullet = ach["action"]
+                bullet_variants_blob = ach.get("bullet_variants")
+                if bullet_variants_blob:
+                    variants = (
+                        json.loads(bullet_variants_blob)
+                        if isinstance(bullet_variants_blob, str)
+                        else bullet_variants_blob
+                    )
+                    bullet = variants[0] if variants else ach.get("action", "")
+                else:
+                    bullet = ach.get("action", "")
+
+            # Pass dict bullets through unchanged — template handles both str and
+            # {text, bold_spans} via the `((* if bullet is string *))` branch.
             role_entry["bullets"].append(bullet)
             role_entry["achievement_ids"].append(ach["id"])
 
             # Expand date range
-            if ach.get("date_start") and (
-                not role_entry["start_date"] or ach["date_start"] < role_entry["start_date"]
+            ach_start = ach.get("role_start_date") or ach.get("date_start")
+            ach_end = ach.get("role_end_date") or ach.get("date_end")
+            if ach_start and (
+                not role_entry["start_date"] or ach_start < role_entry["start_date"]
             ):
-                role_entry["start_date"] = ach["date_start"]
+                role_entry["start_date"] = ach_start
             # Expand end date (None means Present, which always wins)
             if role_entry["end_date"] is not None:
-                if ach.get("date_end") is None:
+                if ach_end is None:
                     role_entry["end_date"] = None
-                elif ach["date_end"] > role_entry["end_date"]:
-                    role_entry["end_date"] = ach["date_end"]
+                elif ach_end > role_entry["end_date"]:
+                    role_entry["end_date"] = ach_end
 
     # Deduplicate: multiple keys may point to the same merged entry object.
     # Use id() to find unique entries.
@@ -230,20 +307,21 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
 
         # Calculate frequency for this role's achievements (match by company, any of the merged roles)
         merged_role_names = set(r["role"].split(" / "))
-        tag_freq = {}
+        tag_freq: dict[str, int] = {}
         for ach in achievements:
-            if ach.get("company") == r["company"] and ach.get("role", "") in merged_role_names:
+            ach_company = ach.get("company_name") or ach.get("company", "")
+            ach_role = ach.get("role_title") or ach.get("role", "")
+            if ach_company == r["company"] and ach_role in merged_role_names:
                 for tag in ach.get("tags", []):
                     tag_freq[tag] = tag_freq.get(tag, 0) + 1
 
         if target_job_tags and len(target_job_tags) > 0:
             # Rank tags: prioritize job matches, then by frequency within this role
             job_tag_set = set(target_job_tags)
-            is_job_match = lambda tag: 1 if tag in job_tag_set else 0
             ranked_tags = sorted(
                 all_tags,
-                key=lambda tag: (is_job_match(tag), tag_freq.get(tag, 0)),
-                reverse=True
+                key=lambda tag: (1 if tag in job_tag_set else 0, tag_freq.get(tag, 0)),
+                reverse=True,
             )
             r["tech"] = sorted(ranked_tags[:max_tech_per_role])
         else:
@@ -251,8 +329,12 @@ def group_by_role(achievements: list[dict], style: dict, target_job_tags: list[s
             ranked_tags = sorted(tag_freq.keys(), key=lambda t: tag_freq[t], reverse=True)
             r["tech"] = sorted(ranked_tags[:max_tech_per_role])
 
-    # Return top N roles by number of bullets (proxy for relevance)
-    sorted_roles = sorted(unique_roles, key=lambda r: len(r["bullets"]), reverse=True)
+    # Sort reverse-chronologically by end_date (None = current role = appears FIRST)
+    def _end_date_key(role: dict) -> str:
+        end = role.get("end_date")
+        return "9999-99" if end is None else end
+
+    sorted_roles = sorted(unique_roles, key=_end_date_key, reverse=True)
     return sorted_roles[:max_roles]
 
 
@@ -339,7 +421,7 @@ def build_resume(
             )
 
         # Build experience section
-        experience = group_by_role(achievements, style, target_job_tags=job_tags or None)
+        experience = group_by_role(achievements, style, conn=conn, target_job_tags=job_tags or None)
 
         # Derive skills (curated by job relevance if target job exists)
         skills = derive_skills(achievements, target_job_tags=job_tags or None, max_skills=15)
@@ -456,6 +538,21 @@ def latex_escape(text: str) -> str:
     return str(text).translate(_LATEX_ESCAPE_MAP)
 
 
+def bold_apply(text: str, spans: list[str] | None) -> str:
+    """Wrap each span in \\textbf{} within text. Spans must be exact substrings.
+
+    Processes spans longest-first to handle nested/overlapping cases correctly.
+    Skips any span not found in the current text (already bolded or missing).
+    """
+    if not spans:
+        return text
+    result = text
+    for span in sorted(spans, key=len, reverse=True):
+        if span and span in result:
+            result = result.replace(span, f"\\textbf{{{span}}}", 1)
+    return result
+
+
 def _get_jinja_env(template_type: str, version: str = "v1"):
     """Build a Jinja2 Environment configured for LaTeX (custom delimiters)."""
     try:
@@ -489,6 +586,7 @@ def _get_jinja_env(template_type: str, version: str = "v1"):
 
     # Register the latex_escape filter so templates can use (((var | latex_escape)))
     env.filters["latex_escape"] = latex_escape
+    env.filters["bold_apply"] = bold_apply
 
     return env
 

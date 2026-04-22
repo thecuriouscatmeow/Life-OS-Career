@@ -43,6 +43,9 @@ def audit_resume(resume: dict, job_tags: list[str] | None = None) -> list[str]:
         if dates[i] < dates[i + 1]:
             warnings.append(
                 f"Experience not reverse-chronological: "
+                # v2: experience entries are built from roles table (role.company_name);
+                # the 'company' key here comes from the rendered resume.json, not the raw
+                # achievements row — so this is already reading the correct output field.
                 f"'{experience[i].get('company')}' ({dates[i]}) before "
                 f"'{experience[i+1].get('company')}' ({dates[i+1]})"
             )
@@ -56,6 +59,8 @@ def audit_resume(resume: dict, job_tags: list[str] | None = None) -> list[str]:
         for bullet in role.get("bullets", []):
             if isinstance(bullet, str) and "\\" not in bullet and len(bullet) > 40:
                 warnings.append(
+                    # v2: 'company' here is from the rendered resume.json experience entry,
+                    # populated from roles table during build — not the raw achievement field.
                     f"Raw fallback bullet at '{role.get('company')}': '{bullet[:60]}...'"
                 )
 

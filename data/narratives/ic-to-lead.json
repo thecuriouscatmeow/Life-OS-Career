@@ -1,0 +1,16 @@
+{
+  "id": "6e9aa58d-7976-40e2-8bfa-5e1006ea62e8",
+  "name": "ic-to-lead",
+  "narrative_text": "Senior IC selectively moving into tech-lead scope — not chasing a title, but drawn to the leverage of multiplying a team's output. I write code, review architecture, unblock junior engineers, and keep the technical bar high without becoming a bottleneck.",
+  "trigger_conditions": {
+    "title_keywords": ["lead", "staff", "principal", "tech lead", "senior staff"]
+  },
+  "ats_keyword_bank": [
+    "technical leadership", "staff engineer", "principal engineer", "mentorship", "code review", "architecture review", "tech lead"
+  ],
+  "proof_point_ids": [],
+  "usage_count": 0,
+  "last_used": null,
+  "notion_page_id": null,
+  "created_at": "2026-04-22T00:00:00Z"
+}
