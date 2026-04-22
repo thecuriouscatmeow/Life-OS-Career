@@ -766,6 +766,13 @@ def sync_companies(notion: Client, conn: sqlite3.Connection) -> int:
         )
         count += 1
 
+    conn.execute(
+        """INSERT INTO sync_metadata (table_name, last_sync_at, record_count)
+           VALUES ('companies', datetime('now'), ?)
+           ON CONFLICT(table_name) DO UPDATE SET
+           last_sync_at=excluded.last_sync_at, record_count=excluded.record_count""",
+        [count]
+    )
     conn.commit()
     return count
 
