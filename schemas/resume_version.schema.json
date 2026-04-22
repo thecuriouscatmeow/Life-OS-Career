@@ -51,7 +51,19 @@
           "location": { "type": "string" },
           "bullets": {
             "type": "array",
-            "items": { "type": "string" },
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["text"],
+                  "properties": {
+                    "text": { "type": "string" },
+                    "bold_spans": { "type": "array", "items": { "type": "string" } }
+                  }
+                }
+              ]
+            },
             "minItems": 1
           },
           "achievement_ids": {

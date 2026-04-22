@@ -273,16 +273,8 @@ def group_by_role(
                 else:
                     bullet = ach.get("action", "")
 
-            # Normalise to string: apply bold_spans if bullet came back as a dict
-            if isinstance(bullet, dict):
-                text = bullet.get("text", "")
-                spans = bullet.get("bold_spans") or []
-                # Apply bolding inline (bold_apply defined later in module)
-                for span in sorted(spans, key=len, reverse=True):
-                    if span and span in text:
-                        text = text.replace(span, f"\\textbf{{{span}}}", 1)
-                bullet = text
-
+            # Pass dict bullets through unchanged — template handles both str and
+            # {text, bold_spans} via the `((* if bullet is string *))` branch.
             role_entry["bullets"].append(bullet)
             role_entry["achievement_ids"].append(ach["id"])
 
