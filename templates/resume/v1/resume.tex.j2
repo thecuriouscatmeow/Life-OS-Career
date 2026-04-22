@@ -7,6 +7,7 @@
 % ============================================================
 
 \documentclass[9pt, a4paper]{extarticle}
+\linespread{0.93}
 
 % --- Encoding & Font ---
 \usepackage[T1]{fontenc}
@@ -33,10 +34,10 @@
 % --- Section Formatting ---
 \usepackage{titlesec}
 \titleformat{\section}
-  {\fontsize{7}{8.5}\selectfont\bfseries\color{accent}}
+  {\fontsize{7}{9}\selectfont\bfseries\color{accent}}
   {}{0em}{\MakeUppercase}
   [\vspace{2.5pt}{\color{ruleline}\hrule height 0.4pt}\vspace{0pt}]
-\titlespacing*{\section}{0pt}{8pt}{4.5pt}
+\titlespacing*{\section}{0pt}{8pt}{5pt}
 
 % --- Lists ---
 \usepackage{enumitem}
@@ -66,28 +67,28 @@
 % ============================================================
 
 \newcommand{\entryhead}[4]{%
-  \noindent{\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}%
-  \hfill{\fontsize{8}{9.5}\selectfont\color{subtext}#3}\\[-2pt]
-  \noindent{\fontsize{8.5}{10.5}\selectfont\color{accent}#2}%
-  \hfill{\fontsize{7.8}{9.5}\selectfont\itshape\color{subtext}#4}%
+  \noindent{\fontsize{10}{12}\selectfont\bfseries\color{bodytext}#1}%
+  \hfill{\fontsize{8}{10}\selectfont\color{subtext}#3}\\[-2pt]
+  \noindent{\fontsize{9}{11}\selectfont\color{accent}#2}%
+  \hfill{\fontsize{8}{10}\selectfont\itshape\color{subtext}#4}%
   \vspace{0.5pt}\par%
 }
 
 \newcommand{\projecthead}[2]{%
   \noindent
-  {\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
-  {\fontsize{8.2}{10}\selectfont\itshape\color{subtext}#2}%
+  {\fontsize{10}{12}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
+  {\fontsize{8}{10}\selectfont\itshape\color{subtext}#2}%
   \vspace{0.5pt}%
 }
 
 \newcommand{\techline}[1]{%
   \vspace{2.5pt}%
-  {\fontsize{7.6}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}\par%
+  {\fontsize{8}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}\par%
 }
 
 \newcommand{\rolesep}{\vspace{6.5pt}}
 
-\newcommand{\sitelink}[2]{\href{#1}{\fontsize{7}{8.5}\selectfont\color{subtext}[#2]}}
+\newcommand{\sitelink}[2]{\href{#1}{\fontsize{7}{9}\selectfont\color{subtext}[#2]}}
 
 % ============================================================
 \begin{document}
@@ -104,9 +105,9 @@
   \raggedright
   {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}(((header.name)))}%
   \hfill%
-  {\fontsize{8}{9.5}\selectfont\color{subtext}(((header.location)))}\\[2pt]
-  {\fontsize{9.2}{11}\selectfont\color{accent}(((header.title)))}\\[4pt]
-  {\fontsize{7.8}{9.5}\selectfont\color{subtext}%
+  {\fontsize{8}{10}\selectfont\color{subtext}(((header.location)))}\\[2pt]
+  {\fontsize{9}{11}\selectfont\color{accent}(((header.title)))}\\[4pt]
+  {\fontsize{8}{10}\selectfont\color{subtext}%
     \href{(((header.linkedin_url)))}{(((header.linkedin_display)))}%
     \enspace\textcolor{ruleline}{$|$}\enspace%
     \href{(((header.github_url)))}{(((header.github_display)))}%
@@ -153,7 +154,7 @@
 \enspace\sitelink{(((project.url)))}{link}%
 ((* endif *))%
 ((* if project.tags is defined and project.tags *))%
-\hfill{\fontsize{7.6}{9}\selectfont\color{techgray}(((project.tags | join(', ') | latex_escape)))}%
+\hfill{\fontsize{8}{9}\selectfont\color{techgray}(((project.tags | join(', ') | latex_escape)))}%
 ((* endif *))
 \\[2pt]
 (((project.description)))\par
@@ -164,7 +165,7 @@
 % ==================== SKILLS ================================
 \section{Skills}
 
-\noindent{\fontsize{8.6}{12}\selectfont%
+\noindent{\fontsize{9}{12}\selectfont%
 ((* for category, items in skills.items() *))
 \textbf{\color{bodytext}(((category)))}\enspace\textcolor{ruleline}{$|$}\enspace%
 \textcolor{bodytext}{(((items | join(', '))))}((* if not loop.last *))\\[3pt]
@@ -176,10 +177,10 @@
 \section{Education}
 
 ((* for edu in education *))
-\noindent{\fontsize{9.8}{11.5}\selectfont\bfseries\color{bodytext}(((edu.degree)))}%
+\noindent{\fontsize{10}{12}\selectfont\bfseries\color{bodytext}(((edu.degree)))}%
 ((* if edu.cgpa *))%
-\enspace{\normalfont\fontsize{8.5}{10.5}\selectfont\color{subtext}· CGPA (((edu.cgpa)))}((* endif *))%
-\hfill{\fontsize{8}{9.5}\selectfont\color{subtext}(((edu.institution_short | default(edu.institution)))) · (((edu.years)))}
+\enspace{\normalfont\fontsize{9}{11}\selectfont\color{subtext}· CGPA (((edu.cgpa)))}((* endif *))%
+\hfill{\fontsize{8}{10}\selectfont\color{subtext}(((edu.institution_short | default(edu.institution)))) · (((edu.years)))}
 ((* endfor *))
 
 % ============================================================
