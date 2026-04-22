@@ -123,6 +123,12 @@ Expected output: `{score: 0-1, warnings: [{severity, field, message}], pass: boo
 For each bullet: dispatch `ats-bolding-check` with `{text, bold_spans}`.
 Collect all bullets where `passes=false` — include in review table as "bolding needs fix".
 
+After all bullets checked, compute ATS coverage:
+```python
+all_ats_keywords = set(kw for v in selected_variants for kw in v["variant"]["ats_keywords"])
+ats_coverage = len(all_ats_keywords & set(job_tags)) / max(len(job_tags), 1)
+```
+
 ### Step 8 — User review gate
 
 Present audit results:
@@ -198,6 +204,6 @@ Next step: /create-cover-letter --job_id={job_id} to generate outreach messages
 |---|---|
 | Job not found | Halt, suggest /import-job |
 | No achievements after filtering | Lower min_impact_score or check tag coverage |
-| Subagent schema invalid after 2 retries | Halt, show errors, ask user |
+| Subagent failure (schema invalid, timeout, empty response) after 2 retries | Halt, show full error output, ask user for direction |
 | Render .tex fails | Show pdflatex error, ask user to fix template |
 | Audit score < 0.85 | Surface warnings, require user accept or revise before proceeding |
