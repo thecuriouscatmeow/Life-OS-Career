@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Narrative",
+  "type": "object",
+  "required": ["id", "name", "narrative_text"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string"},
+    "trigger_conditions": {"type": "object"},
+    "narrative_text": {"type": "string", "minLength": 1},
+    "ats_keyword_bank": {"type": "array", "items": {"type": "string"}},
+    "proof_point_ids": {"type": "array", "items": {"type": "string"}},
+    "usage_count": {"type": "integer", "minimum": 0, "default": 0},
+    "last_used": {"type": ["string", "null"]},
+    "notion_page_id": {"type": ["string", "null"]},
+    "created_at": {"type": "string"}
+  },
+  "additionalProperties": false
+}
