@@ -1,0 +1,17 @@
+{
+  "backend-systems": {
+    "recommended_min_variants": 2,
+    "ats_keywords": ["nodejs", "go", "microservices", "kafka", "redis", "distributed-systems", "rest-api"],
+    "rationale": "4 bookmarked jobs + 1 applied heavily weighted toward backend infrastructure. 2 variants per achievement provides good coverage for these roles."
+  },
+  "ai-engineering": {
+    "recommended_min_variants": 2,
+    "ats_keywords": ["llm", "langchain", "rag", "agents", "vector-db", "python", "fastapi"],
+    "rationale": "4 jobs targeting LLM/agent engineering. 2 variants per achievement covers the narrower ATS keyword space (LangChain, RAG, etc)."
+  },
+  "ai-pipelines": {
+    "recommended_min_variants": 2,
+    "ats_keywords": ["data-science", "machine-learning", "python", "azure", "data-pipelines", "feature-engineering"],
+    "rationale": "2 jobs focused on data science. 2 variants per achievement is sufficient for this archetype."
+  }
+}
