@@ -385,6 +385,352 @@ def sync_crm_contacts(notion: Client, conn: sqlite3.Connection) -> int:
 
 
 
+def sync_roles(notion: Client, conn: sqlite3.Connection) -> int:
+    """Sync roles from Notion to SQLite.
+
+    Uses NOTION_ROLES_DS_ID (data source / collection ID). Silently skips if
+    not configured.
+
+    Maps Notion properties:
+        Title (title), Companies (relation → companies.id), Seniority (select),
+        Start Date (date), End Date (date), Location (rich_text),
+        Employment Type (select), Narrative Context (rich_text)
+
+    Returns:
+        Number of records synced.
+    """
+    ds_id = get_env("NOTION_ROLES_DS_ID", False)
+    if not ds_id:
+        return 0
+
+    results = _query_all_pages(notion, ds_id)
+
+    count = 0
+    for page in results:
+        props = page["properties"]
+        notion_id = page["id"]
+
+        title = _extract_text(props.get("Title", {}).get("title", []))
+        if not title:
+            continue
+
+        # Companies is a relation field — look up by notion_page_id in SQLite.
+        company_relations = props.get("Companies", {}).get("relation", [])
+        company_id = None
+        if company_relations:
+            comp_notion_id = company_relations[0].get("id")
+            comp_row = conn.execute(
+                "SELECT id FROM companies WHERE notion_page_id = ?", [comp_notion_id]
+            ).fetchone()
+            if comp_row:
+                company_id = comp_row[0]
+
+        seniority = (props.get("Seniority", {}).get("select") or {}).get("name", "")
+        start_date = (props.get("Start Date", {}).get("date") or {}).get("start")
+        end_date = (props.get("End Date", {}).get("date") or {}).get("start")
+        location = _extract_text(props.get("Location", {}).get("rich_text", []))
+        employment_type = (props.get("Employment Type", {}).get("select") or {}).get("name", "")
+        narrative_context = _extract_text(props.get("Narrative Context", {}).get("rich_text", []))
+
+        existing = conn.execute(
+            "SELECT id FROM roles WHERE notion_page_id = ?", [notion_id]
+        ).fetchone()
+        role_id = existing[0] if existing else str(uuid.uuid4())
+
+        conn.execute(
+            """INSERT INTO roles
+               (id, notion_page_id, title, company_id, seniority, start_date, end_date,
+                location, employment_type, narrative_context, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(notion_page_id) DO UPDATE SET
+               title=excluded.title, company_id=excluded.company_id,
+               seniority=excluded.seniority, start_date=excluded.start_date,
+               end_date=excluded.end_date, location=excluded.location,
+               employment_type=excluded.employment_type,
+               narrative_context=excluded.narrative_context,
+               updated_at=datetime('now')""",
+            [role_id, notion_id, title, company_id, seniority, start_date, end_date,
+             location, employment_type, narrative_context],
+        )
+        count += 1
+
+    conn.commit()
+
+    conn.execute(
+        """INSERT INTO sync_metadata (table_name, last_sync_at, record_count)
+           VALUES ('roles', datetime('now'), ?)
+           ON CONFLICT(table_name) DO UPDATE SET
+           last_sync_at=datetime('now'), record_count=excluded.record_count""",
+        [count],
+    )
+    conn.commit()
+
+    return count
+
+
+def sync_bullet_variants(notion: Client, conn: sqlite3.Connection) -> int:
+    """Sync bullet variants from Notion to SQLite.
+
+    Uses NOTION_BULLET_VARIANTS_DS_ID (data source / collection ID). Silently
+    skips if not configured.
+
+    Maps Notion properties:
+        Text (title), Achievement (relation → achievements.id),
+        Bold Spans (rich_text — JSON string), Archetype Tags (multi_select),
+        ATS Keywords (multi_select), Tone (select), Token Length (number)
+
+    Returns:
+        Number of records synced.
+    """
+    ds_id = get_env("NOTION_BULLET_VARIANTS_DS_ID", False)
+    if not ds_id:
+        return 0
+
+    results = _query_all_pages(notion, ds_id)
+
+    count = 0
+    for page in results:
+        props = page["properties"]
+        notion_id = page["id"]
+
+        text = _extract_text(props.get("Text", {}).get("title", []))
+        if not text:
+            continue
+
+        # Achievement is a relation field — look up by notion_page_id in SQLite.
+        achievement_relations = props.get("Achievement", {}).get("relation", [])
+        achievement_id = None
+        if achievement_relations:
+            ach_notion_id = achievement_relations[0].get("id")
+            ach_row = conn.execute(
+                "SELECT id FROM achievements WHERE notion_page_id = ?", [ach_notion_id]
+            ).fetchone()
+            if ach_row:
+                achievement_id = ach_row[0]
+
+        # Bold Spans: stored as a JSON string in rich_text — parse, default to [].
+        bold_spans_raw = _extract_text(props.get("Bold Spans", {}).get("rich_text", []))
+        try:
+            bold_spans = json.loads(bold_spans_raw) if bold_spans_raw else []
+            if not isinstance(bold_spans, list):
+                bold_spans = []
+        except (json.JSONDecodeError, ValueError):
+            bold_spans = []
+        bold_spans_json = json.dumps(bold_spans)
+
+        archetype_tags = json.dumps(
+            _extract_multi_select(props.get("Archetype Tags", {}).get("multi_select", []))
+        )
+        ats_keywords = json.dumps(
+            _extract_multi_select(props.get("ATS Keywords", {}).get("multi_select", []))
+        )
+        tone = (props.get("Tone", {}).get("select") or {}).get("name", "")
+        token_length = props.get("Token Length", {}).get("number") or 0
+
+        existing = conn.execute(
+            "SELECT id FROM bullet_variants WHERE notion_page_id = ?", [notion_id]
+        ).fetchone()
+        variant_id = existing[0] if existing else str(uuid.uuid4())
+
+        conn.execute(
+            """INSERT INTO bullet_variants
+               (id, notion_page_id, text, achievement_id, bold_spans, archetype_tags,
+                ats_keywords, tone, token_length, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(notion_page_id) DO UPDATE SET
+               text=excluded.text, achievement_id=excluded.achievement_id,
+               bold_spans=excluded.bold_spans, archetype_tags=excluded.archetype_tags,
+               ats_keywords=excluded.ats_keywords, tone=excluded.tone,
+               token_length=excluded.token_length, updated_at=datetime('now')""",
+            [variant_id, notion_id, text, achievement_id, bold_spans_json,
+             archetype_tags, ats_keywords, tone, token_length],
+        )
+        count += 1
+
+    conn.commit()
+
+    conn.execute(
+        """INSERT INTO sync_metadata (table_name, last_sync_at, record_count)
+           VALUES ('bullet_variants', datetime('now'), ?)
+           ON CONFLICT(table_name) DO UPDATE SET
+           last_sync_at=datetime('now'), record_count=excluded.record_count""",
+        [count],
+    )
+    conn.commit()
+
+    return count
+
+
+def sync_archetypes(notion: Client, conn: sqlite3.Connection) -> int:
+    """Sync archetypes from Notion to SQLite.
+
+    Uses NOTION_ARCHETYPES_DS_ID (data source / collection ID). Silently skips
+    if not configured.
+
+    Maps Notion properties:
+        Name (title), Description (rich_text), Priority Tags (multi_select),
+        Tag Weights (rich_text — JSON object), Skill Categories (multi_select),
+        Seed Variant Path (rich_text)
+
+    Returns:
+        Number of records synced.
+    """
+    ds_id = get_env("NOTION_ARCHETYPES_DS_ID", False)
+    if not ds_id:
+        return 0
+
+    results = _query_all_pages(notion, ds_id)
+
+    count = 0
+    for page in results:
+        props = page["properties"]
+        notion_id = page["id"]
+
+        name = _extract_text(props.get("Name", {}).get("title", []))
+        if not name:
+            continue
+
+        description = _extract_text(props.get("Description", {}).get("rich_text", []))
+        priority_tags = json.dumps(
+            _extract_multi_select(props.get("Priority Tags", {}).get("multi_select", []))
+        )
+        skill_categories = json.dumps(
+            _extract_multi_select(props.get("Skill Categories", {}).get("multi_select", []))
+        )
+        seed_variant_path = _extract_text(
+            props.get("Seed Variant Path", {}).get("rich_text", [])
+        )
+
+        # Tag Weights: stored as a JSON object string in rich_text — parse, default to {}.
+        tag_weights_raw = _extract_text(props.get("Tag Weights", {}).get("rich_text", []))
+        try:
+            tag_weights = json.loads(tag_weights_raw) if tag_weights_raw else {}
+            if not isinstance(tag_weights, dict):
+                tag_weights = {}
+        except (json.JSONDecodeError, ValueError):
+            tag_weights = {}
+        tag_weights_json = json.dumps(tag_weights)
+
+        existing = conn.execute(
+            "SELECT id FROM archetypes WHERE notion_page_id = ?", [notion_id]
+        ).fetchone()
+        archetype_id = existing[0] if existing else str(uuid.uuid4())
+
+        conn.execute(
+            """INSERT INTO archetypes
+               (id, notion_page_id, name, description, priority_tags, tag_weights,
+                skill_categories, seed_variant_path, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(notion_page_id) DO UPDATE SET
+               name=excluded.name, description=excluded.description,
+               priority_tags=excluded.priority_tags, tag_weights=excluded.tag_weights,
+               skill_categories=excluded.skill_categories,
+               seed_variant_path=excluded.seed_variant_path,
+               updated_at=datetime('now')""",
+            [archetype_id, notion_id, name, description, priority_tags,
+             tag_weights_json, skill_categories, seed_variant_path],
+        )
+        count += 1
+
+    conn.commit()
+
+    conn.execute(
+        """INSERT INTO sync_metadata (table_name, last_sync_at, record_count)
+           VALUES ('archetypes', datetime('now'), ?)
+           ON CONFLICT(table_name) DO UPDATE SET
+           last_sync_at=datetime('now'), record_count=excluded.record_count""",
+        [count],
+    )
+    conn.commit()
+
+    return count
+
+
+def sync_narratives(notion: Client, conn: sqlite3.Connection) -> int:
+    """Sync narratives from Notion to SQLite.
+
+    Uses NOTION_NARRATIVES_DS_ID (data source / collection ID). Silently skips
+    if not configured.
+
+    Maps Notion properties:
+        Name (title), Narrative Text (rich_text),
+        Trigger Conditions (rich_text — JSON), ATS Keywords (multi_select),
+        Proof Points (relation — store page IDs as JSON array),
+        Usage Count (number)
+
+    Returns:
+        Number of records synced.
+    """
+    ds_id = get_env("NOTION_NARRATIVES_DS_ID", False)
+    if not ds_id:
+        return 0
+
+    results = _query_all_pages(notion, ds_id)
+
+    count = 0
+    for page in results:
+        props = page["properties"]
+        notion_id = page["id"]
+
+        name = _extract_text(props.get("Name", {}).get("title", []))
+        if not name:
+            continue
+
+        narrative_text = _extract_text(props.get("Narrative Text", {}).get("rich_text", []))
+
+        # Trigger Conditions: JSON value stored as rich_text — parse, default to {}.
+        trigger_raw = _extract_text(props.get("Trigger Conditions", {}).get("rich_text", []))
+        try:
+            trigger_conditions = json.loads(trigger_raw) if trigger_raw else {}
+        except (json.JSONDecodeError, ValueError):
+            trigger_conditions = {}
+        trigger_conditions_json = json.dumps(trigger_conditions)
+
+        ats_keyword_bank = json.dumps(
+            _extract_multi_select(props.get("ATS Keywords", {}).get("multi_select", []))
+        )
+
+        # Proof Points: relation — store all related page IDs as JSON array.
+        proof_point_relations = props.get("Proof Points", {}).get("relation", [])
+        proof_point_ids = json.dumps([r.get("id") for r in proof_point_relations if r.get("id")])
+
+        usage_count = props.get("Usage Count", {}).get("number") or 0
+
+        existing = conn.execute(
+            "SELECT id FROM narratives WHERE notion_page_id = ?", [notion_id]
+        ).fetchone()
+        narrative_id = existing[0] if existing else str(uuid.uuid4())
+
+        conn.execute(
+            """INSERT INTO narratives
+               (id, notion_page_id, name, narrative_text, trigger_conditions,
+                ats_keyword_bank, proof_point_ids, usage_count, updated_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+               ON CONFLICT(notion_page_id) DO UPDATE SET
+               name=excluded.name, narrative_text=excluded.narrative_text,
+               trigger_conditions=excluded.trigger_conditions,
+               ats_keyword_bank=excluded.ats_keyword_bank,
+               proof_point_ids=excluded.proof_point_ids,
+               usage_count=excluded.usage_count, updated_at=datetime('now')""",
+            [narrative_id, notion_id, name, narrative_text, trigger_conditions_json,
+             ats_keyword_bank, proof_point_ids, usage_count],
+        )
+        count += 1
+
+    conn.commit()
+
+    conn.execute(
+        """INSERT INTO sync_metadata (table_name, last_sync_at, record_count)
+           VALUES ('narratives', datetime('now'), ?)
+           ON CONFLICT(table_name) DO UPDATE SET
+           last_sync_at=datetime('now'), record_count=excluded.record_count""",
+        [count],
+    )
+    conn.commit()
+
+    return count
+
+
 def sync_companies(notion: Client, conn: sqlite3.Connection) -> int:
     """Sync companies from Notion to SQLite.
 
@@ -438,6 +784,22 @@ def sync_all() -> dict[str, int]:
         print("Syncing companies...")
         results["companies"] = sync_companies(notion, conn)
         print(f"  → {results['companies']} records")
+
+        print("Syncing roles...")
+        results["roles"] = sync_roles(notion, conn)
+        print(f"  → {results['roles']} records")
+
+        print("Syncing archetypes...")
+        results["archetypes"] = sync_archetypes(notion, conn)
+        print(f"  → {results['archetypes']} records")
+
+        print("Syncing narratives...")
+        results["narratives"] = sync_narratives(notion, conn)
+        print(f"  → {results['narratives']} records")
+
+        print("Syncing bullet variants...")
+        results["bullet_variants"] = sync_bullet_variants(notion, conn)
+        print(f"  → {results['bullet_variants']} records")
 
         print("Syncing achievements...")
         results["achievements"] = sync_achievements(notion, conn)
