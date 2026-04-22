@@ -99,6 +99,9 @@ def _build_project_entries(
             }
 
         entry = groups[key]
+        # v2: prefer querying the bullet_variants table (achievement_id FK) for rich bullets.
+        # This reads the legacy bullet_variants JSON blob column — fallback for v1 data or when
+        # the caller passes raw achievement rows without a DB connection.
         bullet_variants = ach.get("bullet_variants")
         if bullet_variants:
             variants = json.loads(bullet_variants) if isinstance(bullet_variants, str) else bullet_variants

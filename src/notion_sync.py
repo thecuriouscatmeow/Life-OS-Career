@@ -123,8 +123,13 @@ def sync_achievements(notion: Client, conn: sqlite3.Connection) -> int:
 
         # Company is a rich_text field in Notion (not a relation). Store as plain text;
         # the SQLite achievements.company column is TEXT.
+        # v2: in the target data model these map to a roles table row (role_id FK on
+        # achievements). Until the roles table is populated via sync, these TEXT columns
+        # act as the fallback source — resume_builder.py reads role_id first, then falls
+        # back to these columns.
         company = _extract_text(props.get("Company", {}).get("rich_text", []))
 
+        # v2: same fallback note — role.title is the v2 source; this TEXT column is fallback.
         role = _extract_text(props.get("Role", {}).get("rich_text", []))
 
         date_range = props.get("Date Range", {}).get("date") or {}

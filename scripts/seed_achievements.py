@@ -4,6 +4,13 @@ Run this once after the Notion Achievements DB is populated via MCP.
 This is a workaround for when NOTION_TOKEN is not set (MCP-only setup).
 
 Once NOTION_TOKEN is set in .env, use notion_sync.py instead.
+
+v2 migration note:
+  This script writes 'company' and 'role' into the TEXT columns on the achievements
+  table. These are the v1 fallback columns — they are still present in the schema and
+  resume_builder.py reads them when no role_id FK row exists. Do NOT remove them here
+  until the roles table is populated and role_id is backfilled on every achievement row.
+  See scripts/migrate_v2.py for the full migration path.
 """
 
 import sqlite3
@@ -554,6 +561,10 @@ def seed(conn: sqlite3.Connection) -> int:
         ).fetchone()
         ach_id = existing[0] if existing else str(uuid.uuid4())
 
+        # v2: writing to legacy TEXT columns (company, role) on achievements.
+        # resume_builder.py uses these as fallback when role_id FK is not yet set.
+        # Once migrate_v2.py populates the roles table and backfills role_id, these
+        # TEXT columns can be deprecated — but retain them until then.
         conn.execute(
             """INSERT INTO achievements
                (id, notion_page_id, title, situation, task, action, result,
