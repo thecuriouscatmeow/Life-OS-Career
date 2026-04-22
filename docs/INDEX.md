@@ -15,6 +15,7 @@ For "what was decided / what do we know" — read RESEARCH.md only.
 | File | Purpose | Size limit | Read when |
 |---|---|---|---|
 | `INDEX.md` | This file. Navigation map. | 70 lines | Always first |
+| `CODEBASE.md` | Flat file-by-file map: every module, script, skill, subagent, schema, data file | — | "Where does X live?" |
 | `STATUS.md` | Development snapshot: phase, task, blockers | 50 lines | Dev status queries |
 | `RESEARCH.md` | Research & planning: decisions, findings, open questions | 90 lines | Planning queries |
 | `CHANGELOG.md` | One-line-per-change activity log, newest first | 200 lines then rotate | Audit / history |
@@ -36,7 +37,7 @@ For "what was decided / what do we know" — read RESEARCH.md only.
 | v1 | `plans/plan_v1.md` | Phases 1–5 (MVP → Analytics) | 2026-03-09 |
 
 ## Resume Point (mirror of STATUS.md)
-**Phase 5 in progress (12/17). Next: Step 44 — Benchmark Suite (Phase 5f).**
+**All 5 phases complete (48/48 steps). No active dev task.**
 Details → `STATUS.md`
 
 ## Slash Commands
