@@ -103,6 +103,8 @@ CREATE TABLE IF NOT EXISTS resume_versions (
     projects_json TEXT,     -- JSON array
     metadata_json TEXT,     -- JSON object
     output_dir TEXT,        -- Path to resume_variants/<name>/
+    blob_url TEXT,          -- Vercel Blob URL (if uploaded)
+    tracking_url TEXT,      -- Personalized portfolio tracking URL
     created_at TEXT DEFAULT (datetime('now'))
 );
 
@@ -220,6 +222,31 @@ CREATE TABLE IF NOT EXISTS benchmarks (
     passed INTEGER,  -- SQLite boolean (0/1)
     timestamp TEXT DEFAULT (datetime('now'))
 );
+
+-- Companies (research target companies)
+CREATE TABLE IF NOT EXISTS companies (
+    id TEXT PRIMARY KEY,  -- UUID
+    notion_page_id TEXT UNIQUE,
+    name TEXT NOT NULL UNIQUE,
+    website TEXT,
+    industry TEXT,
+    size TEXT,  -- e.g., '10000+', '5000-10000'
+    trust_score INTEGER,
+    culture_score INTEGER,
+    financial_score INTEGER,
+    growth_score INTEGER,
+    product_summary TEXT,  -- JSON array or text
+    tech_stack TEXT,       -- JSON array
+    clients TEXT,          -- JSON array
+    risks TEXT,            -- JSON array
+    opportunities TEXT,    -- JSON array
+    positioning_notes TEXT,
+    last_researched TEXT,  -- ISO 8601 timestamp
+    created_at TEXT DEFAULT (datetime('now')),
+    updated_at TEXT DEFAULT (datetime('now'))
+);
+
+CREATE INDEX IF NOT EXISTS idx_companies_name ON companies(name);
 
 -- Sync metadata (track last sync times)
 CREATE TABLE IF NOT EXISTS sync_metadata (
