@@ -1,0 +1,182 @@
+% ============================================================
+%  Resume Template — v1 (Saahil Basak design system)
+%  Jinja2 delimiters: see meta.json — vars, blocks, comments (LaTeX-safe)
+%  Compile: pdflatex resume.tex
+%  DO NOT edit layout/design here — increment version instead.
+%  To update content only: edit source data and re-render.
+% ============================================================
+
+\documentclass[9pt, a4paper]{extarticle}
+\linespread{0.93}
+
+% --- Encoding & Font ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining]{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% --- Page Layout ---
+\usepackage[top=0.44in, bottom=0.10in, left=0.60in, right=0.60in]{geometry}
+
+% --- Color ---
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{A85C38}
+\definecolor{bodytext}{HTML}{2B2B2B}
+\definecolor{subtext}{HTML}{7A7A7A}
+\definecolor{ruleline}{HTML}{DCDCDC}
+\definecolor{techgray}{HTML}{999999}
+
+% --- Graphics ---
+\usepackage{graphicx}
+
+% --- Section Formatting ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\fontsize{7}{9}\selectfont\bfseries\color{accent}}
+  {}{0em}{\MakeUppercase}
+  [\vspace{2.5pt}{\color{ruleline}\hrule height 0.4pt}\vspace{0pt}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.05em,
+  itemsep=1.6pt,
+  parsep=0pt,
+  topsep=3pt,
+  partopsep=0pt,
+  label={\small\textcolor{accent}{\textbf{--}}}
+}
+
+% --- Tables ---
+\usepackage{tabularx}
+\usepackage{array}
+
+% --- Hyperlinks ---
+\usepackage[hidelinks, colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+% --- Misc ---
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ============================================================
+%  CUSTOM COMMANDS — do not modify, change template version instead
+% ============================================================
+
+\newcommand{\entryhead}[4]{%
+  \noindent{\fontsize{10}{12}\selectfont\bfseries\color{bodytext}#1}%
+  \hfill{\fontsize{8}{10}\selectfont\color{subtext}#3}\\[-2pt]
+  \noindent{\fontsize{9}{11}\selectfont\color{accent}#2}%
+  \hfill{\fontsize{8}{10}\selectfont\itshape\color{subtext}#4}%
+  \vspace{0.5pt}\par%
+}
+
+\newcommand{\projecthead}[2]{%
+  \noindent
+  {\fontsize{10}{12}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
+  {\fontsize{8}{10}\selectfont\itshape\color{subtext}#2}%
+  \vspace{0.5pt}%
+}
+
+\newcommand{\techline}[1]{%
+  \vspace{2.5pt}%
+  {\fontsize{8}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}\par%
+}
+
+\newcommand{\rolesep}{\vspace{6.5pt}}
+
+\newcommand{\sitelink}[2]{\href{#1}{\fontsize{7}{9}\selectfont\color{subtext}[#2]}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ==================== HEADER ================================
+
+\noindent
+\begin{minipage}[c]{0.095\textwidth}
+  \includegraphics[width=1.25cm]{logo.png}
+\end{minipage}%
+\hspace{0.01\textwidth}%
+\begin{minipage}[c]{0.895\textwidth}
+  \raggedright
+  {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}Saahil Basak}%
+  \hfill%
+  {\fontsize{8}{10}\selectfont\color{subtext}Delhi, India}\\[2pt]
+  {\fontsize{9}{11}\selectfont\color{accent}Software Engineer (Golang with React)}\\[4pt]
+  {\fontsize{8}{10}\selectfont\color{subtext}%
+    \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{mailto:saahilbasak@gmail.com}{saahilbasak@gmail.com}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    +91 90512 62211%
+  }%
+\end{minipage}
+
+\vspace{6pt}
+{\color{ruleline}\hrule height 0.5pt}
+\vspace{6.5pt}
+
+% ==================== SUMMARY ===============================
+
+{\fontsize{9}{13}\selectfont\color{bodytext}Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups.}
+
+% ==================== EXPERIENCE ============================
+\section{Experience}
+
+\entryhead%
+  {Backend Engineer}%
+  {Ayla Voice Chat}%
+  {}%
+  {}
+\begin{itemize}
+  \item Took ownership of \textbf{fragmented, undocumented Node.js backend}; refactored and \textbf{stabilized the system} within one month — re-architecting into OOP-based, feature-scoped modules — while \textbf{preserving all production data} and behavior.
+  \item Designed \textbf{event-driven backend} for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to \textbf{surface and resolve race conditions} before production.
+  \item Built \textbf{hierarchical monetization} across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by \textbf{automated end-to-end tests} covering edge cases and settlement correctness, deployed on \textbf{AWS}.
+  \item Designed and deployed a \textbf{decoupled WebSocket ingestion pipeline} bridging multiple broker APIs to internal consumers via message broker, with per-source adapters, schema normalization, and a \textbf{dead-letter queue} for missed-tick audit and replay; \textbf{eliminated polling latency} in production.
+  \item Restructured a \textbf{Node.js monolith} at Ayla Voice Chat into a \textbf{microservice-ready modular architecture} by separating domain logic across users, chat, monetization, and notifications, introducing \textbf{dependency injection}, replacing callback chains with async/await, and seeding \textbf{automated test coverage from zero}.
+\end{itemize}
+\rolesep\entryhead%
+  {Software Engineer}%
+  {Medjeex Edutech Pvt Ltd}%
+  {}%
+  {}
+\begin{itemize}
+  \item Built \textbf{complete edtech platform} from scratch — \textbf{full-stack across 30+ screens} in React/Redux and a \textbf{Node.js/MongoDB backend} — covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.
+  \item Built a \textbf{LangChain pipeline} for \textbf{syllabus-scoped Q&A}, notes, and flashcards; validated model outputs against a \textbf{structured test suite} covering factual accuracy, edge cases, and content safety boundaries — shipping \textbf{AI-assisted learning features to production}.
+  \item Architected \textbf{microservices backend} on AWS deploying independent services (auth, courses, AI, analytics) for \textbf{peak-load isolation}, then replaced a paid Zoom integration with an \textbf{in-house live class system} featuring instructor video prioritization, teacher controls, and live polls, \textbf{eliminating recurring third-party streaming costs}.
+  \item Built a \textbf{community discussion platform} with \textbf{syllabus-aware auto-tagging}, AI-generated first responses, and a \textbf{custom ranking algorithm} balancing recency, activity, and historical relevance, \textbf{eliminating manual curation overhead} for the operations team.
+  \item Built custom \textbf{behavioral analytics pipeline} (replacing Google Analytics) modeling engagement metrics — streaks, watch time, playback speed, quiz performance, AI usage — with \textbf{IndexedDB client-side buffering} and \textbf{batched sync} to minimize API load.
+\end{itemize}
+
+% ==================== PROJECTS ==============================
+
+% ==================== SKILLS ================================
+\section{Skills}
+
+\noindent{\fontsize{9}{12}\selectfont%
+\textbf{\color{bodytext}languages}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{Go, TypeScript, Python}\\[3pt]
+\textbf{\color{bodytext}frameworks}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{React, Node.js}\\[3pt]
+\textbf{\color{bodytext}infrastructure}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{AWS, Docker, Kubernetes, Terraform}\\[3pt]
+\textbf{\color{bodytext}databases}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{PostgreSQL, DynamoDB}%
+}
+
+% ==================== EDUCATION =============================
+\section{Education}
+
+\noindent{\fontsize{10}{12}\selectfont\bfseries\color{bodytext}B.Tech Computer Science & Engineering}%
+%
+\enspace{\normalfont\fontsize{9}{11}\selectfont\color{subtext}· CGPA 8.75}%
+\hfill{\fontsize{8}{10}\selectfont\color{subtext}Cooch Behar Government Engineering College (MAKAUT) · 2020 – 2024}
+
+% ============================================================
+\end{document}

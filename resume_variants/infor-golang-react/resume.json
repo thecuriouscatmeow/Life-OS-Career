@@ -1,0 +1,149 @@
+{
+  "header": {
+    "name": "Saahil Basak",
+    "title": "Software Engineer (Golang with React)",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "logo.png",
+    "summary": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups."
+  },
+  "experience": [
+    {
+      "company": "Ayla Voice Chat",
+      "role": "Backend Engineer",
+      "start_date": "2025-09-01",
+      "end_date": "2025-12-01",
+      "location": "",
+      "bullets": [
+        {
+          "text": "Took ownership of fragmented, undocumented Node.js backend; refactored and stabilized the system within one month \u2014 re-architecting into OOP-based, feature-scoped modules \u2014 while preserving all production data and behavior.",
+          "bold_spans": [
+            "fragmented, undocumented Node.js backend",
+            "stabilized the system",
+            "preserving all production data"
+          ]
+        },
+        {
+          "text": "Designed event-driven backend for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to surface and resolve race conditions before production.",
+          "bold_spans": [
+            "event-driven backend",
+            "surface and resolve race conditions"
+          ]
+        },
+        {
+          "text": "Built hierarchical monetization across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by automated end-to-end tests covering edge cases and settlement correctness, deployed on AWS.",
+          "bold_spans": [
+            "hierarchical monetization",
+            "automated end-to-end tests",
+            "AWS"
+          ]
+        },
+        {
+          "text": "Designed and deployed a decoupled WebSocket ingestion pipeline bridging multiple broker APIs to internal consumers via message broker, with per-source adapters, schema normalization, and a dead-letter queue for missed-tick audit and replay; eliminated polling latency in production.",
+          "bold_spans": [
+            "decoupled WebSocket ingestion pipeline",
+            "dead-letter queue",
+            "eliminated polling latency"
+          ]
+        },
+        {
+          "text": "Restructured a Node.js monolith at Ayla Voice Chat into a microservice-ready modular architecture by separating domain logic across users, chat, monetization, and notifications, introducing dependency injection, replacing callback chains with async/await, and seeding automated test coverage from zero.",
+          "bold_spans": [
+            "Node.js monolith",
+            "microservice-ready modular architecture",
+            "dependency injection",
+            "automated test coverage from zero"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Medjeex Edutech Pvt Ltd",
+      "role": "Software Engineer",
+      "start_date": "2024-11-01",
+      "end_date": "2025-11-01",
+      "location": "",
+      "bullets": [
+        {
+          "text": "Built complete edtech platform from scratch \u2014 full-stack across 30+ screens in React/Redux and a Node.js/MongoDB backend \u2014 covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.",
+          "bold_spans": [
+            "complete edtech platform",
+            "full-stack across 30+ screens",
+            "Node.js/MongoDB backend"
+          ]
+        },
+        {
+          "text": "Built a LangChain pipeline for syllabus-scoped Q&A, notes, and flashcards; validated model outputs against a structured test suite covering factual accuracy, edge cases, and content safety boundaries \u2014 shipping AI-assisted learning features to production.",
+          "bold_spans": [
+            "LangChain pipeline",
+            "syllabus-scoped Q&A",
+            "structured test suite",
+            "AI-assisted learning features to production"
+          ]
+        },
+        {
+          "text": "Architected microservices backend on AWS deploying independent services (auth, courses, AI, analytics) for peak-load isolation, then replaced a paid Zoom integration with an in-house live class system featuring instructor video prioritization, teacher controls, and live polls, eliminating recurring third-party streaming costs.",
+          "bold_spans": [
+            "microservices backend",
+            "peak-load isolation",
+            "in-house live class system",
+            "eliminating recurring third-party streaming costs"
+          ]
+        },
+        {
+          "text": "Built a community discussion platform with syllabus-aware auto-tagging, AI-generated first responses, and a custom ranking algorithm balancing recency, activity, and historical relevance, eliminating manual curation overhead for the operations team.",
+          "bold_spans": [
+            "community discussion platform",
+            "syllabus-aware auto-tagging",
+            "custom ranking algorithm",
+            "eliminating manual curation overhead"
+          ]
+        },
+        {
+          "text": "Built custom behavioral analytics pipeline (replacing Google Analytics) modeling engagement metrics \u2014 streaks, watch time, playback speed, quiz performance, AI usage \u2014 with IndexedDB client-side buffering and batched sync to minimize API load.",
+          "bold_spans": [
+            "behavioral analytics pipeline",
+            "IndexedDB client-side buffering",
+            "batched sync"
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "languages": [
+      "Go",
+      "TypeScript",
+      "Python"
+    ],
+    "frameworks": [
+      "React",
+      "Node.js"
+    ],
+    "infrastructure": [
+      "AWS",
+      "Docker",
+      "Kubernetes",
+      "Terraform"
+    ],
+    "databases": [
+      "PostgreSQL",
+      "DynamoDB"
+    ]
+  },
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 \u2013 2024"
+    }
+  ],
+  "archetype_id": "backend-systems",
+  "narrative_id": null
+}
