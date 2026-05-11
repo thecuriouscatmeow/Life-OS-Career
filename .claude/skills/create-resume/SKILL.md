@@ -82,9 +82,32 @@ For each selected achievement:
 
 Collect: list of `{achievement_id, variant: {id, text, bold_spans, ats_keywords}}`
 
-### Step 5 — Assemble resume.json (deterministic, no LLM)
+### Step 5 — Assemble resume.json + Generate categorized skills (deterministic, no LLM)
 
 Group selected achievements by role. Sort roles reverse-chronologically by `role.end_date` (NULL = current role = sort first).
+
+**CRITICAL: Skills generation is now fully algorithmic** via `src/skill_generator.py`:
+
+```python
+from src.skill_generator import generate_skills
+
+# Inside resume assembly:
+skills = generate_skills(
+    achievements=selected_achievements,
+    job_tags=job_tags,
+    archetype_name=archetype_name,  # e.g., "backend-systems"
+    max_per_category=15
+)
+# Returns: {
+#   "languages": ["Go", "TypeScript", "Python"],
+#   "databases": ["PostgreSQL", "MongoDB"],
+#   "infrastructure": ["AWS", "Docker", "Kubernetes"],
+#   ...
+# }
+# Guarantees: max 4 categories, each ≤15 items, no empty categories
+```
+
+Full resume structure:
 
 ```python
 resume = {
@@ -103,9 +126,10 @@ resume = {
         }
         for role in sorted_roles
     ],
-    "skills": derive_skills(canonical_tags + job_tags, archetype),
-    # Skills MUST be a dict with categories: {languages, frameworks, infrastructure, databases}
-    # LaTeX template (resume.tex.j2:174) loops over skills.items(); auditor validates structure
+    "skills": skills,  # From generate_skills() above
+    # Skills is a dict with semantic categories (not a flat list)
+    # Schema requires: dict type, each category ≤15 items, minProperties=1
+    # LaTeX template (resume.tex.j2:174) loops over skills.items()
     "education": persona_education,
     "archetype_id": archetype["id"],
     "narrative_id": job.get("narrative_id") or None
@@ -113,6 +137,17 @@ resume = {
 ```
 
 Write to `resume_variants/{variant_name}/resume.json`.
+
+**Skill Generation Algorithm:**
+1. Extract tags from achievements with impact_score ≥ 7.0, count frequency
+2. Categorize all extracted tags by semantic type (language, framework, database, etc.)
+3. Merge job_tags strategically (fill weak categories first)
+4. Curate by frequency × archetype_boost × job_match_bonus
+5. Format tags for display (go → Go, postgresql → PostgreSQL)
+6. Enforce max 15/category, drop empty categories, keep top 4 only
+7. Return categorized dict
+
+This replaces the previous flat "Technologies" category that produced 71-item dumps and violated schema.
 
 ### Step 6 — Dispatch `resume-auditor-v2` subagent (Haiku)
 

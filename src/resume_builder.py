@@ -338,41 +338,38 @@ def group_by_role(
     return sorted_roles[:max_roles]
 
 
-def derive_skills(achievements: list[dict], target_job_tags: list[str] | None = None, max_skills: int = 15) -> dict[str, list[str]]:
-    """Derive curated skills summary from achievements' tags.
+def derive_skills(achievements: list[dict], target_job_tags: list[str] | None = None, archetype_name: str | None = None) -> dict[str, list[str]]:
+    """Derive categorized, curated skills from achievements and optional job tags.
+
+    Replaces the previous flat "Technologies" category with semantic categories:
+    - Languages, Frameworks, Databases, Infrastructure, AI/ML, etc.
+
+    Each category respects the schema max of 15 items. Archetype-aware weighting
+    prioritizes relevant skills. Job tags are merged strategically.
 
     Args:
-        achievements: List of achievement dicts with tags.
-        target_job_tags: Optional list of job tags to rank/filter by.
-                        If provided, skills are ranked by: (1) direct match in job tags,
-                        then (2) frequency in achievements.
-        max_skills: Maximum number of skills in Technologies section (always enforced).
+        achievements: List of achievement dicts with tags and impact_score.
+        target_job_tags: Optional list of job posting tags to prioritize.
+        archetype_name: Optional archetype name (e.g., 'backend-systems') for weighting.
 
     Returns:
-        Dict with "Technologies" key mapping to a ranked list of skills.
-    """
-    all_tags = set()
-    tag_frequency = {}
-    for ach in achievements:
-        for tag in ach.get("tags", []):
-            all_tags.add(tag)
-            tag_frequency[tag] = tag_frequency.get(tag, 0) + 1
+        Dict mapping category names to lists of formatted skill strings.
+        Example: {'languages': ['Go', 'TypeScript'], 'databases': ['PostgreSQL']}
 
-    if target_job_tags and all_tags:
-        # Rank tags: prioritize direct matches in job_tags, then by frequency
-        job_tag_set = set(target_job_tags)
-        is_job_match = lambda tag: 1 if tag in job_tag_set else 0
-        ranked_tags = sorted(
-            all_tags,
-            key=lambda tag: (is_job_match(tag), tag_frequency.get(tag, 0)),
-            reverse=True
-        )
-        # Limit to max_skills, then sort for consistency
-        return {"Technologies": sorted(ranked_tags[:max_skills])}
-    else:
-        # No target job — rank by frequency across achievements, limit to max_skills
-        ranked_tags = sorted(tag_frequency.keys(), key=lambda t: tag_frequency[t], reverse=True)
-        return {"Technologies": sorted(ranked_tags[:max_skills])}
+    Guarantees:
+        - Output matches resume.schema.json (dict with categories, each ≤15 items)
+        - No category empty
+        - Max 4 categories (only most relevant)
+        - All tags formatted for human readability
+        - Noise tags filtered out
+    """
+    from src.skill_generator import generate_skills
+    return generate_skills(
+        achievements,
+        job_tags=target_job_tags,
+        archetype_name=archetype_name,
+        max_per_category=15
+    )
 
 
 def build_resume(
@@ -423,8 +420,8 @@ def build_resume(
         # Build experience section
         experience = group_by_role(achievements, style, conn=conn, target_job_tags=job_tags or None)
 
-        # Derive skills (curated by job relevance if target job exists)
-        skills = derive_skills(achievements, target_job_tags=job_tags or None, max_skills=15)
+        # Derive skills (categorized, curated by job relevance if target job exists)
+        skills = derive_skills(achievements, target_job_tags=job_tags or None, archetype_name=None)
 
         # Build resume structure
         resume_id = generate_uuid()
