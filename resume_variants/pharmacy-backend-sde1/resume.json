@@ -1,0 +1,116 @@
+{
+  "id": "pharmacy-backend-sde1",
+  "name": "pharmacy-backend-sde1",
+  "persona": "default",
+  "target_job_id": "44606b94-c6ac-44b9-9872-d51fa0f89362",
+  "archetype_id": "83fcab4b-6adb-4b32-ade1-a7448c7bf9f5",
+  "narrative_id": "e3118863-ee2b-459a-abcf-2a49a6371951",
+  "header": {
+    "name": "Saahil Basak",
+    "title": "Software Development Engineer I - Backend",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "logo.png",
+    "summary": "Backend engineer with end-to-end ownership experience across event-driven systems, REST APIs, and distributed backends — built production systems from scratch and inherited broken codebases at early-stage startups. Strong foundation in Node.js, PostgreSQL, Redis, and AWS; comfortable owning modules independently and growing fast in high-ownership environments."
+  },
+  "experience": [
+    {
+      "company": "Ayla Voice Chat",
+      "role": "Backend Engineer",
+      "start_date": "2025-09-01",
+      "end_date": "2025-12-01",
+      "location": "Remote",
+      "bullets": [
+        {
+          "text": "Stabilized a fragmented, undocumented Node.js backend by introducing module boundaries, standardizing error handling and logging, resolving critical race conditions, and establishing automated test coverage from zero, enabling safe feature development without risk of cascading failures.",
+          "bold_spans": ["Node.js backend", "resolving critical race conditions", "automated test coverage from zero"]
+        },
+        {
+          "text": "Engineered a Redis-based distributed locking layer for real-time voice room state transitions, eliminating race conditions across concurrent join, permission, and exit flows in a distributed-systems backend with event-driven speaker queue management.",
+          "bold_spans": ["Redis-based distributed locking", "real-time voice room state transitions", "eliminating race conditions"]
+        },
+        {
+          "text": "Designed and implemented hierarchical monetization layer across a 4-tier principal hierarchy using idempotent settlement workflows and background job queues, enabling concurrent virtual gift transactions to resolve without double-credits or missed revenue flows across all tiers.",
+          "bold_spans": ["hierarchical monetization layer", "4-tier principal hierarchy", "idempotent settlement workflows", "concurrent virtual gift transactions"]
+        },
+        {
+          "text": "Designed and deployed a decoupled WebSocket ingestion pipeline bridging multiple broker APIs to internal consumers via message broker, with per-source adapters, schema normalization, and a dead-letter queue for missed-tick audit and replay; eliminated polling latency in production.",
+          "bold_spans": ["decoupled WebSocket ingestion pipeline", "dead-letter queue", "eliminated polling latency"]
+        },
+        {
+          "text": "Restructured a Node.js monolith at Ayla Voice Chat into a microservice-ready modular architecture by separating domain logic across users, chat, monetization, and notifications, introducing dependency injection, replacing callback chains with async/await, and seeding automated test coverage from zero.",
+          "bold_spans": ["Node.js monolith", "microservice-ready modular architecture", "dependency injection", "automated test coverage from zero"]
+        }
+      ],
+      "achievement_ids": [
+        "dd44f96e-210b-4d2d-942c-7a596de2993c",
+        "90daaa69-7a73-47c1-bac6-f266c387ef44",
+        "22d1842d-b301-4d65-a6c8-6c8d25de876f",
+        "8cc6f1b9-b829-4d84-95e1-fcdfcb5943f2",
+        "168b990b-2236-4504-b55c-43db454e71ed"
+      ],
+      "tech": ["nodejs", "redis", "event-driven-architecture", "microservices", "distributed-systems", "websockets", "background-jobs", "codebase-stabilization"]
+    },
+    {
+      "company": "Medjeex Edutech Pvt Ltd",
+      "role": "Software Engineer",
+      "start_date": "2024-11-01",
+      "end_date": "2025-11-01",
+      "location": "Remote",
+      "bullets": [
+        {
+          "text": "Architected and shipped a full-stack edtech platform from scratch using Node.js and REST API design — spanning 30+ React/Redux screens, MongoDB backend, authentication, test-taking engine, and AI-assisted learning — load-tested to 1,000 concurrent users with endpoints consistently under 180ms.",
+          "bold_spans": ["full-stack edtech platform from scratch", "1,000 concurrent users", "under 180ms"]
+        },
+        {
+          "text": "Architected microservices backend on AWS deploying independent services (auth, courses, AI, analytics) for peak-load isolation, then replaced a paid Zoom integration with an in-house live class system featuring instructor video prioritization, teacher controls, and live polls, eliminating recurring third-party streaming costs.",
+          "bold_spans": ["microservices backend", "peak-load isolation", "in-house live class system", "eliminating recurring third-party streaming costs"]
+        },
+        {
+          "text": "Built a LangChain pipeline for syllabus-scoped Q&A, notes, and flashcards; validated model outputs against a structured test suite covering factual accuracy, edge cases, and content safety boundaries — shipping AI-assisted learning features to production.",
+          "bold_spans": ["LangChain pipeline", "syllabus-scoped Q&A", "structured test suite", "AI-assisted learning features to production"]
+        },
+        {
+          "text": "Built a community discussion platform with syllabus-aware auto-tagging, AI-generated first responses, and a custom ranking algorithm balancing recency, activity, and historical relevance, eliminating manual curation overhead for the operations team.",
+          "bold_spans": ["community discussion platform", "syllabus-aware auto-tagging", "custom ranking algorithm", "eliminating manual curation overhead"]
+        },
+        {
+          "text": "Built a custom behavioral analytics pipeline replacing Google Analytics, modeling engagement metrics — streaks, watch time, quiz performance, and AI usage — with IndexedDB client-side buffering and batched sync to minimize API load and enable cross-session personalization.",
+          "bold_spans": ["custom behavioral analytics pipeline", "replacing Google Analytics", "IndexedDB client-side buffering", "batched sync", "minimize API load"]
+        },
+        {
+          "text": "Built internal admin panel and automated Word document ingestion pipeline enabling the operations team to independently manage courses, pricing, coupons, and test content — eliminating all engineering tickets for routine updates.",
+          "bold_spans": ["internal admin panel", "automated Word document ingestion pipeline", "independently manage", "eliminating all engineering tickets"]
+        }
+      ],
+      "achievement_ids": [
+        "cd62feea-7790-4f23-964c-48353a0d7711",
+        "05804f97-2c62-44d0-bab8-3ae85ed75915",
+        "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
+        "63fc057f-0176-404b-8fec-9b3d25652a05",
+        "32094f6e-3201-4017-aafc-4a04aae7a742",
+        "e04edb79-8db0-4fa5-be6b-8fe3cbfa77d9"
+      ],
+      "tech": ["nodejs", "rest-api", "mongodb", "aws", "microservices", "langchain", "python", "analytics-pipelines", "edtech", "full-stack"]
+    }
+  ],
+  "skills": {
+    "Languages & Runtime": ["Node.js", "Python", "JavaScript", "Go (learning)", "Java (familiar)"],
+    "Databases & Caching": ["PostgreSQL", "MongoDB", "Redis"],
+    "Infrastructure": ["AWS (EC2, S3, Lambda)", "Docker", "Kafka", "RabbitMQ"],
+    "Concepts": ["REST APIs", "Event-driven architecture", "Distributed systems", "Microservices", "System design", "Background job processing", "WebSockets"]
+  },
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 – 2024"
+    }
+  ]
+}

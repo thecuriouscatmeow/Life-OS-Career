@@ -1,0 +1,199 @@
+{
+  "header": {
+    "name": "Saahil Basak",
+    "title": "AI Engineer",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "logo.png",
+    "summary": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups."
+  },
+  "experience": [
+    {
+      "company": "ECOWELL Health & Beauty Pvt Ltd",
+      "role": "Software Developer",
+      "start_date": "2025-12-01",
+      "end_date": null,
+      "location": "Remote",
+      "tech": ["multi-agent-orchestration", "python", "supabase", "postgresql", "shopify", "seo", "web-crawling"],
+      "bullets": [
+        {
+          "text": "Engineered a 14-phase multi-agent orchestration pipeline for automated SEO intelligence, coordinating parallel specialist LLM agents (E-E-A-T, technical SEO, competitor gap) with strict data-first design to eliminate hallucination and generate 3 Minto Pyramid-structured audit reports per run.",
+          "bold_spans": [
+            "14-phase multi-agent orchestration pipeline",
+            "parallel specialist LLM agents",
+            "strict data-first design",
+            "eliminate hallucination",
+            "Minto Pyramid-structured audit reports"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Freelance \u2014 Hedge Fund Client",
+      "role": "Freelance Engineer",
+      "start_date": "2026-01-01",
+      "end_date": "2026-02-28",
+      "location": "Remote",
+      "tech": ["python", "real-time-systems", "trading-systems", "websockets", "tcp-ip", "parallel-computing", "performance-optimization"],
+      "bullets": [
+        {
+          "text": "Engineered a decoupled Python ingestion pipeline bridging live NSE futures feeds to MATLAB trading models via ZeroMQ pub-sub, processing 1.9M+ market ticks with zero data loss and ~5ms end-to-end latency in live trading conditions.",
+          "bold_spans": [
+            "decoupled Python ingestion pipeline",
+            "live NSE futures feeds",
+            "1.9M+ market ticks",
+            "zero data loss",
+            "~5ms end-to-end latency"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Medjeex Edutech Pvt Ltd",
+      "role": "Software Engineer",
+      "start_date": "2024-11-01",
+      "end_date": "2025-11-01",
+      "location": "Remote",
+      "tech": ["python", "langchain", "vector-search", "mongodb", "nodejs", "ranking-algorithm", "multi-agent-orchestration", "performance-optimization"],
+      "bullets": [
+        {
+          "text": "Built a LangChain pipeline for syllabus-scoped Q&A, AI-generated notes, and flashcards, applying prompt engineering to constrain LLM outputs within CBSE/ICSE curriculum boundaries and shipping features via REST API to production.",
+          "bold_spans": [
+            "LangChain pipeline",
+            "syllabus-scoped Q&A",
+            "prompt engineering",
+            "constrain LLM outputs",
+            "shipping features via REST API"
+          ]
+        },
+        {
+          "text": "Built an AI-powered community discussion platform for an edtech product, integrating LLM-based auto-tagging and prompt-engineered first responses scoped to curriculum \u2014 achieving fully automated moderation with zero manual curation required.",
+          "bold_spans": [
+            "AI-powered community discussion platform",
+            "LLM-based auto-tagging",
+            "prompt-engineered first responses",
+            "fully automated moderation",
+            "zero manual curation required"
+          ]
+        },
+        {
+          "text": "Built a Python analytics pipeline to ingest and label historical CBSE Class 12 exam papers by topic and cognitive demand using Bloom's taxonomy, surfacing recurrence patterns that directly informed the platform's learning recommendations engine.",
+          "bold_spans": [
+            "Python analytics pipeline",
+            "ingest and label",
+            "cognitive demand",
+            "recurrence patterns",
+            "learning recommendations engine"
+          ]
+        },
+        {
+          "text": "Built semantic search pipeline leveraging Pinecone vector embeddings and ElasticSearch fallback, processing doubt titles and content via sentence transformers to enable meaning-based retrieval.",
+          "bold_spans": [
+            "Pinecone vector embeddings",
+            "ElasticSearch",
+            "sentence transformers"
+          ]
+        },
+        {
+          "text": "Designed multi-signal ranking algorithm combining freshness decay, upvote weighting, and answer acceptance metrics; shipped configurable Node.js pipeline increasing student engagement by prioritizing high-quality answered queries.",
+          "bold_spans": [
+            "multi-signal ranking algorithm",
+            "freshness decay",
+            "upvote weighting",
+            "answer acceptance metrics",
+            "Node.js pipeline"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Cooch Behar Government Engineering College (MAKAUT)",
+      "role": "B.Tech Research Student",
+      "start_date": "2023-09-01",
+      "end_date": "2024-06-01",
+      "location": "Remote",
+      "tech": ["python", "optimization", "computer-vision", "heuristic-optimization", "image-processing", "matlab"],
+      "bullets": [
+        {
+          "text": "Developed multi-level image segmentation system using a modified Squirrel Search Algorithm in Python, optimizing threshold selection across benchmark images and improving convergence speed and PSNR over baseline SSA.",
+          "bold_spans": [
+            "multi-level image segmentation",
+            "modified Squirrel Search Algorithm",
+            "optimizing threshold selection",
+            "improving convergence speed and PSNR"
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": {
+    "AI & LLMs": [
+      "llm",
+      "rag",
+      "ai-agents",
+      "langchain",
+      "llamaindex",
+      "crewai",
+      "langgraph",
+      "openai",
+      "anthropic",
+      "prompt-engineering",
+      "multi-agent-orchestration"
+    ],
+    "Vector Databases": [
+      "pinecone",
+      "chromadb",
+      "weaviate"
+    ],
+    "Backend & APIs": [
+      "python",
+      "fastapi",
+      "rest-api",
+      "postgresql",
+      "supabase"
+    ],
+    "Cloud & Infra": [
+      "aws",
+      "vercel",
+      "docker"
+    ],
+    "Languages": [
+      "python",
+      "javascript",
+      "typescript"
+    ]
+  },
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 \u2013 2024"
+    }
+  ],
+  "archetype_id": "f6fd0ae9-7c2e-4d34-9e3e-9a90674c11ad",
+  "narrative_id": "bc791ff8-246f-4d4d-9c7b-377db8d255d7",
+  "generated_at": "2026-05-03T00:45:07.882970+00:00",
+  "projects": [
+    {
+      "name": "Career OS \u2014 Autonomous Job Application Pipeline",
+      "url": "https://github.com/thecuriouscatmeow",
+      "tags": [
+        "python",
+        "multi-agent-orchestration",
+        "rag",
+        "anthropic",
+        "langchain",
+        "sqlite",
+        "latex",
+        "vercel"
+      ],
+      "description": "Architected a production-grade multi-agent orchestration pipeline using Claude AI (Sonnet/Haiku routing by task complexity) and RAG-style achievement retrieval to autonomously generate tailored resumes and cover letters from job postings scraped via Playwright browser automation."
+    }
+  ]
+}

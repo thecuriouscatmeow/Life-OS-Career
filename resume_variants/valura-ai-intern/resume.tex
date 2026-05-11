@@ -1,0 +1,211 @@
+% ============================================================
+%  Resume Template — v1 (Saahil Basak design system)
+%  Jinja2 delimiters: see meta.json — vars, blocks, comments (LaTeX-safe)
+%  Compile: pdflatex resume.tex
+%  DO NOT edit layout/design here — increment version instead.
+%  To update content only: edit source data and re-render.
+% ============================================================
+
+\documentclass[9pt, a4paper]{extarticle}
+\linespread{0.93}
+
+% --- Encoding & Font ---
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining]{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+% --- Page Layout ---
+\usepackage[top=0.44in, bottom=0.10in, left=0.60in, right=0.60in]{geometry}
+
+% --- Color ---
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{1A1A1A}
+\definecolor{accent}{HTML}{A85C38}
+\definecolor{bodytext}{HTML}{2B2B2B}
+\definecolor{subtext}{HTML}{7A7A7A}
+\definecolor{ruleline}{HTML}{DCDCDC}
+\definecolor{techgray}{HTML}{999999}
+
+% --- Graphics ---
+\usepackage{graphicx}
+
+% --- Section Formatting ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\fontsize{7}{9}\selectfont\bfseries\color{accent}}
+  {}{0em}{\MakeUppercase}
+  [\vspace{2.5pt}{\color{ruleline}\hrule height 0.4pt}\vspace{0pt}]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.05em,
+  itemsep=1.6pt,
+  parsep=0pt,
+  topsep=3pt,
+  partopsep=0pt,
+  label={\small\textcolor{accent}{\textbf{--}}}
+}
+
+% --- Tables ---
+\usepackage{tabularx}
+\usepackage{array}
+
+% --- Hyperlinks ---
+\usepackage[hidelinks, colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+% --- Misc ---
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ============================================================
+%  CUSTOM COMMANDS — do not modify, change template version instead
+% ============================================================
+
+\newcommand{\entryhead}[4]{%
+  \noindent{\fontsize{10}{12}\selectfont\bfseries\color{bodytext}#1}%
+  \hfill{\fontsize{8}{10}\selectfont\color{subtext}#3}\\[-2pt]
+  \noindent{\fontsize{9}{11}\selectfont\color{accent}#2}%
+  \hfill{\fontsize{8}{10}\selectfont\itshape\color{subtext}#4}%
+  \vspace{0.5pt}\par%
+}
+
+\newcommand{\projecthead}[2]{%
+  \noindent
+  {\fontsize{10}{12}\selectfont\bfseries\color{bodytext}#1}\\[-2pt]
+  {\fontsize{8}{10}\selectfont\itshape\color{subtext}#2}%
+  \vspace{0.5pt}%
+}
+
+\newcommand{\techline}[1]{%
+  \vspace{2.5pt}%
+  {\fontsize{8}{9}\selectfont\color{techgray}\textbf{Tech:\enspace}#1}\par%
+}
+
+\newcommand{\rolesep}{\vspace{6.5pt}}
+
+\newcommand{\sitelink}[2]{\href{#1}{\fontsize{7}{9}\selectfont\color{subtext}[#2]}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+% ==================== HEADER ================================
+
+\noindent
+\begin{minipage}[c]{0.095\textwidth}
+  \includegraphics[width=1.25cm]{logo.png}
+\end{minipage}%
+\hspace{0.01\textwidth}%
+\begin{minipage}[c]{0.895\textwidth}
+  \raggedright
+  {\fontsize{24}{28}\selectfont\bfseries\color{nameblack}Saahil Basak}%
+  \hfill%
+  {\fontsize{8}{10}\selectfont\color{subtext}Delhi, India}\\[2pt]
+  {\fontsize{9}{11}\selectfont\color{accent}AI Engineer}\\[4pt]
+  {\fontsize{8}{10}\selectfont\color{subtext}%
+    \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    \href{mailto:saahilbasak@gmail.com}{saahilbasak@gmail.com}%
+    \enspace\textcolor{ruleline}{$|$}\enspace%
+    +91 90512 62211%
+  }%
+\end{minipage}
+
+\vspace{6pt}
+{\color{ruleline}\hrule height 0.5pt}
+\vspace{6.5pt}
+
+% ==================== SUMMARY ===============================
+
+{\fontsize{9}{13}\selectfont\color{bodytext}Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups.}
+
+% ==================== EXPERIENCE ============================
+\section{Experience}
+
+\entryhead%
+  {Software Developer}%
+  {ECOWELL Health \& Beauty Pvt Ltd}%
+  {Dec 2025 – Present}%
+  {Remote}
+\begin{itemize}
+  \item Engineered a \textbf{14-phase multi-agent orchestration pipeline} for automated SEO intelligence, coordinating \textbf{parallel specialist LLM agents} (E-E-A-T, technical SEO, competitor gap) with \textbf{strict data-first design} to \textbf{eliminate hallucination} and generate 3 \textbf{Minto Pyramid-structured audit reports} per run.
+\end{itemize}
+\techline{multi-agent-orchestration, python, supabase, postgresql, shopify, seo, web-crawling}
+\rolesep\entryhead%
+  {Freelance Engineer}%
+  {Freelance — Hedge Fund Client}%
+  {Jan 2026 – Feb 2026}%
+  {Remote}
+\begin{itemize}
+  \item Engineered a \textbf{decoupled Python ingestion pipeline} bridging \textbf{live NSE futures feeds} to MATLAB trading models via ZeroMQ pub-sub, processing \textbf{1.9M+ market ticks} with \textbf{zero data loss} and \textbf{~5ms end-to-end latency} in live trading conditions.
+\end{itemize}
+\techline{python, real-time-systems, trading-systems, websockets, tcp-ip, parallel-computing, performance-optimization}
+\rolesep\entryhead%
+  {Software Engineer}%
+  {Medjeex Edutech Pvt Ltd}%
+  {Nov 2024 – Nov 2025}%
+  {Remote}
+\begin{itemize}
+  \item Built a \textbf{LangChain pipeline} for \textbf{syllabus-scoped Q&A}, AI-generated notes, and flashcards, applying \textbf{prompt engineering} to \textbf{constrain LLM outputs} within CBSE/ICSE curriculum boundaries and \textbf{shipping features via REST API} to production.
+  \item Built an \textbf{AI-powered community discussion platform} for an edtech product, integrating \textbf{LLM-based auto-tagging} and \textbf{prompt-engineered first responses} scoped to curriculum — achieving \textbf{fully automated moderation} with \textbf{zero manual curation required}.
+  \item Built a \textbf{Python analytics pipeline} to \textbf{ingest and label} historical CBSE Class 12 exam papers by topic and \textbf{cognitive demand} using Bloom's taxonomy, surfacing \textbf{recurrence patterns} that directly informed the platform's \textbf{learning recommendations engine}.
+  \item Built semantic search pipeline leveraging \textbf{Pinecone vector embeddings} and \textbf{ElasticSearch} fallback, processing doubt titles and content via \textbf{sentence transformers} to enable meaning-based retrieval.
+  \item Designed \textbf{multi-signal ranking algorithm} combining \textbf{freshness decay}, \textbf{upvote weighting}, and \textbf{answer acceptance metrics}; shipped configurable \textbf{Node.js pipeline} increasing student engagement by prioritizing high-quality answered queries.
+\end{itemize}
+\techline{python, langchain, vector-search, mongodb, nodejs, ranking-algorithm, multi-agent-orchestration, performance-optimization}
+\rolesep\entryhead%
+  {B.Tech Research Student}%
+  {Cooch Behar Government Engineering College (MAKAUT)}%
+  {Sep 2023 – Jun 2024}%
+  {Remote}
+\begin{itemize}
+  \item Developed \textbf{multi-level image segmentation} system using a \textbf{modified Squirrel Search Algorithm} in Python, \textbf{optimizing threshold selection} across benchmark images and \textbf{improving convergence speed and PSNR} over baseline SSA.
+\end{itemize}
+\techline{python, optimization, computer-vision, heuristic-optimization, image-processing, matlab}
+
+% ==================== PROJECTS ==============================
+\section{Personal Projects}
+
+\par\noindent\textbf{Career OS — Autonomous Job Application Pipeline}%
+%
+\enspace\sitelink{https://github.com/thecuriouscatmeow}{link}%
+%
+%
+\hfill{\fontsize{8}{9}\selectfont\color{techgray}python, multi-agent-orchestration, rag, anthropic, langchain, sqlite, latex, vercel}%
+\\[2pt]
+Architected a production-grade multi-agent orchestration pipeline using Claude AI (Sonnet/Haiku routing by task complexity) and RAG-style achievement retrieval to autonomously generate tailored resumes and cover letters from job postings scraped via Playwright browser automation.\par
+\vspace{6pt}
+
+% ==================== SKILLS ================================
+\section{Skills}
+
+\noindent{\fontsize{9}{12}\selectfont%
+\textbf{\color{bodytext}AI & LLMs}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{llm, rag, ai-agents, langchain, llamaindex, crewai, langgraph, openai, anthropic, prompt-engineering, multi-agent-orchestration}\\[3pt]
+\textbf{\color{bodytext}Vector Databases}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{pinecone, chromadb, weaviate}\\[3pt]
+\textbf{\color{bodytext}Backend & APIs}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{python, fastapi, rest-api, postgresql, supabase}\\[3pt]
+\textbf{\color{bodytext}Cloud & Infra}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{aws, vercel, docker}\\[3pt]
+\textbf{\color{bodytext}Languages}\enspace\textcolor{ruleline}{$|$}\enspace%
+\textcolor{bodytext}{python, javascript, typescript}%
+}
+
+% ==================== EDUCATION =============================
+\section{Education}
+
+\noindent{\fontsize{10}{12}\selectfont\bfseries\color{bodytext}B.Tech Computer Science & Engineering}%
+%
+\enspace{\normalfont\fontsize{9}{11}\selectfont\color{subtext}· CGPA 8.75}%
+\hfill{\fontsize{8}{10}\selectfont\color{subtext}Cooch Behar Government Engineering College (MAKAUT) · 2020 – 2024}
+
+% ============================================================
+\end{document}

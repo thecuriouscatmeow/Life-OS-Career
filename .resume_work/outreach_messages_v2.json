@@ -1,0 +1,20 @@
+{
+  "generic_cover_letter": "Hi,\n\nI'm Saahil Basak, a Frontend Engineer with 3+ years of experience building React/TypeScript applications at scale (100k+ users). I came across Quartic.ai and am very interested in the Frontend Developer position.\n\nI've built complex, data-driven interfaces for enterprise platforms, and your mission to deliver intuitive UIs for data-driven platforms resonates with my experience and interests. I believe my background in React, TypeScript, responsive design, and component architecture would be a strong fit for your team.\n\nWould you be open to referring me or connecting me with the right person on your hiring team?\n\nMy resume is here: https://saahilbasak.vercel.app/resume?ab=1ed38753",
+  "linkedin_messages": {
+    "engineer_developer": {
+      "role": "Engineers/Developers",
+      "text": "Hi! I'm Saahil, a Frontend Engineer (3+ yrs, React/TypeScript). I'm interested in the Frontend Developer role at Quartic.ai and would love to connect. Any chance you could refer me or point me to the right contact? Resume: https://saahilbasak.vercel.app/resume?ab=1ed38753",
+      "char_count": 272
+    },
+    "hr_recruiting": {
+      "role": "HR/Recruiting Team",
+      "text": "Hi! I'm applying for the Frontend Developer position at Quartic.ai. I'm a React/TypeScript engineer with 3+ years shipping products to 100k+ users. Would you be open to reviewing my application or connecting me with the hiring manager? Resume: https://saahilbasak.vercel.app/resume?ab=1ed38753",
+      "char_count": 293
+    },
+    "founder_leadership": {
+      "role": "Founder/Leadership",
+      "text": "Hi! I'm impressed by Quartic.ai's mission and would love to join your team as a Frontend Developer. I've built scalable React applications for enterprises and believe I can contribute to your platform. Open to discussing how I can add value. Resume: https://saahilbasak.vercel.app/resume?ab=1ed38753",
+      "char_count": 299
+    }
+  }
+}

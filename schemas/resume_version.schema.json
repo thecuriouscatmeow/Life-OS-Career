@@ -94,11 +94,20 @@
     },
     "skills": {
       "type": "object",
-      "description": "Skills grouped by category",
+      "description": "Skills grouped by category (MUST be dict, not list — template.tex.j2:174 uses .items())",
       "additionalProperties": {
         "type": "array",
-        "items": { "type": "string" }
-      }
+        "items": { "type": "string" },
+        "minItems": 1,
+        "maxItems": 15
+      },
+      "minProperties": 1,
+      "examples": [
+        {
+          "languages": ["Go", "TypeScript", "Python"],
+          "frameworks": ["React", "Node.js"]
+        }
+      ]
     },
     "certifications": {
       "type": "array",

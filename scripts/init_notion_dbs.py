@@ -104,6 +104,8 @@ def create_resume_versions_db(notion: Client, parent_page_id: str) -> str:
             "Persona": {"rich_text": {}},
             "Target Job": {"rich_text": {}},
             "Output Directory": {"rich_text": {}},
+            "Blob URL": {"url": {}},
+            "Tracking URL": {"url": {}},
             "Created At": {"date": {}},
         },
     )

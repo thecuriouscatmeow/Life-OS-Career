@@ -1,0 +1,9 @@
+{
+  "id": "b4595167-abc6-4aa0-85ce-a238269b9e74",
+  "name": "Quartic.ai",
+  "product_summary": "Quartic.ai is an industrial AI/DataOps platform for manufacturing operations management, offering products like iLuminator and eXponence that unify OT/IT data and deliver real-time intelligence, predictive analytics, and decision automation to regulated manufacturers.",
+  "industry": "Industrial AI / Manufacturing Operations Management (MOM) / DataOps",
+  "risks": "Heavy focus on regulated industries (Life Sciences, CPG) means long sales cycles and high compliance overhead; competition from large industrial automation incumbents (Siemens, Honeywell, AspenTech) with deeper OT integrations and brand trust.",
+  "opportunities": "Growing demand for AI-driven process optimization in pharma and food manufacturing post-COVID supply chain disruptions; expansion of PAT and QbD regulatory frameworks creates strong pull for compliant, data-driven manufacturing intelligence platforms.",
+  "positioning_notes": "Position as a compliance-first industrial AI company \u2014 not generic ML tooling but purpose-built for GxP/QbD regulated environments. Differentiators: deep domain expertise in Life Sciences and CPG, OT/IT unification without rip-and-replace, and proven enterprise logos (Sanofi, Novo Nordisk, AB InBev). Emphasize speed-to-value over greenfield build and regulatory audit-readiness as a moat."
+}

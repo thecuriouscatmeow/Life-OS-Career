@@ -1,0 +1,234 @@
+{
+  "id": "cyble-backend-systems",
+  "name": "cyble-backend-systems",
+  "persona": "default",
+  "target_job_id": "30df2632-a51e-4c2c-9716-9864cc481129",
+  "header": {
+    "name": "Saahil Basak",
+    "title": "Backend & Systems Engineer",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "resume_variants/cyble-backend-systems/logo.png",
+    "summary": "Backend engineer with production experience across event-driven architectures, distributed systems, and high-throughput data pipelines. Track record of stabilizing complex codebases under load and shipping systems at scale."
+  },
+  "experience": [
+    {
+      "company": "ECOWELL Health & Beauty Pvt Ltd",
+      "role": "Software Engineer",
+      "start_date": "2025-12-01",
+      "end_date": null,
+      "dates": "Dec 2025 \u2013 Present",
+      "location": "Remote",
+      "employment_type": "Full-time",
+      "tech": [
+        "python",
+        "crewai",
+        "ai-agents",
+        "multi-agent",
+        "react",
+        "performance-optimization"
+      ],
+      "bullets": [
+        {
+          "text": "Built a 14-phase multi-agent AI pipeline automating SEO intelligence: crawl \u2192 normalize \u2192 5 parallel specialist agents (E-E-A-T, SERP trends, competitor analysis, technical SEO, on-page optimization) \u2192 synthesis \u2192 reporting. Integrated CrewAI + Claude + Gemini with cost-aware routing for budget optimization; eliminated 40+ manual analyst hours per audit cycle.",
+          "bold_spans": []
+        },
+        {
+          "text": "Architected and delivered the Jayshree International enterprise website end-to-end in React using an atomic design system (atoms \u2192 molecules \u2192 organisms \u2192 pages) with centralized theming; achieved 1.5s LCP on an image-and-video-heavy page.",
+          "bold_spans": []
+        }
+      ]
+    },
+    {
+      "company": "Medjeex Edutech Pvt Ltd",
+      "role": "Software Engineer",
+      "start_date": "2024-11-01",
+      "end_date": "2025-11-01",
+      "dates": "Nov 2024 \u2013 Nov 2025",
+      "location": "Remote",
+      "employment_type": "Full-time",
+      "tech": [
+        "node.js",
+        "react",
+        "mongodb",
+        "microservices",
+        "langchain",
+        "aws"
+      ],
+      "bullets": [
+        {
+          "text": "Architected and shipped a full-stack edtech platform from scratch using Node.js and REST API design \u2014 spanning 30+ React/Redux screens, MongoDB backend, authentication, test-taking engine, and AI-assisted learning \u2014 load-tested to 1,000 concurrent users with endpoints consistently under 180ms.",
+          "bold_spans": [
+            "full-stack edtech platform from scratch",
+            "1,000 concurrent users",
+            "under 180ms"
+          ]
+        },
+        {
+          "text": "Built LangChain pipeline for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A. Validated model outputs against structured test suite covering factual accuracy, edge cases, and content safety boundaries.",
+          "bold_spans": [
+            "LangChain pipeline",
+            "structured test suite",
+            "content safety boundaries"
+          ]
+        },
+        {
+          "text": "Architected microservices backend on AWS deploying independent services (auth, courses, AI, analytics) for peak-load isolation, then replaced a paid Zoom integration with an in-house live class system featuring instructor video prioritization, teacher controls, and live polls, eliminating recurring third-party streaming costs.",
+          "bold_spans": [
+            "microservices backend",
+            "peak-load isolation",
+            "in-house live class system",
+            "eliminating recurring third-party streaming costs"
+          ]
+        },
+        {
+          "text": "Built custom behavioral analytics pipeline (replacing Google Analytics) modeling engagement metrics \u2014 streaks, watch time, playback speed, quiz performance, AI usage \u2014 with IndexedDB client-side buffering and batched sync to minimize API load.",
+          "bold_spans": [
+            "behavioral analytics pipeline",
+            "IndexedDB client-side buffering",
+            "batched sync"
+          ]
+        },
+        {
+          "text": "Built community discussion platform with syllabus-aware auto-tagging, AI-generated first responses, threaded discussions, and custom ranking algorithm balancing recency, activity, and historical relevance.",
+          "bold_spans": [
+            "community discussion platform",
+            "custom ranking algorithm"
+          ]
+        }
+      ]
+    },
+    {
+      "company": "Ayla Voice Chat",
+      "role": "Backend Engineer",
+      "start_date": "2025-09-01",
+      "end_date": "2025-12-01",
+      "dates": "Sep 2025 \u2013 Dec 2025",
+      "location": "Remote",
+      "employment_type": "Contract",
+      "tech": [
+        "node.js",
+        "redis",
+        "distributed-systems",
+        "websocket",
+        "aws"
+      ],
+      "bullets": [
+        {
+          "text": "Took ownership of fragmented, undocumented Node.js backend; refactored and stabilized the system within one month \u2014 re-architecting into OOP-based, feature-scoped modules \u2014 while preserving all production data and behavior.",
+          "bold_spans": [
+            "fragmented, undocumented Node.js backend",
+            "stabilized the system",
+            "preserving all production data"
+          ]
+        },
+        {
+          "text": "Engineered a Redis-based distributed locking layer for real-time voice room state transitions, eliminating race conditions across concurrent join, permission, and exit flows in a distributed-systems backend with event-driven speaker queue management.",
+          "bold_spans": [
+            "Redis-based distributed locking",
+            "real-time voice room state transitions",
+            "eliminating race conditions"
+          ]
+        },
+        {
+          "text": "Built hierarchical monetization across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by automated end-to-end tests covering edge cases and settlement correctness, deployed on AWS.",
+          "bold_spans": [
+            "hierarchical monetization",
+            "automated end-to-end tests",
+            "AWS"
+          ]
+        },
+        {
+          "text": "Designed and deployed a decoupled WebSocket ingestion pipeline bridging multiple broker APIs to internal consumers via message broker, with per-source adapters, schema normalization, and a dead-letter queue for missed-tick audit and replay; eliminated polling latency in production.",
+          "bold_spans": [
+            "decoupled WebSocket ingestion pipeline",
+            "dead-letter queue",
+            "eliminated polling latency"
+          ]
+        },
+        {
+          "text": "Restructured a Node.js monolith at Ayla Voice Chat into a microservice-ready modular architecture by separating domain logic across users, chat, monetization, and notifications, introducing dependency injection, replacing callback chains with async/await, and seeding automated test coverage from zero.",
+          "bold_spans": [
+            "Node.js monolith",
+            "microservice-ready modular architecture",
+            "dependency injection",
+            "automated test coverage from zero"
+          ]
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 \u2013 2024"
+    }
+  ],
+  "projects": [
+    {
+      "name": "Career OS \u2014 AI-Powered Resume & Job Orchestration",
+      "url": "https://github.com/thecuriouscatmeow/Life-OS",
+      "description": "Personal career management system. Notion (authoritative layer) \u2194 SQLite (portable mirror). Built with Python backend, JSON schema validation, Notion MCP plugin. Features: job tracking, achievement seeding, archetype-based resume generation, subagent-driven bullet selection (Sonnet/Haiku). Tech: Python 3.11+, SQLite, PostgreSQL (migrations), Notion API, Claude subagents, Jinja2 LaTeX templates.",
+      "tags": [
+        "Python",
+        "SQLite",
+        "PostgreSQL",
+        "Notion API",
+        "Claude",
+        "System Design"
+      ]
+    }
+  ],
+  "skills": {
+    "Backend": [
+      "Node.js",
+      "PostgreSQL",
+      "Redis",
+      "MongoDB",
+      "Kafka",
+      "Event-Driven Architecture"
+    ],
+    "DevOps & Infrastructure": [
+      "AWS",
+      "Kubernetes",
+      "Docker",
+      "CI/CD",
+      "Microservices"
+    ],
+    "System Design Patterns": [
+      "Distributed Systems",
+      "Event-Driven Architecture",
+      "Microservices",
+      "WebSocket Integration",
+      "Real-Time State Management"
+    ],
+    "Frontend": [
+      "React",
+      "Redux",
+      "JavaScript",
+      "CSS",
+      "Performance Optimization"
+    ],
+    "Languages": [
+      "JavaScript",
+      "TypeScript",
+      "Python",
+      "Go"
+    ],
+    "Tools & Platforms": [
+      "LangChain",
+      "Git",
+      "Linux",
+      "GraphQL"
+    ]
+  },
+  "archetype_id": "backend-systems",
+  "narrative_id": "cross-stack-builder"
+}

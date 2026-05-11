@@ -65,6 +65,73 @@ Must return `200`. If not: show error, ask user to retry or provide blob URL man
 
 Portfolio tracking URL: `https://saahilbasak.vercel.app?ab={job_id}`
 
+### Step 3.5 — Record resume variant in SQLite and Notion
+
+```python
+import sqlite3, uuid, json
+from datetime import datetime
+from pathlib import Path
+
+conn = sqlite3.connect('db/career.db')
+
+# Determine variant name from resume path (e.g., resume_variants/google-swe-2026/resume.pdf)
+variant_name = Path(resume_pdf_path).parent.name
+
+# Create resume_versions record
+resume_variant = {
+    "id": str(uuid.uuid4()),
+    "name": variant_name,
+    "persona": "default",
+    "target_job_id": job_id,
+    "blob_url": f"https://jcfcpzapgka7jsrv.public.blob.vercel-storage.com/resumes/{job_id}.pdf",
+    "tracking_url": f"https://saahilbasak.vercel.app?ab={job_id}",
+    "output_dir": f"resume_variants/{variant_name}",
+    "created_at": datetime.utcnow().isoformat()
+}
+
+# Insert into SQLite
+conn.execute("""
+    INSERT INTO resume_versions (id, name, persona, target_job_id, blob_url, tracking_url, output_dir, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+""", [
+    resume_variant["id"],
+    resume_variant["name"],
+    resume_variant["persona"],
+    resume_variant["target_job_id"],
+    resume_variant["blob_url"],
+    resume_variant["tracking_url"],
+    resume_variant["output_dir"],
+    resume_variant["created_at"]
+])
+conn.commit()
+```
+
+Then create a Notion page in Resume Versions DB:
+```python
+from mcp__notion__notion_create_pages import notion_create_pages
+
+notion_create_pages({
+    "pages": [{
+        "properties": {
+            "Name": variant_name,
+            "Target Job": job_id,
+            "Status": "uploaded",
+            "Resume URL": resume_variant["blob_url"],
+            "Portfolio Link": resume_variant["tracking_url"],
+            "Created": datetime.utcnow().isoformat()
+        },
+        "content": f"# {variant_name}\n\n**Target Job:** {job_id}\n**PDF:** {resume_variant['blob_url']}\n**Portfolio:** {resume_variant['tracking_url']}"
+    }],
+    "parent": {"data_source_id": os.getenv("NOTION_RESUME_VERSIONS_DATA_SOURCE_ID")}
+})
+```
+
+Save the returned `notion_page_id` to SQLite:
+```python
+conn.execute("UPDATE resume_versions SET notion_page_id = ? WHERE id = ?", [notion_page_id, resume_variant["id"]])
+conn.commit()
+```
+
 ### Step 4 — Gather contacts
 
 Ask the user: **"Who should I write outreach for? Provide up to 3 contacts (name, role, platform: linkedin or email). Press Enter to skip any."**
@@ -144,7 +211,15 @@ For each message block, immediately after showing it ask: **"[Accept / Revise]"*
 Repeat until all messages are accepted.
 
 Then:
-- Update Notion job status to `"applied"` via `mcp__plugin_Notion_notion__notion-update-page`
+- Update SQLite job_tracking to reference the resume_variants record:
+  ```python
+  conn.execute(
+      "UPDATE job_tracking SET resume_variant_id = ? WHERE id = ?",
+      [resume_variant["id"], job_id]
+  )
+  conn.commit()
+  ```
+- Update Notion job status to `"applied"` and link to Resume Variants page via `mcp__plugin_Notion_notion__notion-update-page`
 - Suggest `/update-crm` to log interactions and set follow-up dates
 
 ## Error Handling
@@ -154,9 +229,11 @@ Then:
 | Job not found in SQLite | Halt, suggest /import-job |
 | No resume PDF | Halt, suggest /create-resume |
 | Blob upload fails | Check BLOB_READ_WRITE_TOKEN in website/site_v1/.env.local |
+| resume_versions SQLite insert fails | Halt, check db/career.db exists and is accessible; schema matches |
+| Notion Resume Versions page creation fails | Halt, check NOTION_RESUME_VERSIONS_DATA_SOURCE_ID in .env; verify Notion plugin authenticated |
 | Subagent failure after 2 retries | Halt, show raw output, ask user direction |
 | LinkedIn message > 300 chars after auto-retry | Flag with ⚠️, ask user to edit manually |
-| Notion update fails | Skip, note in report; messages are still valid |
+| Notion job status update fails | Log warning, messages are still valid and resume is recorded |
 
 ## Environment
 
@@ -164,4 +241,6 @@ Then:
 - Blob token: `website/site_v1/.env.local` → `BLOB_READ_WRITE_TOKEN`
 - Blob base URL: `https://jcfcpzapgka7jsrv.public.blob.vercel-storage.com`
 - Portfolio URL: `https://saahilbasak.vercel.app`
-- Notion Job Tracker DB ID: `2d0f1d7c-ef16-4f29-9797-041e4ff8136d`
+- `.env` variables required:
+  - `NOTION_JOB_TRACKER_DB_ID`: `2d0f1d7c-ef16-4f29-9797-041e4ff8136d`
+  - `NOTION_RESUME_VERSIONS_DATA_SOURCE_ID`: `86e63635-b9d7-43c6-a63c-507317a4f2cf` (Notion Resume Versions data source)

@@ -103,7 +103,9 @@ resume = {
         }
         for role in sorted_roles
     ],
-    "skills": derive_skills(canonical_tags + job_tags, archetype),  # from resume_builder.py
+    "skills": derive_skills(canonical_tags + job_tags, archetype),
+    # Skills MUST be a dict with categories: {languages, frameworks, infrastructure, databases}
+    # LaTeX template (resume.tex.j2:174) loops over skills.items(); auditor validates structure
     "education": persona_education,
     "archetype_id": archetype["id"],
     "narrative_id": job.get("narrative_id") or None
@@ -155,9 +157,21 @@ Ask: **"Accept this resume, revise specific bullets, or regenerate? [accept/revi
 
 ### Step 9 — Render .tex
 
+**CRITICAL REQUIREMENT:** Before rendering, set `data['header']['title']` to the target job's title:
+
+```python
+# Fetch job title from database
+job_record = conn.execute("SELECT title FROM job_applications WHERE id = ?", [job_id]).fetchone()
+data['header']['title'] = job_record['title']  # e.g., "Frontend Developer", "Backend Engineer"
+# DO NOT use hardcoded titles — always pull from job_applications.title
+```
+
+Then render:
 ```bash
 python scripts/render_tex.py {variant_name}
 ```
+
+**Why:** The resume header should always match the position being applied for. This ensures relevance and shows the hiring manager the resume is tailored to their specific role.
 
 If render fails: show full error, ask user to fix template/data.
 

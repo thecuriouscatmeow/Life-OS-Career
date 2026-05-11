@@ -1,0 +1,238 @@
+{
+  "id": "53acaa8b-dbd1-4bcc-99a6-b69fc2a72e22",
+  "name": "e2e-v2-test",
+  "persona": "default",
+  "target_job_id": null,
+  "header": {
+    "name": "Saahil Basak",
+    "title": "Backend & Systems Engineer",
+    "email": "saahilbasak@gmail.com",
+    "phone": "+91 90512 62211",
+    "location": "Delhi, India",
+    "linkedin_url": "http://www.linkedin.com/in/saahilbasak",
+    "linkedin_display": "linkedin.com/in/saahilbasak",
+    "github_url": "https://github.com/thecuriouscatmeow",
+    "github_display": "github.com/thecuriouscatmeow",
+    "logo_path": "logo.png",
+    "summary": "Backend and systems engineer with production experience across event-driven architectures, applied AI integration, and high-throughput data pipelines. Track record of inheriting fragmented codebases, stabilizing them under load, and shipping production-ready systems across early-stage startups."
+  },
+  "experience": [
+    {
+      "company": "ECOWELL Health & Beauty Pvt Ltd",
+      "role": "Software Developer / Software Engineer",
+      "start_date": "2025-12-01",
+      "end_date": null,
+      "bullets": [
+        {
+          "text": "Built a 14-phase agentic AI pipeline automating SEO audits: async crawling (Crawl4AI) normalization parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) Minto Pyramid executive reports --- cutting strategy work from weeks to hours.",
+          "bold_spans": [
+            "14-phase agentic AI pipeline",
+            "Minto Pyramid executive reports"
+          ]
+        },
+        {
+          "text": "Diagnosed LCP bottlenecks on media-heavy Shopify storefronts; drove LCP from 12s to 1.7s (86\\% improvement) through lazy loading, asset optimization, and delivery strategy.",
+          "bold_spans": [
+            "media-heavy Shopify storefronts",
+            "12s to 1.7s"
+          ]
+        },
+        {
+          "text": "Architected and delivered the Jayshree International enterprise website end-to-end in React using an atomic design system with centralized theming and data config; achieved 1.5s LCP on an image-and-video-heavy page.",
+          "bold_spans": [
+            "end-to-end",
+            "1.5s LCP"
+          ]
+        }
+      ],
+      "achievement_ids": [
+        "f3b750d0-8f62-4559-b267-37ab77f90231",
+        "60a8980d-64c0-4d6b-b9e9-b63ac38b9502",
+        "cd4838a1-8ff0-40f4-8385-2d63cb0bf3b8"
+      ],
+      "tech": [
+        "async",
+        "atomic-design",
+        "claude",
+        "core-web-vitals",
+        "frontend",
+        "performance-optimization",
+        "seo",
+        "shopify"
+      ]
+    },
+    {
+      "company": "Personal Project",
+      "role": "Builder",
+      "start_date": "2025-01-01",
+      "end_date": null,
+      "bullets": [
+        {
+          "text": "Designed and shipped an end-to-end autonomous job application pipeline: Playwright + Chrome CDP scrapes job portals on a cron schedule LangChain-powered relevance scoring multi-variant resume generation AI cover letters auto-apply --- backed by Notion→SQLite sync with JSON Schema contracts at every layer, CRM workflow agent with follow-up scheduling, and portfolio generation pipeline --- demonstrating production-grade multi-stage AI workflow orchestration identical to enterprise LLM pipeline patterns.",
+          "bold_spans": [
+            "end-to-end autonomous job application pipeline",
+            "Playwright + Chrome CDP",
+            "Notion→SQLite sync",
+            "JSON Schema contracts at every layer",
+            "multi-stage AI workflow orchestration"
+          ]
+        }
+      ],
+      "achievement_ids": [
+        "0674fb0c-8881-4688-8f2f-c8e38cf4f36a"
+      ],
+      "tech": [
+        "ai-agents",
+        "browser-automation",
+        "crm",
+        "json-schema",
+        "langchain",
+        "llm",
+        "notion-api",
+        "sqlite"
+      ]
+    },
+    {
+      "company": "Freelance — Hedge Fund Client",
+      "role": "Freelance Engineer",
+      "start_date": "2026-01-01",
+      "end_date": "2026-02-28",
+      "bullets": [
+        {
+          "text": "Designed and deployed decoupled ingestion pipeline bridging live NSE futures market feeds into MATLAB execution environment via Python WebSocket-to-TCP bridge. Built binary serialization (MessagePack) and auto-reconnection for data integrity and feed resilience. Implemented in-memory O(1) snapshot access for sub-millisecond reads by the trading system, integrated with MATLAB's parallel processing (parpool) for concurrent symbol handling.",
+          "bold_spans": [
+            "live NSE futures market feeds",
+            "WebSocket-to-TCP bridge",
+            "MessagePack",
+            "sub-millisecond reads",
+            "concurrent symbol handling"
+          ]
+        }
+      ],
+      "achievement_ids": [
+        "74e1bd12-ca44-4a3f-bb6e-8dbe5d7007c0"
+      ],
+      "tech": [
+        "data-pipelines",
+        "fintech",
+        "parallel-computing",
+        "performance-optimization",
+        "real-time-systems",
+        "tcp-ip",
+        "trading-systems",
+        "websockets"
+      ]
+    },
+    {
+      "company": "Ayla Voice Chat",
+      "role": "Backend Engineer",
+      "start_date": "2025-09-01",
+      "end_date": "2025-12-01",
+      "bullets": [
+        {
+          "text": "Rebuilt architecture with clear separation of concerns and feature-scoped modules designed for future microservice migration, replacing an ad-hoc codebase with a maintainable, extensible structure.",
+          "bold_spans": [
+            "future microservice migration",
+            "maintainable, extensible structure"
+          ]
+        },
+        {
+          "text": "Took ownership of fragmented, undocumented Node.js backend; refactored and stabilized the system within one month — re-architecting into OOP-based, feature-scoped modules — while preserving all production data and behavior.",
+          "bold_spans": [
+            "fragmented, undocumented Node.js backend",
+            "stabilized the system",
+            "preserving all production data"
+          ]
+        },
+        {
+          "text": "Designed event-driven backend for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to surface and resolve race conditions before production.",
+          "bold_spans": [
+            "event-driven backend",
+            "surface and resolve race conditions"
+          ]
+        },
+        {
+          "text": "Built hierarchical monetization across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by automated end-to-end tests covering edge cases and settlement correctness, deployed on AWS.",
+          "bold_spans": [
+            "hierarchical monetization",
+            "automated end-to-end tests",
+            "AWS"
+          ]
+        },
+        {
+          "text": "Designed reliable background job processing for rewards, event closures, and settlements using Agenda with MongoDB; backed by automated end-to-end tests covering edge cases and settlement correctness.",
+          "bold_spans": [
+            "background job processing",
+            "Agenda with MongoDB",
+            "settlement correctness"
+          ]
+        }
+      ],
+      "achievement_ids": [
+        "168b990b-2236-4504-b55c-43db454e71ed",
+        "dd44f96e-210b-4d2d-942c-7a596de2993c",
+        "90daaa69-7a73-47c1-bac6-f266c387ef44",
+        "22d1842d-b301-4d65-a6c8-6c8d25de876f",
+        "8cc6f1b9-b829-4d84-95e1-fcdfcb5943f2"
+      ],
+      "tech": [
+        "automated-testing",
+        "event-driven-architecture",
+        "microservices",
+        "mongodb",
+        "nodejs",
+        "object-oriented-programming",
+        "refactoring",
+        "software-architecture"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Cooch Behar Government Engineering College (MAKAUT)",
+      "degree": "B.Tech Computer Science & Engineering",
+      "cgpa": "8.75",
+      "years": "2020 – 2024"
+    }
+  ],
+  "skills": {
+    "Technologies": [
+      "amazon-web-services",
+      "edtech",
+      "event-driven-architecture",
+      "langchain",
+      "llm",
+      "microservices",
+      "mongodb",
+      "nodejs",
+      "performance-optimization",
+      "python",
+      "real-time-systems",
+      "rest-api",
+      "seo",
+      "software-architecture",
+      "websockets"
+    ]
+  },
+  "certifications": [],
+  "projects": [],
+  "metadata": {
+    "generation_timestamp": "2026-04-22T15:29:44.666065+00:00",
+    "achievement_count": 15,
+    "tag_coverage": {
+      "nodejs": 1.0,
+      "go": 0.0,
+      "distributed-systems": 0.0,
+      "event-driven": 0.0,
+      "databases": 0.0,
+      "rest-api": 1.0,
+      "kafka": 0.0,
+      "redis": 0.0,
+      "postgresql": 0.0,
+      "aws": 0.0,
+      "microservices": 1.0,
+      "backend": 0.0
+    }
+  },
+  "created_at": "2026-04-22T15:29:44.666187+00:00"
+}

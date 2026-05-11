@@ -1,0 +1,143 @@
+{
+  "achievements": [
+    {
+      "achievement_id": "cd62feea-7790-4f23-964c-48353a0d7711",
+      "title": "Full-Stack Edtech Platform from Scratch \u2014 Medjeex",
+      "role": "Software Engineer",
+      "company": "Medjeex Edutech Pvt Ltd",
+      "impact": 9,
+      "action": "Built complete edtech platform from scratch \u2014 full-stack across 30+ screens in React/Redux and a Nod",
+      "variants": [
+        {
+          "id": "c42a3252-5206-403e-9afd-d11f25d0c419",
+          "text": "Built complete edtech platform from scratch \u2014 full-stack across 30+ screens in React/Redux and a Node.js/MongoDB backend \u2014 covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.",
+          "tone": null,
+          "ats_keywords": []
+        },
+        {
+          "id": "fc6d39df-2fd6-4281-b590-dc846fa920db",
+          "text": "Architected and shipped a full-stack edtech platform from scratch using Node.js and REST API design \u2014 spanning 30+ React/Redux screens, MongoDB backend, authentication, test-taking engine, and AI-assisted learning \u2014 load-tested to 1,000 concurrent users with endpoints consistently under 180ms.",
+          "tone": "technical",
+          "ats_keywords": [
+            "nodejs",
+            "rest-api"
+          ]
+        }
+      ]
+    },
+    {
+      "achievement_id": "dd44f96e-210b-4d2d-942c-7a596de2993c",
+      "title": "Production Codebase Stabilization \u2014 Ayla Voice Chat",
+      "role": "Backend Engineer",
+      "company": "Ayla Voice Chat",
+      "impact": 9,
+      "action": "Took ownership of fragmented, undocumented Node.js backend; refactored and stabilized the system wit",
+      "variants": [
+        {
+          "id": "c3a698fc-42ea-44c4-8087-ecf413aaedbf",
+          "text": "Took ownership of fragmented, undocumented Node.js backend; refactored and stabilized the system within one month \u2014 re-architecting into OOP-based, feature-scoped modules \u2014 while preserving all production data and behavior.",
+          "tone": null,
+          "ats_keywords": []
+        },
+        {
+          "id": "26e477c9-e264-4aa3-ae15-8b64fff0c50d",
+          "text": "Stabilized a fragmented, undocumented Node.js backend by introducing module boundaries, standardizing error handling and logging, resolving critical race conditions, and establishing automated test coverage from zero, enabling safe feature development without risk of cascading failures.",
+          "tone": "technical",
+          "ats_keywords": [
+            "nodejs"
+          ]
+        }
+      ]
+    },
+    {
+      "achievement_id": "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
+      "title": "LangChain Pipeline for Syllabus-Scoped Learning \u2014 Medjeex",
+      "role": "Software Engineer",
+      "company": "Medjeex Edutech Pvt Ltd",
+      "impact": 8,
+      "action": "Built LangChain pipeline for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcard",
+      "variants": [
+        {
+          "id": "326e1f8b-6717-4085-83d8-862e6a25836f",
+          "text": "Built LangChain pipeline for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A. Validated model outputs against structured test suite covering factual accuracy, edge cases, and content safety boundaries.",
+          "tone": null,
+          "ats_keywords": []
+        },
+        {
+          "id": "5ec3a9b9-946b-4a28-9521-be4ee9370ef2",
+          "text": "Architected a queue-based distributed background job system for reward distribution and financial settlements, implementing retry policies, idempotency keys, and dead-letter handling \u2014 achieving zero double-payments and full audit replayability in production.",
+          "tone": "technical",
+          "ats_keywords": [
+            "distributed-systems",
+            "microservices"
+          ]
+        }
+      ]
+    },
+    {
+      "achievement_id": "90daaa69-7a73-47c1-bac6-f266c387ef44",
+      "title": "Real-Time Voice Room System with Concurrency Safety \u2014 Ayla Voice Chat",
+      "role": "Backend Engineer",
+      "company": "Ayla Voice Chat",
+      "impact": 8,
+      "action": "Designed event-driven backend for real-time voice rooms with seat-based speaking, gifting, locking, ",
+      "variants": [
+        {
+          "id": "b3eafde2-4716-4472-8af4-8c5df1e5d4ec",
+          "text": "Designed event-driven backend for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to surface and resolve race conditions before production.",
+          "tone": null,
+          "ats_keywords": []
+        },
+        {
+          "id": "0cea1a4a-cdee-4ad7-b86c-654d55e74de4",
+          "text": "Engineered a Redis-based distributed locking layer for real-time voice room state transitions, eliminating race conditions across concurrent join, permission, and exit flows in a distributed-systems backend with event-driven speaker queue management.",
+          "tone": "technical",
+          "ats_keywords": [
+            "redis",
+            "distributed-systems"
+          ]
+        }
+      ]
+    },
+    {
+      "achievement_id": "22d1842d-b301-4d65-a6c8-6c8d25de876f",
+      "title": "Hierarchical Monetization & Settlement System \u2014 Ayla Voice Chat",
+      "role": "Backend Engineer",
+      "company": "Ayla Voice Chat",
+      "impact": 8,
+      "action": "Built hierarchical monetization across 4-tier principal hierarchy including wallet flows, commission",
+      "variants": [
+        {
+          "id": "9d458840-6bba-4e06-b611-605050de2301",
+          "text": "Built hierarchical monetization across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by automated end-to-end tests covering edge cases and settlement correctness, deployed on AWS.",
+          "tone": null,
+          "ats_keywords": []
+        },
+        {
+          "id": "748565e5-f3d5-4619-9ab1-8ec256267ad1",
+          "text": "Designed and implemented hierarchical monetization layer across a 4-tier principal hierarchy using idempotent settlement workflows and background job queues, enabling concurrent virtual gift transactions to resolve without double-credits or missed revenue flows across all tiers.",
+          "tone": "technical",
+          "ats_keywords": [
+            "distributed-systems"
+          ]
+        }
+      ]
+    }
+  ],
+  "job_tags": [
+    "react",
+    "javascript",
+    "typescript",
+    "html",
+    "css",
+    "frontend",
+    "ui-development",
+    "api-integration",
+    "responsive-design",
+    "component-architecture",
+    "ai-applications",
+    "data-driven",
+    "enterprise-software"
+  ],
+  "archetype_name": "full-stack-web"
+}

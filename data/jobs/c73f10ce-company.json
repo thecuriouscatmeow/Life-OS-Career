@@ -1,0 +1,18 @@
+{
+  "id": "c73f10ce-651d-4ee8-ab0b-791e15783012",
+  "name": "Physics Wallah Pvt Ltd",
+  "website": "https://www.pw.live",
+  "industry": "EdTech",
+  "size": "1000-5000",
+  "product_summary": "India's largest affordable online education platform offering live classes, test series, and notes for JEE, NEET, UPSC, GATE, CA, SSC and other competitive exams. Founded by Alakh Pandey. Unicorn valued at $1.1B+ with 10M+ students and 100+ offline centres.",
+  "tech_stack": "[\"nodejs\", \"golang\", \"nestjs\", \"kafka\", \"mongodb\", \"postgresql\", \"redis\", \"aws\", \"gcp\"]",
+  "clients": "B2C — students preparing for JEE, NEET, UPSC, GATE, Board exams across India",
+  "risks": "Heavy competition from BYJU's, Unacademy, Vedantu; regulatory scrutiny on edtech; profitability pressure",
+  "opportunities": "Expanding offline centres (100+), international expansion, upskilling/vocational courses",
+  "positioning_notes": "PW is the affordable alternative to expensive coaching. Strong brand trust via YouTube (Alakh Pandey). Rapid backend scaling needed to serve 10M+ students.",
+  "trust_score": 7,
+  "culture_score": 7,
+  "financial_score": 7,
+  "growth_score": 8,
+  "last_researched": "2026-04-20T18:47:37.236809"
+}

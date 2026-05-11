@@ -145,7 +145,8 @@
 ((* endif *))
 ((* endfor *))
 \end{itemize}
-\techline{(((job.tech | join(', '))))}
+((* if job.tech is defined and job.tech *))\techline{(((job.tech | join(', '))))}
+((* endif *))
 ((* if not loop.last *))\rolesep((* endif *))
 ((* endfor *))
 

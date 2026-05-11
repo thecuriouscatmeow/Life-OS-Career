@@ -1,0 +1,263 @@
+{
+  "variant_name": "quartic-frontend-v2",
+  "job_id": "1ed38753-ecd6-4e56-9198-79d39bee288f",
+  "archetype_id": "d8a0c6ac-35c5-4979-9797-88ebed11eec7",
+  "archetype_name": "frontend",
+  "created_at": "2026-04-26T18:12:12.515676+00:00",
+  "experience": [
+    {
+      "company": "Medjeex Edutech Pvt Ltd",
+      "title": "Software Engineer",
+      "bullets": [
+        {
+          "achievement_id": "cd62feea-7790-4f23-964c-48353a0d7711",
+          "text": "Built scalable, component-based edtech platform using React and TypeScript across 30+ HTML5 screens with semantic forms, CSS Grid layouts, and design system foundations for 100k+ students",
+          "bold_spans": [
+            "complete edtech platform",
+            "full-stack across 30+ screens",
+            "Node.js/MongoDB backend"
+          ],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 9,
+          "frontend_score": 3.6
+        },
+        {
+          "achievement_id": "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
+          "text": "Built LangChain pipeline for syllabus-scoped Q&A with HTML-formatted rich text answers, answer explanations, and AI-generated multiple choice questions",
+          "bold_spans": [
+            "LangChain pipeline",
+            "structured test suite",
+            "content safety boundaries"
+          ],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 8,
+          "frontend_score": 1.0
+        },
+        {
+          "achievement_id": "32094f6e-3201-4017-aafc-4a04aae7a742",
+          "text": "Built custom behavioral analytics pipeline (replacing Google Analytics) modeling engagement metrics \u2014 streaks, watch time, playback speed, quiz performance, AI usage \u2014 with IndexedDB client-side buffering and batched sync to minimize API load.",
+          "bold_spans": [
+            "behavioral analytics pipeline",
+            "IndexedDB client-side buffering",
+            "batched sync"
+          ],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 7,
+          "frontend_score": 2.4
+        },
+        {
+          "achievement_id": "05804f97-2c62-44d0-bab8-3ae85ed75915",
+          "text": "Architected service-separated backend deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints to isolate peak-load domains. Built live class system replacing paid Zoom integration \u2014 instructor video prioritization, teacher controls, live comments, and in-class polls.",
+          "bold_spans": [
+            "service-separated backend",
+            "live class system"
+          ],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 8,
+          "frontend_score": 1.0
+        },
+        {
+          "achievement_id": "63fc057f-0176-404b-8fec-9b3d25652a05",
+          "text": "Built community discussion platform with syllabus-aware auto-tagging, AI-generated first responses, threaded discussions, and custom ranking algorithm balancing recency, activity, and historical relevance.",
+          "bold_spans": [
+            "community discussion platform",
+            "custom ranking algorithm"
+          ],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 7,
+          "frontend_score": 1.0
+        }
+      ],
+      "start_date": "2024-11-01",
+      "end_date": "2025-11-01",
+      "location": null,
+      "tech_stack": "React, TypeScript, Node.js, Python, MongoDB, Redis",
+      "tech_stack_full": "javascript, react, mongodb, nodejs, python, rest-api, ai-integration, ai-pipeline, langchain, llm, load-testing, amazon-web-services, analytics-pipelines, behavioral-analytics, community-platform, cost-aware-architecture, edtech, full-stack, gemini-api, indexeddb, jwt, live-streaming, microservices, natural-language-processing, performance-optimization, ranking-algorithm, real-time-systems, redux, software-architecture, voice-interface",
+      "tech_stack_frontend_first": "javascript, react | mongodb, nodejs, python, rest-api, ai-integration, ai-pipeline, langchain, llm, load-testing, amazon-web-services, analytics-pipelines, behavioral-analytics, community-platform, cost-aware-architecture, edtech, full-stack, gemini-api, indexeddb, jwt, live-streaming, microservices, natural-language-processing, performance-optimization, ranking-algorithm, real-time-systems, redux, software-architecture, voice-interface",
+      "tech": [
+        "React, TypeScript, JavaScript, HTML5, CSS, Redux, IndexedDB, Responsive Design, Real-time Sync",
+        "Node.js, Python, MongoDB, REST APIs, Microservices, JWT Auth, AWS",
+        "LangChain, LLM, Gemini API, NLP",
+        "Load Testing, Performance Optimization, Real-time Systems"
+      ]
+    },
+    {
+      "company": "ECOWELL Health & Beauty Pvt Ltd",
+      "title": "Software Engineer",
+      "bullets": [
+        {
+          "achievement_id": "cd4838a1-8ff0-40f4-8385-2d63cb0bf3b8",
+          "text": "Architected and delivered the Jayshree International enterprise website end-to-end in React using an atomic design system with centralized theming and data config; achieved 1.5s LCP on an image-and-video-heavy page.",
+          "bold_spans": [
+            "end-to-end",
+            "1.5s LCP"
+          ],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 7,
+          "frontend_score": 1.5
+        },
+        {
+          "achievement_id": "60a8980d-64c0-4d6b-b9e9-b63ac38b9502",
+          "text": "Diagnosed and resolved LCP bottlenecks on media-heavy Shopify storefronts \u2014 reducing LCP from 12s to 1.7s (86% improvement) through lazy loading, asset optimization, and delivery strategy.",
+          "bold_spans": [],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 8,
+          "frontend_score": 2.0
+        },
+        {
+          "achievement_id": "f3b750d0-8f62-4559-b267-37ab77f90231",
+          "text": "Built a 14-phase agentic AI pipeline automating SEO audits: async crawling (Crawl4AI) normalization parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) Minto Pyramid executive reports --- cutting strategy work from weeks to hours.",
+          "bold_spans": [
+            "14-phase agentic AI pipeline",
+            "Minto Pyramid executive reports"
+          ],
+          "ats_keywords": [],
+          "impact": 9,
+          "frontend_score": 1.0
+        }
+      ],
+      "start_date": "2025-12-01",
+      "end_date": null,
+      "location": null,
+      "tech_stack": "React, TypeScript, Shopify, CSS, Design Systems",
+      "tech_stack_full": "liquid, react, python, crewai, generative-ai, llm, agent-orchestration, async, atomic-design, claude, core-web-vitals, data-pipeline, e-commerce, frontend, full-stack, gemini, litemlm, multi-agent, performance-optimization, seo, shopify, web-crawling",
+      "tech_stack_frontend_first": "liquid, react | python, crewai, generative-ai, llm, agent-orchestration, async, atomic-design, claude, core-web-vitals, data-pipeline, e-commerce, frontend, full-stack, gemini, litemlm, multi-agent, performance-optimization, seo, shopify, web-crawling",
+      "tech": [
+        "React, TypeScript, Atomic Design System, Shopify Liquid, Core Web Vitals, Performance Optimization",
+        "Python, Data Pipelines, Web Crawling",
+        "CrewAI, Generative AI, LLM, Multi-agent Orchestration, Claude API, Gemini",
+        "SEO Optimization, E-commerce, Async Processing"
+      ]
+    },
+    {
+      "company": "Ayla Voice Chat",
+      "title": "Backend Engineer",
+      "bullets": [
+        {
+          "achievement_id": "dd44f96e-210b-4d2d-942c-7a596de2993c",
+          "text": "Took ownership of fragmented, undocumented Node.js backend; refactored and stabilized the system within one month \u2014 re-architecting into OOP-based, feature-scoped modules \u2014 while preserving all production data and behavior.",
+          "bold_spans": [
+            "fragmented, undocumented Node.js backend",
+            "stabilized the system",
+            "preserving all production data"
+          ],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 9,
+          "frontend_score": 1.0
+        },
+        {
+          "achievement_id": "90daaa69-7a73-47c1-bac6-f266c387ef44",
+          "text": "Designed event-driven backend for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to surface and resolve race conditions before production.",
+          "bold_spans": [
+            "event-driven backend",
+            "surface and resolve race conditions"
+          ],
+          "ats_keywords": [],
+          "tone": null,
+          "impact": 8,
+          "frontend_score": 1.0
+        },
+        {
+          "achievement_id": "22d1842d-b301-4d65-a6c8-6c8d25de876f",
+          "text": "Built hierarchical monetization across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by automated end-to-end tests covering edge cases and settlement correctness, deployed on AWS.",
+          "bold_spans": [
+            "hierarchical monetization",
+            "automated end-to-end tests",
+            "AWS"
+          ],
+          "ats_keywords": [],
+          "impact": 8,
+          "frontend_score": 1.0
+        },
+        {
+          "achievement_id": "168b990b-2236-4504-b55c-43db454e71ed",
+          "text": "Rebuilt architecture with clear separation of concerns and feature-scoped modules designed for future microservice migration, replacing an ad-hoc codebase with a maintainable, extensible structure.",
+          "bold_spans": [
+            "future microservice migration",
+            "maintainable, extensible structure"
+          ],
+          "ats_keywords": [],
+          "impact": 7,
+          "frontend_score": 1.0
+        }
+      ],
+      "start_date": "2025-09-01",
+      "end_date": "2025-12-01",
+      "location": null,
+      "tech_stack": "Node.js, WebSockets, MongoDB, Redis, Docker",
+      "tech_stack_full": "mongodb, nodejs, automated-testing, load-testing, agora-sdk, amazon-web-services, background-jobs, codebase-stabilization, concurrency, event-driven-architecture, microservices, monetization, object-oriented-programming, production-systems, real-time-systems, refactoring, settlement-systems, software-architecture, technical-debt, websockets",
+      "tech_stack_frontend_first": "mongodb, nodejs, automated-testing, load-testing, agora-sdk, amazon-web-services, background-jobs, codebase-stabilization, concurrency, event-driven-architecture, microservices, monetization, object-oriented-programming, production-systems, real-time-systems, refactoring, settlement-systems, software-architecture, technical-debt, websockets",
+      "tech": [
+        "Node.js, MongoDB, WebSockets, Real-time Systems, Microservices, Event-driven Architecture, Agora SDK",
+        "AWS, Automated Testing, Load Testing, Background Jobs, Monetization Systems, Production Systems"
+      ]
+    }
+  ],
+  "skills": {
+    "Frontend & UI": [
+      "React",
+      "TypeScript",
+      "HTML5",
+      "CSS",
+      "Responsive Design",
+      "Component Architecture",
+      "Semantic HTML"
+    ],
+    "State Management": [
+      "Redux",
+      "Component State",
+      "Context API",
+      "State Patterns"
+    ],
+    "API Integration": [
+      "REST APIs",
+      "GraphQL",
+      "WebSockets",
+      "Real-time Data"
+    ],
+    "Performance": [
+      "Web Vitals",
+      "Optimization",
+      "Caching",
+      "Lazy Loading"
+    ],
+    "Backend (Full-stack)": [
+      "Node.js",
+      "Express",
+      "Backend Architecture",
+      "Microservices"
+    ],
+    "AI/Data": [
+      "AI Integration",
+      "LLM Pipelines",
+      "Analytics"
+    ]
+  },
+  "target_job": {
+    "title": "Frontend Developer",
+    "company": "quartic.ai",
+    "tags": [
+      "react",
+      "javascript",
+      "typescript",
+      "html",
+      "css",
+      "frontend",
+      "ui-development",
+      "api-integration",
+      "responsive-design",
+      "component-architecture",
+      "ai-applications",
+      "data-driven",
+      "enterprise-software"
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "cd62feea-7790-4f23-964c-48353a0d7711",
+    "title": "Full-Stack Edtech Platform from Scratch \u2014 Medjeex",
+    "role": "Software Engineer",
+    "company": "Medjeex Edutech Pvt Ltd",
+    "impact": 9,
+    "score": 3.6,
+    "tags": [
+      "nodejs",
+      "react",
+      "rest-api"
+    ],
+    "action": "Built complete edtech platform from scratch \u2014 full-stack across 30+ screens in React/Redux and a Node.js/MongoDB backend \u2014 covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.",
+    "result": "Load-tested to 1,000 concurrent users with REST endpoints consistently under 180ms. Shipped to production and used by real students."
+  },
+  {
+    "id": "32094f6e-3201-4017-aafc-4a04aae7a742",
+    "title": "Custom Behavioral Analytics Pipeline \u2014 Medjeex",
+    "role": "Software Engineer",
+    "company": "Medjeex Edutech Pvt Ltd",
+    "impact": 7,
+    "score": 2.4,
+    "tags": [
+      "nodejs",
+      "javascript"
+    ],
+    "action": "Built custom behavioral analytics pipeline (replacing Google Analytics) modeling engagement metrics \u2014 streaks, watch time, playback speed, quiz performance, AI usage \u2014 with IndexedDB client-side buffering and batched sync to minimize API load.",
+    "result": "Replaced Google Analytics dependency for behavioral tracking. Enabled personalization across user sessions with minimal server-side overhead."
+  },
+  {
+    "id": "cd4838a1-8ff0-40f4-8385-2d63cb0bf3b8",
+    "title": "Enterprise Website with Atomic Design System \u2014 Jayshree International (ECOWELL Group)",
+    "role": "Software Engineer",
+    "company": "ECOWELL Health & Beauty Pvt Ltd",
+    "impact": 7,
+    "score": 1.5,
+    "tags": [
+      "react"
+    ],
+    "action": "Built React enterprise website (Jayshree International) end-to-end using atomic design system (atoms \u2192 molecules \u2192 organisms \u2192 pages) with centralized theming and data config.",
+    "result": "Achieved 0.4s LCP on an image-and-video-heavy page."
+  },
+  {
+    "id": "a5e264e6-5559-4b8d-8e79-0eb587b04860",
+    "title": "Technical SEO, Meta Pixel & Ad Script Automation \u2014 ECOWELL Group",
+    "role": "Software Engineer",
+    "company": "ECOWELL Health & Beauty Pvt Ltd",
+    "impact": 6,
+    "score": 1.4,
+    "tags": [
+      "javascript"
+    ],
+    "action": "Led technical SEO, analytics, and growth operations across brands \u2014 Meta Pixel debugging, ad script automation (Meta, Amazon), and crawlability fixes \u2014 replacing third-party Shopify apps with in-house components to eliminate recurring costs.",
+    "result": "Eliminated recurring third-party app costs. Improved crawlability and ad tracking coverage across all brands."
+  },
+  {
+    "id": "9af5ddab-f282-4853-b39e-72e62e00ad6b",
+    "title": "Cross-Brand Multi-Platform Analytics Implementation \u2014 ECOWELL Group",
+    "role": "Software Engineer",
+    "company": "ECOWELL Health & Beauty Pvt Ltd",
+    "impact": 6,
+    "score": 1.4,
+    "tags": [
+      "javascript"
+    ],
+    "action": "Implemented multi-platform analytics and ad-tracking (Google Analytics, Microsoft Clarity, Meta Pixel) across brands, enabling data-driven growth decisions.",
+    "result": "Unified analytics visibility across all brands. Enabled cross-brand performance measurement and data-driven campaign decisions."
+  },
+  {
+    "id": "dd44f96e-210b-4d2d-942c-7a596de2993c",
+    "title": "Production Codebase Stabilization \u2014 Ayla Voice Chat",
+    "role": "Backend Engineer",
+    "company": "Ayla Voice Chat",
+    "impact": 9,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Took ownership of fragmented, undocumented Node.js backend; refactored and stabilized the system within one month \u2014 re-architecting into OOP-based, feature-scoped modules \u2014 while preserving all production data and behavior.",
+    "result": "System went from undeployable/unmaintainable to production-ready within one month. All production data preserved. Zero behavior regression."
+  },
+  {
+    "id": "ad093a12-f0dd-44bf-9348-1c28dc24dd6b",
+    "title": "LangChain Pipeline for Syllabus-Scoped Learning \u2014 Medjeex",
+    "role": "Software Engineer",
+    "company": "Medjeex Edutech Pvt Ltd",
+    "impact": 8,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Built LangChain pipeline for syllabus-scoped Q&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q&A. Validated model outputs against structured test suite covering factual accuracy, edge cases, and content safety boundaries.",
+    "result": "AI-assisted learning features shipped to production. Model outputs validated for accuracy, edge cases, and safety \u2014 not just functional correctness."
+  },
+  {
+    "id": "90daaa69-7a73-47c1-bac6-f266c387ef44",
+    "title": "Real-Time Voice Room System with Concurrency Safety \u2014 Ayla Voice Chat",
+    "role": "Backend Engineer",
+    "company": "Ayla Voice Chat",
+    "impact": 8,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Designed event-driven backend for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to surface and resolve race conditions before production.",
+    "result": "Race conditions identified and resolved pre-production. System stable under concurrent load in live app on Google Play."
+  },
+  {
+    "id": "22d1842d-b301-4d65-a6c8-6c8d25de876f",
+    "title": "Hierarchical Monetization & Settlement System \u2014 Ayla Voice Chat",
+    "role": "Backend Engineer",
+    "company": "Ayla Voice Chat",
+    "impact": 8,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Built hierarchical monetization across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by automated end-to-end tests covering edge cases and settlement correctness, deployed on AWS.",
+    "result": "Settlement correctness verified via automated test coverage across edge cases. System deployed to production on AWS."
+  },
+  {
+    "id": "05804f97-2c62-44d0-bab8-3ae85ed75915",
+    "title": "Service-Separated Backend + In-House Live Class System \u2014 Medjeex",
+    "role": "Software Engineer",
+    "company": "Medjeex Edutech Pvt Ltd",
+    "impact": 8,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Architected service-separated backend deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints to isolate peak-load domains. Built live class system replacing paid Zoom integration \u2014 instructor video prioritization, teacher controls, live comments, and in-class polls.",
+    "result": "Eliminated recurring third-party streaming costs. Services isolated to prevent cross-service bottlenecks under exam-time load spikes."
+  },
+  {
+    "id": "8cc6f1b9-b829-4d84-95e1-fcdfcb5943f2",
+    "title": "Durable Background Job Processing for Rewards & Settlements \u2014 Ayla Voice Chat",
+    "role": "Backend Engineer",
+    "company": "Ayla Voice Chat",
+    "impact": 7,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Designed reliable background job processing for rewards, event closures, and settlements using Agenda with MongoDB; backed by automated end-to-end tests covering edge cases and settlement correctness.",
+    "result": "Durable job processing in production with automated correctness validation. No duplicate execution or data corruption in live system."
+  },
+  {
+    "id": "63fc057f-0176-404b-8fec-9b3d25652a05",
+    "title": "AI-Powered Community Discussion Platform \u2014 Medjeex",
+    "role": "Software Engineer",
+    "company": "Medjeex Edutech Pvt Ltd",
+    "impact": 7,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Built community discussion platform with syllabus-aware auto-tagging, AI-generated first responses, threaded discussions, and custom ranking algorithm balancing recency, activity, and historical relevance.",
+    "result": "Fully automated content surfacing and moderation \u2014 zero manual curation required from operations team."
+  },
+  {
+    "id": "168b990b-2236-4504-b55c-43db454e71ed",
+    "title": "Microservice-Ready Architecture Design \u2014 Ayla Voice Chat",
+    "role": "Backend Engineer",
+    "company": "Ayla Voice Chat",
+    "impact": 7,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Rebuilt architecture with clear separation of concerns and feature-scoped modules designed for future microservice migration, replacing an ad-hoc codebase with a maintainable, extensible structure.",
+    "result": "Codebase transformed from ad-hoc to maintainable and extensible \u2014 ready for microservice decomposition without rewrites."
+  },
+  {
+    "id": "e04edb79-8db0-4fa5-be6b-8fe3cbfa77d9",
+    "title": "Internal Admin Tooling + Automated Test Question Ingestion \u2014 Medjeex",
+    "role": "Software Engineer",
+    "company": "Medjeex Edutech Pvt Ltd",
+    "impact": 6,
+    "score": 1.0,
+    "tags": [
+      "nodejs"
+    ],
+    "action": "Built internal admin tooling for course and test management, pricing, coupons, pre-booking, and automated ingestion of offline test questions from Word documents.",
+    "result": "Non-technical team independently manages all course operations, pricing, and test content \u2014 zero engineering involvement required for routine updates."
+  }
+]

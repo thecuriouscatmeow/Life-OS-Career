@@ -142,8 +142,14 @@ def run_metrics(resume: dict, job_tags: list[str] | None) -> dict:
     role_count = len(experience)
     bullet_count = sum(len(e.get("bullets", [])) for e in experience)
     bullet_density = bullet_count / role_count if role_count else 0.0
+
+    # Defensive: normalize legacy list-format skills to dict
+    skills = resume.get("skills", {})
+    if isinstance(skills, list):
+        skills = {"all": skills}
+
     skills_count = sum(
-        len(v) for v in resume.get("skills", {}).values() if isinstance(v, list)
+        len(v) for v in skills.values() if isinstance(v, list)
     )
     ats_coverage = compute_ats_coverage(resume, job_tags) if job_tags is not None else None
 

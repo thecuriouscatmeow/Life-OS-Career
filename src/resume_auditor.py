@@ -27,12 +27,20 @@ def audit_resume(resume: dict, job_tags: list[str] | None = None) -> list[str]:
         warnings.append(f"Generic header title: '{title}' — tailor to target role")
 
     # Check 2 — Skills dump (>15 items in any category)
-    for category, items in resume.get("skills", {}).items():
+    # Defensive: handle legacy list-format skills by normalizing to dict
+    skills = resume.get("skills", {})
+    if isinstance(skills, list):
+        skills = {"all": skills}
+    for category, items in skills.items():
         if isinstance(items, list) and len(items) > 15:
             warnings.append(f"Skills dump: '{category}' has {len(items)} items (max 15 recommended)")
 
     # Check 3 — Unsegmented skills (only "Technologies" category)
-    skills_keys = list(resume.get("skills", {}).keys())
+    # Defensive: handle legacy list-format skills by normalizing to dict
+    skills = resume.get("skills", {})
+    if isinstance(skills, list):
+        skills = {"all": skills}
+    skills_keys = list(skills.keys())
     if skills_keys == ["Technologies"]:
         warnings.append("Skills not segmented: only 'Technologies' category — add domain-specific categories")
 

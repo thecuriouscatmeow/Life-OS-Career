@@ -462,16 +462,56 @@ def build_resume(
         # Validate
         validate_or_raise(resume, "resume_version")
 
+        # Validate skills structure before rendering
+        skills = resume.get("skills", {})
+        if not isinstance(skills, dict):
+            raise ValueError(
+                f"Resume skills must be a dict with categories, not {type(skills).__name__}. "
+                f"Expected: {{'languages': [...], 'frameworks': [...], ...}}"
+            )
+        if not skills:
+            raise ValueError("Resume skills dict must have at least one category")
+        for category, items in skills.items():
+            if not isinstance(items, list):
+                raise ValueError(
+                    f"Skills category '{category}' must be a list, got {type(items).__name__}"
+                )
+            if len(items) == 0:
+                raise ValueError(f"Skills category '{category}' cannot be empty")
+            if len(items) > 15:
+                raise ValueError(f"Skills category '{category}' has {len(items)} items (max 15)")
+
         # Save to variant directory
         variant_dir = VARIANTS_DIR / variant_name
         variant_dir.mkdir(parents=True, exist_ok=True)
         save_json(resume, variant_dir / "resume.json")
+
+        # Persist to database
+        persist_resume_version(conn, resume, str(variant_dir.relative_to(get_project_root())))
 
         print(f"Resume variant created: {variant_dir / 'resume.json'}")
         return resume
 
     finally:
         conn.close()
+
+
+def persist_resume_version(conn: sqlite3.Connection, resume: dict, output_dir: str):
+    """Persist a resume variant metadata to the resume_versions table."""
+    conn.execute(
+        """INSERT OR REPLACE INTO resume_versions (
+            id, name, persona, target_job_id, output_dir, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?)""",
+        (
+            resume["id"],
+            resume["name"],
+            resume["persona"],
+            resume.get("target_job_id"),
+            output_dir,
+            resume.get("created_at") or now_iso(),
+        ),
+    )
+    conn.commit()
 
 
 def _format_date(iso_date: str | None) -> str:
@@ -538,18 +578,34 @@ def latex_escape(text: str) -> str:
     return str(text).translate(_LATEX_ESCAPE_MAP)
 
 
-def bold_apply(text: str, spans: list[str] | None) -> str:
-    """Wrap each span in \\textbf{} within text. Spans must be exact substrings.
+def bold_apply(text: str, spans: list | None) -> str:
+    """Wrap each span in \\textbf{} within text.
 
-    Processes spans longest-first to handle nested/overlapping cases correctly.
-    Skips any span not found in the current text (already bolded or missing).
+    Spans can be either:
+    - List of [start, end] indices: [[9, 39], [112, 147]]
+    - List of substrings: ["substring1", "substring2"]
+
+    Processes longest-first to handle overlapping cases correctly.
     """
     if not spans:
         return text
+
     result = text
-    for span in sorted(spans, key=len, reverse=True):
-        if span and span in result:
-            result = result.replace(span, f"\\textbf{{{span}}}", 1)
+
+    # Check if spans are indices (list of lists) or substrings (list of strings)
+    if spans and isinstance(spans[0], (list, tuple)):
+        # Spans are [start, end] indices—convert to substrings and apply reverse order
+        substrings = [(text[start:end], start, end) for start, end in spans if start >= 0 and end <= len(text)]
+        # Sort by start position descending to avoid position shifts
+        for substring, start, end in sorted(substrings, key=lambda x: x[1], reverse=True):
+            if substring:
+                result = result[:start] + f"\\textbf{{{substring}}}" + result[end:]
+    else:
+        # Spans are substrings—process longest-first
+        for span in sorted(spans, key=len, reverse=True):
+            if span and isinstance(span, str) and span in result:
+                result = result.replace(span, f"\\textbf{{{span}}}", 1)
+
     return result
 
 
@@ -607,6 +663,12 @@ def render_latex(
 
     Returns:
         Path to the written .tex file.
+
+    IMPORTANT for resume rendering:
+        - data['header']['title'] MUST be set to the target job's title (from job_applications.title in SQLite)
+        - This ensures the resume header always matches the position being applied for
+        - Do NOT use a hardcoded title like "Backend Systems Engineer" or "Software Engineer"
+        - Always pull the job title dynamically from the job record
     """
     env = _get_jinja_env(template_type, template_version)
     template_file = f"{template_type}.tex.j2"

@@ -22,7 +22,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saahilbasak.com"),
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "https://saahilbasak.vercel.app")
+  ),
   title: "Saahil Basak — Backend & Systems Engineer",
   description:
     "Backend and systems engineer. I build real-time infrastructure, AI pipelines, and production backends.",
@@ -35,13 +38,13 @@ export const metadata: Metadata = {
     description:
       "Backend and systems engineer. I build real-time infrastructure, AI pipelines, and production backends.",
     images: [{ url: "/og-image.png", width: 1200, height: 630 }],
-    url: "https://saahilbasak.com",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
   },
   alternates: {
-    canonical: "https://saahilbasak.com",
+    canonical: "/",
   },
 };
 

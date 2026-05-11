@@ -781,6 +781,125 @@ def sync_companies(notion: Client, conn: sqlite3.Connection) -> int:
     conn.commit()
     return count
 
+
+def sync_resume_versions(notion: Client, conn: sqlite3.Connection) -> int:
+    """Sync resume versions between Notion and SQLite.
+
+    This is bidirectional:
+    1. Pull from Notion to SQLite (for metadata updates).
+    2. Push from SQLite to Notion (for newly generated resumes).
+
+    Returns:
+        Number of records synced/pushed.
+    """
+    db_id = get_env("NOTION_RESUME_VERSIONS_DB_ID")
+    ds_id = get_env("NOTION_RESUME_VERSIONS_DS_ID")
+
+    # 1. Notion -> SQLite (Pull)
+    results = _query_all_pages(notion, ds_id)
+
+    for page in results:
+        props = page["properties"]
+        notion_id = page["id"]
+
+        name = _extract_text(props.get("Name", {}).get("title", []))
+        if not name:
+            continue
+
+        persona = _extract_text(props.get("Persona", {}).get("rich_text", []))
+        output_dir = _extract_text(props.get("Output Directory", {}).get("rich_text", []))
+        blob_url = props.get("Blob URL", {}).get("url")
+        tracking_url = props.get("Tracking URL", {}).get("url")
+
+        created_at_obj = props.get("Created At", {}).get("date") or {}
+        created_at = created_at_obj.get("start")
+
+        # Check if exists
+        existing = conn.execute(
+            "SELECT id FROM resume_versions WHERE notion_page_id = ?", [notion_id]
+        ).fetchone()
+
+        res_id = existing[0] if existing else str(uuid.uuid4())
+
+        conn.execute(
+            """INSERT INTO resume_versions (id, notion_page_id, name, persona, output_dir,
+                                          blob_url, tracking_url, created_at)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+               ON CONFLICT(notion_page_id) DO UPDATE SET
+               name=excluded.name, persona=excluded.persona, output_dir=excluded.output_dir,
+               blob_url=excluded.blob_url, tracking_url=excluded.tracking_url,
+               created_at=excluded.created_at""",
+            [res_id, notion_id, name, persona, output_dir, blob_url, tracking_url, created_at],
+        )
+
+    # 2. SQLite -> Notion (Push)
+    # Find records in SQLite that don't have a notion_page_id
+    local_only = conn.execute(
+        """SELECT id, name, persona, target_job_id, output_dir, blob_url, tracking_url, created_at
+           FROM resume_versions WHERE notion_page_id IS NULL"""
+    ).fetchall()
+
+    for row in local_only:
+        res_id, name, persona, target_job_id, output_dir, blob_url, tracking_url, created_at = row
+
+        # Get target job title for Notion
+        target_job_name = ""
+        if target_job_id:
+            job_row = conn.execute(
+                "SELECT title FROM job_tracking WHERE id = ?", [target_job_id]
+            ).fetchone()
+            if job_row:
+                target_job_name = job_row[0]
+
+        # Notion expects ISO format for dates
+        try:
+            # If created_at is YYYY-MM-DD HH:MM:SS, convert to ISO
+            if created_at and " " in created_at:
+                created_at = created_at.replace(" ", "T")
+        except:
+            pass
+
+        # Create page in Notion
+        output_display = output_dir or ""
+        if blob_url:
+            output_display += f"\nBlob: {blob_url}"
+        if tracking_url:
+            output_display += f"\nTrack: {tracking_url}"
+
+        new_page = notion.pages.create(
+            parent={"database_id": db_id},
+            properties={
+                "Name": {"title": [{"text": {"content": name}}]},
+                "Persona": {"rich_text": [{"text": {"content": persona}}]},
+                "Target Job": {"rich_text": [{"text": {"content": target_job_name}}]},
+                "Output Directory": {"rich_text": [{"text": {"content": output_display}}]},
+                "Created At": {"date": {"start": created_at}} if created_at else None,
+            },
+        )
+
+        # Update SQLite with notion_page_id
+        conn.execute(
+            "UPDATE resume_versions SET notion_page_id = ? WHERE id = ?",
+            [new_page["id"], res_id],
+        )
+        print(f"Pushed {name} to Notion (Page ID: {new_page['id']})")
+
+    conn.commit()
+
+    # Update sync metadata
+    total_count = conn.execute("SELECT count(*) FROM resume_versions").fetchone()[0]
+    conn.execute(
+        """INSERT INTO sync_metadata (table_name, last_sync_at, record_count)
+           VALUES ('resume_versions', datetime('now'), ?)
+           ON CONFLICT(table_name) DO UPDATE SET
+           last_sync_at=datetime('now'), record_count=excluded.record_count""",
+        [total_count],
+    )
+    conn.commit()
+
+    return total_count
+
+
 def sync_all() -> dict[str, int]:
     """Sync all Notion databases to SQLite.
 
@@ -824,6 +943,10 @@ def sync_all() -> dict[str, int]:
         print("Syncing CRM contacts...")
         results["crm_contacts"] = sync_crm_contacts(notion, conn)
         print(f"  → {results['crm_contacts']} records")
+
+        print("Syncing resume versions...")
+        results["resume_versions"] = sync_resume_versions(notion, conn)
+        print(f"  → {results['resume_versions']} records")
 
         print("Sync complete.")
         return results
