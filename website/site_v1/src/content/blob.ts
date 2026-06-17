@@ -1,7 +1,7 @@
 export const BLOB_BASE_URL =
   "https://jcfcpzapgka7jsrv.public.blob.vercel-storage.com";
 export const RESUME_PATH = "resumes";
-export const DEFAULT_RESUME = "hired.pdf";
+export const DEFAULT_RESUME = "saahilbasak_resume.pdf";
 
 /** Build the full URL for a given resume filename */
 export function getResumeUrl(filename: string): string {

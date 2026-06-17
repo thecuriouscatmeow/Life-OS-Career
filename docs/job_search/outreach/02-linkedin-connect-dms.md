@@ -34,7 +34,7 @@ systems" / "AI integration" / "owning services end-to-end"]
 overlaps closely with both. Wanted to flag the application
 directly in case it's useful.
 
-Resume: [link]
+Resume: https://saahilbasak.vercel.app/resume
 Portfolio: saahilbasak.com
 
 Happy to chat for 15 min whenever works.
@@ -69,7 +69,7 @@ students).
 If the application is in your queue, I'd appreciate a quick
 look. Happy to send anything additional that'd help.
 
-Resume: [link]
+Resume: https://saahilbasak.vercel.app/resume
 Calendly: [link]
 ```
 
@@ -108,7 +108,7 @@ to send a one-paragraph blurb you can forward, so it takes you
 
 Thanks either way.
 
-Resume: [link]
+Resume: https://saahilbasak.vercel.app/resume
 ```
 
 ## 4. Founder / CTO of a startup (no posted role, but hiring is possible)
@@ -140,13 +140,12 @@ or sole-engineer takeover. Stack: Node.js, Python, AWS. Recent
 shipping: a 14-phase agentic AI pipeline, a 30-day backend
 stabilization, and an EdTech LMS that reached 2,000+ students.
 
-I work best where one engineer owns the system end-to-end —
-which from the outside looks like [Company]'s engineering shape.
+I work best when taking end-to-end ownership of systems within collaborative engineering teams — which from the outside looks like [Company]'s engineering shape.
 
 If you're hiring on the backend / systems side — even informally
 — I'd love to talk. 15 minutes whenever works for you.
 
-Resume: [link]
+Resume: https://saahilbasak.vercel.app/resume
 Portfolio: saahilbasak.com
 ```
 
@@ -215,5 +214,5 @@ If [Company / your team] is hiring, or if you know anyone who
 is, I'd appreciate a pointer. Happy to grab coffee or jump on
 a call if useful.
 
-Resume: [link]
+Resume: https://saahilbasak.vercel.app/resume
 ```

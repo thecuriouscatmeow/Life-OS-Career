@@ -1,3 +1,8 @@
+---
+name: research-company
+description: Scrape a company domain and generate structured company research insights.
+---
+
 # Research Company
 
 **Goal:** Scrape a company domain and generate VC-grade insights.

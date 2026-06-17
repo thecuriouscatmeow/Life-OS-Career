@@ -3,6 +3,15 @@
 ## Project Overview
 Career OS is a personal career management system. Notion is the primary data layer, SQLite is the portable mirror, and Claude Code skills are the automation interface.
 
+## Personal Context & Stable URLs
+- **Candidate Name:** Saahil Basak
+- **Email:** saahilbasak@gmail.com
+- **Phone:** +91 90512 62211
+- **Stable Resume URL:** `https://saahilbasak.vercel.app/resume`
+- **Stable Portfolio URL:** `https://saahilbasak.vercel.app`
+- **LinkedIn Profile:** `https://linkedin.com/in/saahilbasak`
+- **GitHub Profile:** `https://github.com/thecuriouscatmeow`
+
 ## Key Conventions
 
 ### Data Authority

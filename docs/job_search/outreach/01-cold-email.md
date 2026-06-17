@@ -28,11 +28,11 @@ real-time backend (Ayla Voice Chat) to production in one month with
 zero regressions. Stack is Node.js, TypeScript, Python, AWS, with Go
 and Rust growing.
 
-I work best where one engineer owns the system end-to-end. If [Company]
+I work best when taking end-to-end ownership of systems within collaborative engineering teams. If [Company]
 is hiring for backend / systems / full-stack, I'd love to send my resume
 across and find 15 minutes to talk.
 
-Resume attached. Portfolio: saahilbasak.com
+Resume: https://saahilbasak.vercel.app/resume | Portfolio: saahilbasak.com
 
 Thanks,
 Saahil Basak

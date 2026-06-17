@@ -40,7 +40,7 @@ I know InMail clutter is real, so a small ask: if my application
 is in your queue, would you be open to a 15-minute call to see
 if there's a fit?
 
-Resume: [link]
+Resume: https://saahilbasak.vercel.app/resume
 Portfolio: saahilbasak.com
 
 Thanks for the read either way.
@@ -71,9 +71,7 @@ ECOWELL. Before that, a 30-day stabilization of a fragmented
 real-time voice backend at Ayla. Before that, founding-engineer
 work for an EdTech LMS at Medjeex serving 2,000+ students.
 
-I work best where one engineer can own a system end-to-end —
-which from the outside is what [Company]'s engineering looks
-like.
+I work best when taking end-to-end ownership of systems within collaborative engineering teams — which from the outside is what [Company]'s engineering looks like.
 
 If you're hiring on the backend / systems side — even informally
 — I'd love to talk. 15 minutes on Calendly, no expectations
@@ -147,15 +145,14 @@ takeover at Ayla (real-time voice). Stack: Node.js, Python,
 AWS, with Go and Rust growing.
 
 Looking for: backend / systems / full-stack roles at early-stage
-teams (seed–Series B) where one engineer can own a system
-end-to-end. Open to remote or Delhi.
+teams (seed–Series B) where engineers take end-to-end ownership of systems while collaborating closely as a team. Open to remote or Delhi.
 
 If anyone in your network fits that description and is hiring,
 I'd really appreciate an intro. Happy to send a one-paragraph
 blurb you can forward, so it's 30 seconds of your time, not 10
 minutes.
 
-Resume: [link]
+Resume: https://saahilbasak.vercel.app/resume
 
 Thanks for considering.
 
@@ -196,7 +193,7 @@ full-time.
 If you have anything in your pipeline that fits, I'd love to
 be considered.
 
-Resume: [link]
+Resume: https://saahilbasak.vercel.app/resume
 Calendly: [link]
 
 Thanks!

@@ -1,0 +1,154 @@
+% ============================================================
+%  Variant C — Left-Rail Dates
+%  Structural shift: dates move to a narrow left rail so the
+%  reader's eye anchors on a vertical timeline. Roles + content
+%  flow in a wider right column. Single restrained accent.
+% ============================================================
+
+\documentclass[9pt, a4paper]{extarticle}
+\linespread{0.95}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining]{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+\usepackage[top=0.44in, bottom=0.10in, left=0.55in, right=0.55in]{geometry}
+
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{000000}
+\definecolor{accent}{HTML}{6B2A12}    % deeper, near-mahogany rust
+\definecolor{bodytext}{HTML}{000000}
+\definecolor{subtext}{HTML}{3F3F3F}
+\definecolor{ruleline}{HTML}{707070}
+\definecolor{techgray}{HTML}{4F4F4F}
+
+\usepackage{graphicx}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\fontsize{8}{10}\selectfont\bfseries\color{accent}}
+  {}{0em}{\MakeUppercase}
+  [\vspace{2pt}{\color{ruleline}\hrule height 0.6pt}\vspace{0pt}]
+\titlespacing*{\section}{0pt}{9pt}{6pt}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1em,
+  itemsep=2pt,
+  parsep=0pt,
+  topsep=3pt,
+  partopsep=0pt,
+  label={\small\color{accent}\textbf{\textbullet}}
+}
+
+\usepackage{tabularx}\usepackage{array}
+\usepackage[hidelinks, colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% --- Two-column entry: left rail = dates, right = role/company/bullets ---
+\newcolumntype{L}{>{\raggedright\arraybackslash}p{1.05in}}
+\newcolumntype{R}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\railentry}[4]{%
+  % #1 = dates, #2 = role, #3 = company, #4 = bullets+tech (verbatim block)
+  \noindent\begin{tabularx}{\textwidth}{@{}LR@{}}
+    {\fontsize{8.2}{10}\selectfont\bfseries\color{subtext}#1} &
+    {\fontsize{10.5}{12}\selectfont\bfseries\color{bodytext}#2}\\
+     & {\fontsize{9}{11}\selectfont\color{accent}#3}\\
+     & {#4}
+  \end{tabularx}\par
+}
+\newcommand{\techline}[1]{%
+  \vspace{2.5pt}%
+  {\fontsize{8}{9.5}\selectfont\itshape\color{techgray}#1}\par%
+}
+\newcommand{\rolesep}{\vspace{8pt}}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[c]{0.09\textwidth}\includegraphics[width=1.25cm]{logo.png}\end{minipage}%
+\hspace{0.01\textwidth}%
+\begin{minipage}[c]{0.9\textwidth}
+  \raggedright
+  {\fontsize{26}{30}\selectfont\bfseries\color{nameblack}Saahil Basak}%
+  \hfill{\fontsize{8.5}{10}\selectfont\color{subtext}Delhi, India}\\[2pt]
+  {\fontsize{9.5}{11}\selectfont\color{accent}Backend Engineer — Node.js · TypeScript · Golang}\\[5pt]
+  {\fontsize{8.5}{10}\selectfont\color{bodytext}%
+    \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
+    \enspace\textcolor{ruleline}{|}\enspace%
+    \href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}%
+    \enspace\textcolor{ruleline}{|}\enspace%
+    \href{mailto:saahilbasak@gmail.com}{saahilbasak@gmail.com}%
+    \enspace\textcolor{ruleline}{|}\enspace%
+    +91 90512 62211%
+  }%
+\end{minipage}
+
+\vspace{7pt}
+{\color{ruleline}\hrule height 0.8pt}
+\vspace{7pt}
+
+{\fontsize{9.2}{13}\selectfont\color{bodytext}Backend engineer with end-to-end edtech platform experience — built a complete LMS, AI-assisted learning, and behavioral analytics from zero to one. Strong track record shipping event-driven, distributed Node.js systems across early-stage startups; currently deepening Golang.}
+
+\section{Experience}
+
+\railentry{Nov 2024 — Nov 2025}{Software Engineer}{Medjeex Edutech Pvt Ltd}{%
+\begin{itemize}
+  \item Built \textbf{complete edtech platform} from scratch — \textbf{full-stack across 30+ screens} in React/Redux and a \textbf{Node.js/MongoDB backend} — covering authentication, test engine, course delivery, and AI-assisted learning.
+  \item Built \textbf{LangChain pipeline} for syllabus-scoped Q\&A, AI-generated notes, flashcards, and interactive voice Q\&A. Validated against \textbf{structured test suite} covering factual accuracy and \textbf{content safety boundaries}.
+  \item Built custom \textbf{behavioral analytics pipeline} (replacing Google Analytics) — streaks, watch time, playback speed — with \textbf{IndexedDB client-side buffering} and \textbf{batched sync}.
+  \item Architected \textbf{service-separated backend} for auth, tests, courses, AI, and analytics within AWS free-tier constraints.
+\end{itemize}
+\techline{Tech — AI Integration, AWS, EdTech, LangChain, MongoDB, Node.js, React}}
+
+\rolesep
+\railentry{Dec 2025 — Present}{Software Engineer / Developer}{ECOWELL Health \& Beauty Pvt Ltd}{%
+\begin{itemize}
+  \item Architected and delivered the \href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \textbf{end-to-end} in React with an atomic design system; achieved \textbf{1.5s LCP} on a media-heavy page.
+  \item Built a \textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) → normalization → parallel specialist agents → \textbf{Minto Pyramid executive reports} — cutting strategy work from weeks to hours.
+  \item Diagnosed LCP bottlenecks on \textbf{media-heavy Shopify storefronts}; drove LCP from \textbf{12s to 1.7s} (86\% improvement).
+\end{itemize}
+\techline{Tech — Atomic Design, Core Web Vitals, Full-Stack, React, SEO, Shopify}}
+
+\rolesep
+\railentry{Sep 2025 — Dec 2025}{Backend Engineer}{Ayla Voice Chat}{%
+\begin{itemize}
+  \item Designed \textbf{event-driven backend} for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested to \textbf{surface and resolve race conditions} before production.
+  \item Built \textbf{hierarchical monetization} across 4-tier principal hierarchy — wallet flows, commissions, salaries, moderation, bans. Backed by \textbf{automated end-to-end tests} covering settlement correctness, deployed on \textbf{AWS}.
+  \item Took ownership of \textbf{fragmented, undocumented Node.js backend}; refactored and \textbf{stabilized} within one month while \textbf{preserving all production data}.
+\end{itemize}
+\techline{Tech — Event-Driven Architecture, MongoDB, Node.js, Automated Testing, Refactoring}}
+
+\rolesep
+\railentry{Jan 2026 — Feb 2026}{Freelance Engineer}{Hedge Fund Client}{%
+\begin{itemize}
+  \item Designed ingestion pipeline for \textbf{live NSE market feeds} into MATLAB via Python \textbf{WebSocket-to-TCP bridge}. Built binary serialization (MessagePack) and auto-reconnection. Implemented in-memory O(1) snapshot access for \textbf{sub-millisecond reads}, integrated with MATLAB parpool for \textbf{concurrent symbol handling}.
+\end{itemize}
+\techline{Tech — MATLAB, MessagePack, Parallel Computing, Python, Real-Time Systems, WebSockets}}
+
+\section{Skills}
+
+\noindent\begin{tabularx}{\textwidth}{@{}LR@{}}
+{\fontsize{9}{12}\selectfont\bfseries\color{subtext}Languages} & {\fontsize{9}{12}\selectfont\color{bodytext}Node.js, TypeScript, JavaScript, Python, Golang}\\[3pt]
+{\fontsize{9}{12}\selectfont\bfseries\color{subtext}Backend \& APIs} & {\fontsize{9}{12}\selectfont\color{bodytext}NestJS, Express, REST, Event-Driven Architecture, WebSockets, Background Jobs}\\[3pt]
+{\fontsize{9}{12}\selectfont\bfseries\color{subtext}Databases} & {\fontsize{9}{12}\selectfont\color{bodytext}MongoDB, PostgreSQL, Redis, MySQL}\\[3pt]
+{\fontsize{9}{12}\selectfont\bfseries\color{subtext}Cloud \& DevOps} & {\fontsize{9}{12}\selectfont\color{bodytext}AWS (EC2, S3, Lambda), GCP, Docker, CI/CD}\\[3pt]
+{\fontsize{9}{12}\selectfont\bfseries\color{subtext}AI \& Integrations} & {\fontsize{9}{12}\selectfont\color{bodytext}LangChain, LLM Integration, AI Pipelines, RAG}\\
+\end{tabularx}
+
+\section{Education}
+
+\noindent\begin{tabularx}{\textwidth}{@{}LR@{}}
+{\fontsize{8.5}{10}\selectfont\bfseries\color{subtext}2020 — 2024} &
+{\fontsize{10.5}{12}\selectfont\bfseries\color{bodytext}B.Tech Computer Science \& Engineering}%
+\enspace{\normalfont\fontsize{9}{11}\selectfont\color{subtext}· CGPA 8.75}\\
+ & {\fontsize{9}{11}\selectfont\color{accent}Cooch Behar Government Engineering College (MAKAUT)}
+\end{tabularx}
+
+\end{document}

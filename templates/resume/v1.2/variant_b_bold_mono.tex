@@ -1,0 +1,139 @@
+% ============================================================
+%  Variant B — Bold Monochrome
+%  Rust accent removed entirely. Pure black for hierarchy,
+%  weight + size do all the work. Thicker rules. Max print clarity.
+% ============================================================
+
+\documentclass[9pt, a4paper]{extarticle}
+\linespread{0.95}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[lining]{lato}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+
+\usepackage[top=0.44in, bottom=0.10in, left=0.60in, right=0.60in]{geometry}
+
+\usepackage[dvipsnames]{xcolor}
+\definecolor{nameblack}{HTML}{000000}
+\definecolor{bodytext}{HTML}{000000}
+\definecolor{subtext}{HTML}{3A3A3A}
+\definecolor{ruleline}{HTML}{606060}
+\definecolor{techgray}{HTML}{4A4A4A}
+
+\usepackage{graphicx}
+
+\usepackage{titlesec}
+\titleformat{\section}
+  {\fontsize{8}{10}\selectfont\bfseries\color{bodytext}}
+  {}{0em}{\MakeUppercase}
+  [\vspace{2pt}{\color{bodytext}\hrule height 0.8pt}\vspace{0pt}]
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1.05em,
+  itemsep=2pt,
+  parsep=0pt,
+  topsep=3pt,
+  partopsep=0pt,
+  label={\small\textbf{\textbullet}}
+}
+
+\usepackage{tabularx}\usepackage{array}
+\usepackage[hidelinks, colorlinks=true, urlcolor=bodytext, linkcolor=bodytext]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\newcommand{\entryhead}[3]{%
+  \noindent{\fontsize{10.5}{12}\selectfont\bfseries\color{bodytext}#1}%
+  \hfill{\fontsize{8.5}{10}\selectfont\bfseries\color{bodytext}#3}\\[-1pt]
+  \noindent{\fontsize{9}{11}\selectfont\color{subtext}#2}\par%
+}
+\newcommand{\techline}[1]{%
+  \vspace{2.5pt}%
+  {\fontsize{8}{9.5}\selectfont\itshape\color{techgray}#1}\par%
+}
+\newcommand{\rolesep}{\vspace{7pt}}
+
+\begin{document}
+
+\noindent
+\begin{minipage}[c]{0.095\textwidth}\includegraphics[width=1.25cm]{logo.png}\end{minipage}%
+\hspace{0.01\textwidth}%
+\begin{minipage}[c]{0.895\textwidth}
+  \raggedright
+  {\fontsize{26}{30}\selectfont\bfseries\color{nameblack}Saahil Basak}%
+  \hfill{\fontsize{8.5}{10}\selectfont\color{subtext}Delhi, India}\\[2pt]
+  {\fontsize{9.5}{11}\selectfont\color{subtext}Backend Engineer — Node.js · TypeScript · Golang}\\[5pt]
+  {\fontsize{8.5}{10}\selectfont\color{bodytext}%
+    \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
+    \enspace\textbf{·}\enspace%
+    \href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}%
+    \enspace\textbf{·}\enspace%
+    \href{mailto:saahilbasak@gmail.com}{saahilbasak@gmail.com}%
+    \enspace\textbf{·}\enspace%
+    +91 90512 62211%
+  }%
+\end{minipage}
+
+\vspace{7pt}
+{\color{bodytext}\hrule height 1pt}
+\vspace{7pt}
+
+{\fontsize{9.2}{13}\selectfont\color{bodytext}Backend engineer with end-to-end edtech platform experience — built a complete LMS, AI-assisted learning features, and behavioral analytics from zero to one. Strong track record shipping event-driven, distributed Node.js systems across early-stage startups; currently deepening Golang.}
+
+\section{Experience}
+
+\entryhead{Software Engineer}{Medjeex Edutech Pvt Ltd}{Nov 2024 – Nov 2025}
+\begin{itemize}
+  \item Built \textbf{complete edtech platform} from scratch — \textbf{full-stack across 30+ screens} in React/Redux and a \textbf{Node.js/MongoDB backend} — covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.
+  \item Built \textbf{LangChain pipeline} for syllabus-scoped Q\&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q\&A. Validated outputs against \textbf{structured test suite} covering factual accuracy and \textbf{content safety boundaries}.
+  \item Built custom \textbf{behavioral analytics pipeline} (replacing Google Analytics) — streaks, watch time, playback speed, quiz performance — with \textbf{IndexedDB client-side buffering} and \textbf{batched sync} to minimize API load.
+  \item Built \textbf{community discussion platform} with syllabus-aware auto-tagging, AI-generated first responses, and \textbf{custom ranking algorithm} balancing recency, activity, and historical relevance.
+  \item Architected \textbf{service-separated backend} deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints.
+\end{itemize}
+\techline{Tech — AI Integration, AWS, EdTech, LangChain, MongoDB, Node.js, Performance, React}
+
+\rolesep\entryhead{Software Engineer / Developer}{ECOWELL Health \& Beauty Pvt Ltd}{Dec 2025 – Present}
+\begin{itemize}
+  \item Architected and delivered the \href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \textbf{end-to-end} in React using an atomic design system with centralized theming; achieved \textbf{1.5s LCP} on a media-heavy page.
+  \item Built a \textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) → normalization → parallel specialist agents → \textbf{Minto Pyramid executive reports} — cutting strategy work from weeks to hours.
+  \item Diagnosed LCP bottlenecks on \textbf{media-heavy Shopify storefronts}; drove LCP from \textbf{12s to 1.7s} (86\% improvement).
+\end{itemize}
+\techline{Tech — Atomic Design, Core Web Vitals, Full-Stack, React, SEO, Shopify}
+
+\rolesep\entryhead{Backend Engineer}{Ayla Voice Chat}{Sep 2025 – Dec 2025}
+\begin{itemize}
+  \item Designed \textbf{event-driven backend} for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to \textbf{surface and resolve race conditions} before production.
+  \item Built \textbf{hierarchical monetization} across 4-tier principal hierarchy — wallet flows, commissions, salaries, moderation, bans. Backed by \textbf{automated end-to-end tests} covering settlement correctness, deployed on \textbf{AWS}.
+  \item Took ownership of \textbf{fragmented, undocumented Node.js backend}; refactored and \textbf{stabilized the system} within one month while \textbf{preserving all production data} and behavior.
+\end{itemize}
+\techline{Tech — Automated Testing, Event-Driven Architecture, MongoDB, Node.js, Refactoring}
+
+\rolesep\entryhead{Freelance Engineer}{Hedge Fund Client}{Jan 2026 – Feb 2026}
+\begin{itemize}
+  \item Designed ingestion pipeline for \textbf{live NSE market feeds} into MATLAB via Python \textbf{WebSocket-to-TCP bridge}. Built binary serialization (MessagePack) and auto-reconnection. Implemented in-memory O(1) snapshot access for \textbf{sub-millisecond reads}, integrated with MATLAB parpool for \textbf{concurrent symbol handling}.
+\end{itemize}
+\techline{Tech — MATLAB, MessagePack, Parallel Computing, Python, Real-Time Systems, WebSockets}
+
+\section{Skills}
+
+\noindent{\fontsize{9}{12.5}\selectfont%
+\textbf{Languages}\enspace\textbf{·}\enspace Node.js, TypeScript, JavaScript, Python, Golang\\[3pt]
+\textbf{Backend \& APIs}\enspace\textbf{·}\enspace NestJS, Express, REST, Event-Driven Architecture, WebSockets, Background Jobs\\[3pt]
+\textbf{Databases}\enspace\textbf{·}\enspace MongoDB, PostgreSQL, Redis, MySQL\\[3pt]
+\textbf{Cloud \& DevOps}\enspace\textbf{·}\enspace AWS (EC2, S3, Lambda), GCP, Docker, CI/CD\\[3pt]
+\textbf{AI \& Integrations}\enspace\textbf{·}\enspace LangChain, LLM Integration, AI Pipelines, RAG%
+}
+
+\section{Education}
+
+\noindent{\fontsize{10.5}{12}\selectfont\bfseries B.Tech Computer Science \& Engineering}%
+\enspace{\normalfont\fontsize{9}{11}\selectfont\color{subtext}· CGPA 8.75}%
+\hfill{\fontsize{8.5}{10}\selectfont\color{subtext}Cooch Behar Government Engineering College (MAKAUT) · 2020 – 2024}
+
+\end{document}

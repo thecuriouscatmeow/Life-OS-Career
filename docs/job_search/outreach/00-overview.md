@@ -7,7 +7,7 @@ Shared positioning, channel comparisons, and personalization rules for every mes
 Across every channel below, the spine of the pitch is the same:
 
 - **Identity:** "Backend & Systems Engineer"
-- **Track record:** 2 years, 3 startups, completely different domains — shipped systems end-to-end in each
+- **Track record:** 2 years, 3 startups, completely different domains — took deep end-to-end ownership of systems while collaborating closely
 - **Headline proofs (rotate per audience):**
   - 14-phase agentic AI SEO pipeline (ECOWELL) — weeks of manual work → hours
   - Stabilized a fragmented Node.js real-time backend in 30 days, zero regressions (Ayla Voice Chat)
@@ -15,8 +15,8 @@ Across every channel below, the spine of the pitch is the same:
   - LCP 12s → 1.7s on media-heavy Shopify (86% improvement)
   - Hedge fund market data pipeline — millions of ticks, zero data loss
 - **Stack:** Node.js, TypeScript, Python, AWS, MongoDB · Go and Rust on the way up
-- **Looking for:** Backend / systems / full-stack roles at startups where one engineer owns the system
-- **Contact:** `saahilbasak@gmail.com` · `+91 90512 62211` · `linkedin.com/in/saahilbasak` · `github.com/thecuriouscatmeow`
+- **Looking for:** Backend / systems / full-stack roles where engineers drive initiatives and take end-to-end accountability within high-performing teams
+- **Contact:** `saahilbasak@gmail.com` · `+91 90512 62211` · `https://saahilbasak.vercel.app/resume` (Resume) · `linkedin.com/in/saahilbasak` · `github.com/thecuriouscatmeow`
 
 Pick **one** proof point per message — the one closest to the recipient's product. Don't list all of them; that's what the resume is for.
 

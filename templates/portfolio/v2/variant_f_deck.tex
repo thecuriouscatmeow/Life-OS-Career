@@ -1,0 +1,167 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[lining]{lato}
+\renewcommand{\rmdefault}{bch}
+\usepackage{microtype}
+\usepackage[top=0.55in, bottom=0.45in, left=0.65in, right=0.65in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[hidelinks, colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+\definecolor{ink}{HTML}{000000}
+\definecolor{meta}{HTML}{4A4A4A}
+\definecolor{accent}{HTML}{7A2E10}
+
+\linespread{1.06}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% Bullet list style
+\setlist[itemize]{
+  leftmargin=1em,
+  itemsep=2.5pt,
+  topsep=4pt,
+  parsep=0pt,
+  partopsep=0pt,
+  label={\color{accent}\textbf{\textendash}}
+}
+
+\begin{document}
+
+% ============== MASTHEAD ==============
+\noindent
+\begin{minipage}[c]{1.2cm}
+  \includegraphics[width=1.2cm]{logo.png}
+\end{minipage}%
+\hspace{0.3cm}%
+\begin{minipage}[c]{\dimexpr\textwidth-1.5cm\relax}
+  {\sffamily\bfseries\fontsize{30}{34}\selectfont\color{ink}SAAHIL BASAK}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{meta}Delhi, India}\\[3pt]
+  {\sffamily\fontsize{10.5}{12}\selectfont\color{ink}Backend Engineer\,\textcolor{accent}{\textbullet}\,Node.js\,\textcolor{accent}{\textbullet}\,TypeScript\,\textcolor{accent}{\textbullet}\,Golang}\\[6pt]
+  {\sffamily\fontsize{9}{11}\selectfont\color{ink}\href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}\,\textcolor{meta}{/}\,\href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}\,\textcolor{meta}{/}\,\href{mailto:saahilbasak@gmail.com}{saahilbasak@gmail.com}\,\textcolor{meta}{/}\,+91 90512 62211}
+\end{minipage}
+
+\vspace{10pt}
+{\color{ink}\hrule height 2pt}
+\vspace{2pt}
+{\color{accent}\hrule height 0.4pt}
+
+% ============== POSITION STATEMENT ==============
+\vspace{12pt}
+{\rmfamily\itshape\fontsize{14}{18}\selectfont\color{ink}Four production systems built from empty repos in eighteen months\textcolor{accent}{.}}
+
+\vspace{10pt}
+{\color{accent}\hrule height 0.4pt}
+\vspace{14pt}
+
+% ============== SLIDE 01 — ECOWELL ==============
+\noindent\begin{tabularx}{\textwidth}{@{}X p{2.2in}@{}}
+  {\sffamily\fontsize{32}{34}\selectfont\bfseries\color{ink}\mbox{12s \textrightarrow{} 1.7s}}\,\textcolor{accent}{\textperiodcentered}\,{\sffamily\fontsize{8.5}{10}\selectfont\bfseries\color{meta}\MakeUppercase{LCP cut, 86\% improvement}}
+  &
+  \raisebox{12pt}{\parbox[t]{\linewidth}{\raggedleft%
+    {\sffamily\fontsize{11}{13}\selectfont\bfseries\color{ink}Software Engineer / Developer}\\[1pt]
+    {\sffamily\fontsize{10}{12}\selectfont\color{accent}ECOWELL Health \& Beauty Pvt Ltd}\\[1pt]
+    {\sffamily\fontsize{8.5}{10}\selectfont\color{meta}Dec 2025 — Present}
+  }}
+\end{tabularx}
+
+\vspace{4pt}
+\begin{itemize}
+  \item Architected and delivered the \href{https://jayshreeinternational.in/}{Jayshree International} enterprise website \textbf{end-to-end} in React using an atomic design system with centralized theming and data config; achieved \textbf{1.5s LCP} on an image-and-video-heavy page.
+  \item Built a \textbf{14-phase agentic AI pipeline} automating SEO audits: async crawling (Crawl4AI) \textrightarrow{} normalization \textrightarrow{} parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel) \textrightarrow{} \textbf{Minto Pyramid executive reports} --- cutting strategy work from weeks to hours.
+  \item Diagnosed LCP bottlenecks on \textbf{media-heavy Shopify storefronts}; drove LCP from \textbf{12s to 1.7s} (86\% improvement) through lazy loading, asset optimization, and delivery strategy.
+\end{itemize}
+
+\vspace{8pt}
+{\color{accent}\hrule height 0.4pt}
+\vspace{10pt}
+
+% ============== SLIDE 02 — AYLA ==============
+\noindent\begin{tabularx}{\textwidth}{@{}X p{2.2in}@{}}
+  {\sffamily\fontsize{32}{34}\selectfont\bfseries\color{ink}\mbox{4 tiers}}\,\textcolor{accent}{\textperiodcentered}\,{\sffamily\fontsize{8.5}{10}\selectfont\bfseries\color{meta}\MakeUppercase{principal hierarchy on event-driven AWS}}
+  &
+  \raisebox{12pt}{\parbox[t]{\linewidth}{\raggedleft%
+    {\sffamily\fontsize{11}{13}\selectfont\bfseries\color{ink}Backend Engineer}\\[1pt]
+    {\sffamily\fontsize{10}{12}\selectfont\color{accent}Ayla Voice Chat}\\[1pt]
+    {\sffamily\fontsize{8.5}{10}\selectfont\color{meta}Sep 2025 — Dec 2025}
+  }}
+\end{tabularx}
+
+\vspace{4pt}
+\begin{itemize}
+  \item Designed \textbf{event-driven backend} for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to \textbf{surface and resolve race conditions} before production.
+  \item Built \textbf{hierarchical monetization} across 4-tier principal hierarchy including wallet flows, commissions, salaries, moderation, bans, and governance tooling. Backed by \textbf{automated end-to-end tests} covering edge cases and settlement correctness, deployed on \textbf{AWS}.
+  \item Took ownership of \textbf{fragmented, undocumented Node.js backend}; refactored and \textbf{stabilized the system} within one month --- re-architecting into OOP-based, feature-scoped modules --- while \textbf{preserving all production data} and behavior.
+\end{itemize}
+
+\vspace{8pt}
+{\color{accent}\hrule height 0.4pt}
+\vspace{10pt}
+
+% ============== SLIDE 03 — MEDJEEX ==============
+\noindent\begin{tabularx}{\textwidth}{@{}X p{2.2in}@{}}
+  {\sffamily\fontsize{32}{34}\selectfont\bfseries\color{ink}\mbox{30+ screens}}\,\textcolor{accent}{\textperiodcentered}\,{\sffamily\fontsize{8.5}{10}\selectfont\bfseries\color{meta}\MakeUppercase{complete LMS built solo}}
+  &
+  \raisebox{12pt}{\parbox[t]{\linewidth}{\raggedleft%
+    {\sffamily\fontsize{11}{13}\selectfont\bfseries\color{ink}Software Engineer}\\[1pt]
+    {\sffamily\fontsize{10}{12}\selectfont\color{accent}Medjeex Edutech Pvt Ltd}\\[1pt]
+    {\sffamily\fontsize{8.5}{10}\selectfont\color{meta}Nov 2024 — Nov 2025}
+  }}
+\end{tabularx}
+
+\vspace{4pt}
+\begin{itemize}
+  \item Built \textbf{complete edtech platform} from scratch --- \textbf{full-stack across 30+ screens} in React/Redux and a \textbf{Node.js/MongoDB backend} --- covering authentication, test-taking engine, course delivery, results analytics, and AI-assisted learning.
+  \item Built \textbf{LangChain pipeline} for syllabus-scoped Q\&A, answer explanations, AI-generated notes, flashcards, and interactive voice Q\&A. Validated model outputs against \textbf{structured test suite} covering factual accuracy, edge cases, and \textbf{content safety boundaries}.
+  \item Built custom \textbf{behavioral analytics pipeline} (replacing Google Analytics) modeling engagement metrics --- streaks, watch time, playback speed, quiz performance, AI usage --- with \textbf{IndexedDB client-side buffering} and \textbf{batched sync} to minimize API load.
+\end{itemize}
+
+\vspace{8pt}
+{\color{accent}\hrule height 0.4pt}
+\vspace{10pt}
+
+% ============== SLIDE 04 — FREELANCE ==============
+\noindent\begin{tabularx}{\textwidth}{@{}X p{2.2in}@{}}
+  {\sffamily\fontsize{32}{34}\selectfont\bfseries\color{ink}\mbox{$<$ 1 ms}}\,\textcolor{accent}{\textperiodcentered}\,{\sffamily\fontsize{8.5}{10}\selectfont\bfseries\color{meta}\MakeUppercase{snapshot reads bridging NSE \textrightarrow{} MATLAB}}
+  &
+  \raisebox{12pt}{\parbox[t]{\linewidth}{\raggedleft%
+    {\sffamily\fontsize{11}{13}\selectfont\bfseries\color{ink}Freelance Engineer}\\[1pt]
+    {\sffamily\fontsize{10}{12}\selectfont\color{accent}Hedge Fund Client}\\[1pt]
+    {\sffamily\fontsize{8.5}{10}\selectfont\color{meta}Jan 2026 — Feb 2026}
+  }}
+\end{tabularx}
+
+\vspace{4pt}
+\begin{itemize}
+  \item Designed and deployed decoupled ingestion pipeline bridging \textbf{live NSE futures market feeds} into MATLAB execution environment via Python \textbf{WebSocket-to-TCP bridge}. Built binary serialization (\textbf{MessagePack}) and auto-reconnection for data integrity and feed resilience. Implemented in-memory O(1) snapshot access for \textbf{sub-millisecond reads} by the trading system, integrated with MATLAB's parallel processing (parpool) for \textbf{concurrent symbol handling}.
+\end{itemize}
+
+% ============== STACK ==============
+\vspace{14pt}
+{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{accent}\MakeUppercase{Stack}}\\[2pt]
+{\color{meta}\hrule height 0.6pt}
+\vspace{6pt}
+
+\noindent\begin{tabularx}{\textwidth}{@{}p{1.35in} X@{}}
+  {\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{ink}\MakeUppercase{Languages}} & {\rmfamily\fontsize{10}{12}\selectfont\color{ink}Node.js, TypeScript, JavaScript, Python, Golang} \\[3pt]
+  {\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{ink}\MakeUppercase{Backend \& APIs}} & {\rmfamily\fontsize{10}{12}\selectfont\color{ink}NestJS, Express, REST APIs, Event-Driven Architecture, WebSockets, Background Jobs (Agenda)} \\[3pt]
+  {\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{ink}\MakeUppercase{Databases}} & {\rmfamily\fontsize{10}{12}\selectfont\color{ink}MongoDB, PostgreSQL, Redis, MySQL} \\[3pt]
+  {\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{ink}\MakeUppercase{Cloud \& DevOps}} & {\rmfamily\fontsize{10}{12}\selectfont\color{ink}AWS (EC2, S3, Lambda), GCP, Docker, CI/CD} \\[3pt]
+  {\sffamily\bfseries\fontsize{8.5}{10}\selectfont\color{ink}\MakeUppercase{AI \& Integrations}} & {\rmfamily\fontsize{10}{12}\selectfont\color{ink}LangChain, LLM Integration, AI Pipelines, RAG} \\
+\end{tabularx}
+
+% ============== EDUCATION ==============
+\vspace{12pt}
+{\sffamily\bfseries\fontsize{9}{11}\selectfont\color{accent}\MakeUppercase{Education}}\\[2pt]
+{\color{meta}\hrule height 0.6pt}
+\vspace{6pt}
+
+\noindent{\sffamily\bfseries\fontsize{11}{13}\selectfont\color{ink}B.Tech, Computer Science \& Engineering}\,{\sffamily\fontsize{9.5}{11}\selectfont\color{meta}\textperiodcentered\ CGPA 8.75}\hfill{\sffamily\fontsize{9}{11}\selectfont\color{meta}Cooch Behar Government Engineering College (MAKAUT)\,\textperiodcentered\,2020 — 2024}
+
+\end{document}

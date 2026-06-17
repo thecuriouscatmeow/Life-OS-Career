@@ -5,25 +5,28 @@ For LinkedIn freelance inquiries that arrive as scraps of questionnaire tags ("B
 ## 1. Standard reply — neutral, professional
 
 ```
-Hi [First Name], thanks for reaching out.
+Hi Md. Kaif, thanks for reaching out.
 
-I'd love to understand what you're building before we talk numbers
-or timelines — the LinkedIn questionnaire only gives me a few tags,
-and most projects I take on need a 10–15 minute conversation to scope
-properly.
+I'd love to understand what you're building before we talk numbers or timelines — the LinkedIn questionnaire only gives me a few tags, and most projects I take on need a 30 minute conversation to scope properly.
 
 Could you grab a slot on my calendar that works for you?
+
 https://calendly.com/saahilbasak/new-meeting
 
 A quick note on what's useful to have ready for the call:
+
 • What you're building (or the problem you're trying to solve)
+
 • Where it is today (idea / prototype / live with users)
+
 • Rough timeline you're working toward
+
 • Budget range you're working with
 
 Looking forward to it.
 
-Saahil
+Saahil Basak
+
 linkedin.com/in/saahilbasak · saahilbasak@gmail.com
 ```
 

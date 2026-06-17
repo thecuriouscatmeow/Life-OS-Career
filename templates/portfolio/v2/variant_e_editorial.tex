@@ -1,0 +1,269 @@
+% ============================================================
+%  Variant E — Editorial (Design-Forward)
+% ============================================================
+%
+%  CALCULATED RISKS (and the trade-offs)
+%  -------------------------------------
+%
+%  1. TYPOGRAPHIC DUET ON THE NAME
+%     "Saahil" set in sans bold, "Basak" in italic display serif.
+%     Risk: some recruiters expect a uniform name treatment.
+%     Reward: it's a signature — recognizable in a stack of 200
+%     identical-looking PDFs. Done elsewhere by writers and
+%     designers; almost never seen on engineering resumes.
+%
+%  2. CHAPTER-NUMBERED ROLES (01 / 02 / 03 / 04)
+%     Each experience block opens with a large italic-serif number
+%     in the left rail, like a magazine feature.
+%     Risk: reads as "designer-y" if the reader expects austere
+%     enterprise formatting.
+%     Reward: gives the document narrative shape — the reader is
+%     reading a *career*, not a list. Numbers also act as visual
+%     anchors during the scan.
+%
+%  3. ONE PULL-QUOTE
+%     A single italic-serif pull-quote sits between the summary
+%     and the experience. One memorable line, oversized, with a
+%     left rust rule.
+%     Risk: takes vertical space that could hold another bullet.
+%     Reward: it's the line the reader remembers after they put
+%     the page down. That memorability is what gets the callback.
+%
+%  4. METRIC CALLOUTS IN THE MARGIN
+%     The single most impressive number from each role is pulled
+%     into the right column as an oversized display figure
+%     ("86%" / "LCP cut") so the eye lands on it during the F-scan
+%     before reading any bullet.
+%     Risk: gives unequal visual weight across roles (some roles
+%     have a stronger headline metric than others).
+%     Reward: a recruiter scanning at 7 seconds gets the top-line
+%     impact of every role without reading a word of bullet copy.
+%
+%  5. NO SECTION RULES; SQUARE BULLET MARKER INSTEAD
+%     Section headings open with a small rust square ▪ and
+%     small-caps label, no underline rule. Less "form letter,"
+%     more "page in a quarterly."
+%     Risk: removes a structural cue some readers expect.
+%     Reward: cleaner page, more white space, distinctive rhythm.
+%
+%  6. CHARTER ITALIC FOR DISPLAY, LATO FOR INFORMATION
+%     Charter italic is used at large sizes for things that should
+%     feel *crafted* (name fragment, chapter numbers, pull-quote,
+%     callout labels). Lato sans handles everything informational
+%     (role titles, dates, bullets) for ATS and scan speed.
+%     Risk: serif italic at scale is unfamiliar in this category.
+%     Reward: the document has a *voice*.
+%
+%  When to use this variant: senior IC roles at design-literate
+%  companies (consumer, AI labs, agencies, startups with founding
+%  designers). Avoid for: traditional enterprise, banking, big-4
+%  consulting, or anywhere the hiring filter is "did this resume
+%  follow the template."
+%
+% ============================================================
+
+\documentclass[10pt, a4paper]{extarticle}
+\linespread{1.08}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% --- Type system ---
+\usepackage{charter}
+\usepackage[lining]{lato}
+\renewcommand{\rmdefault}{bch}
+\usepackage{microtype}
+
+\usepackage[top=0.55in, bottom=0.45in, left=0.65in, right=0.65in]{geometry}
+
+% --- Palette: black + one gray + one deep rust ---
+\usepackage[dvipsnames]{xcolor}
+\definecolor{ink}{HTML}{000000}
+\definecolor{meta}{HTML}{4A4A4A}
+\definecolor{accent}{HTML}{7A2E10}      % deep, print-stable rust
+\definecolor{accentwash}{HTML}{F4E8E2}  % very pale rust wash for callouts
+\definecolor{hairline}{HTML}{606060}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% --- Sections: square marker + small caps, no rule ---
+\usepackage{titlesec}
+\titleformat{\section}
+  {\normalfont\sffamily\fontsize{9}{11}\selectfont\bfseries\color{ink}}
+  {}{0em}
+  {\raisebox{0.5pt}{\textcolor{accent}{\rule{6pt}{6pt}}}\hspace{6pt}\MakeUppercase}
+\titlespacing*{\section}{0pt}{14pt}{8pt}
+
+% --- Lists ---
+\usepackage{enumitem}
+\setlist[itemize]{
+  leftmargin=1em,
+  itemsep=2.5pt,
+  parsep=0pt,
+  topsep=4pt,
+  partopsep=0pt,
+  label={\color{accent}\textbf{\textendash}}
+}
+
+\usepackage{tabularx}\usepackage{array}
+\usepackage[hidelinks, colorlinks=true, urlcolor=accent, linkcolor=accent]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% --- Pull-quote block ---
+\newcommand{\pullquote}[1]{%
+  \vspace{8pt}\noindent
+  \begin{minipage}{\textwidth}
+    \hspace{0.35em}\textcolor{accent}{\rule[-2pt]{1.4pt}{22pt}}\hspace{12pt}%
+    \begin{minipage}[c]{0.88\textwidth}
+      {\itshape\fontsize{14}{18}\selectfont\color{ink}#1}%
+    \end{minipage}
+  \end{minipage}\par\vspace{6pt}%
+}
+
+% --- Chapter-numbered experience entry with margin metric callout ---
+%  #1 = chapter number ("01")
+%  #2 = role title
+%  #3 = company
+%  #4 = dates
+%  #5 = context one-liner
+%  #6 = big metric (e.g., "86\%")
+%  #7 = metric caption (e.g., "LCP cut")
+%  #8 = bullets block
+\newcommand{\chapterentry}[8]{%
+  \noindent\begin{tabularx}{\textwidth}{@{}p{0.5in} X p{1.0in}@{}}
+    % Row 1: chapter number | role + dates | metric value
+    {\itshape\fontsize{30}{32}\selectfont\color{accent}#1} &
+    \raisebox{8pt}{\parbox[t]{\linewidth}{%
+      {\sffamily\fontsize{12.5}{14}\selectfont\bfseries\color{ink}#2}\hfill%
+      {\sffamily\fontsize{8.5}{10}\selectfont\color{meta}#4}\\[2pt]
+      {\sffamily\fontsize{10.5}{12}\selectfont\color{accent}#3}\\[2pt]
+      {\fontsize{9.5}{12}\selectfont\itshape\color{meta}#5}%
+    }} &
+    \raisebox{4pt}{\parbox[t]{\linewidth}{\raggedleft%
+      {\sffamily\fontsize{20}{22}\selectfont\bfseries\color{ink}#6}\\[-1pt]%
+      {\sffamily\fontsize{7.5}{9}\selectfont\color{meta}\MakeUppercase{#7}}%
+    }}\\[4pt]
+    & \multicolumn{2}{@{}l@{}}{\parbox{\dimexpr\textwidth-0.5in\relax}{#8}}
+  \end{tabularx}\par%
+}
+
+\newcommand{\rolesep}{\vspace{10pt}}
+
+\begin{document}
+
+% ============================================================
+%  HEADER — typographic duet
+% ============================================================
+
+\noindent
+\begin{minipage}[c]{0.085\textwidth}\includegraphics[width=1.25cm]{logo.png}\end{minipage}%
+\hspace{0.012\textwidth}%
+\begin{minipage}[c]{0.9\textwidth}
+  \raggedright
+  {\sffamily\fontsize{30}{34}\selectfont\bfseries\color{ink}Saahil}\,%
+  {\itshape\fontsize{30}{34}\selectfont\color{accent}Basak}%
+  \hfill%
+  {\sffamily\fontsize{9}{11}\selectfont\color{meta}Delhi, India}\\[3pt]
+  {\sffamily\fontsize{10.5}{13}\selectfont\color{ink}Backend Engineer\enspace\textcolor{accent}{\textbullet}\enspace Node.js\enspace\textcolor{accent}{\textbullet}\enspace TypeScript\enspace\textcolor{accent}{\textbullet}\enspace Golang}\\[6pt]
+  {\sffamily\fontsize{9}{11}\selectfont\color{ink}%
+    \href{http://www.linkedin.com/in/saahilbasak}{linkedin.com/in/saahilbasak}%
+    \enspace\textcolor{hairline}{/}\enspace%
+    \href{https://github.com/thecuriouscatmeow}{github.com/thecuriouscatmeow}%
+    \enspace\textcolor{hairline}{/}\enspace%
+    \href{mailto:saahilbasak@gmail.com}{saahilbasak@gmail.com}%
+    \enspace\textcolor{hairline}{/}\enspace%
+    +91 90512 62211%
+  }%
+\end{minipage}
+
+\vspace{10pt}
+{\color{accent}\hrule height 1.8pt}
+\vspace{12pt}
+
+% ============================================================
+%  SUMMARY + PULL-QUOTE
+% ============================================================
+
+{\fontsize{10}{14}\selectfont\color{ink}Backend engineer who has shipped end-to-end systems from zero to one — a complete edtech platform, AI-assisted learning features, and behavioral analytics — across early-stage startups. Builds event-driven, distributed Node.js services with production AWS deployments; currently deepening Golang.}
+
+\pullquote{Ships zero-to-one systems. Owns the messy middle. Stays for the boring parts.}
+
+% ============================================================
+%  EXPERIENCE — numbered chapters with margin metric callouts
+% ============================================================
+
+\section{Experience}
+
+\chapterentry{01}{Software Engineer / Developer}{ECOWELL Health \& Beauty Pvt Ltd}{Dec 2025 — Present}%
+{Frontend architecture and agentic AI tooling for a multi-brand consumer-goods group.}%
+{86\%}{LCP cut}{%
+\begin{itemize}
+  \item Architected and delivered the \href{https://jayshreeinternational.in/}{Jayshree International} enterprise website end-to-end in React with an atomic design system and centralized theming. Achieved \textbf{1.5s LCP} on an image- and video-heavy page.
+  \item Built a \textbf{14-phase} agentic AI pipeline automating SEO audits — async crawling (Crawl4AI), normalization, parallel specialist agents (E-E-A-T, SERP, Entity, Psychology, Funnel), Minto Pyramid executive reports. Cut strategy work from \textbf{weeks to hours}.
+  \item Diagnosed LCP bottlenecks on media-heavy Shopify storefronts; drove LCP from \textbf{12s to 1.7s} via lazy loading, asset optimization, and delivery-strategy tuning.
+\end{itemize}}
+
+\rolesep
+\chapterentry{02}{Backend Engineer}{Ayla Voice Chat}{Sep 2025 — Dec 2025}%
+{Real-time voice-room platform; took over a fragmented Node.js backend and stabilized production.}%
+{1 mo}{to stabilize}{%
+\begin{itemize}
+  \item Designed an event-driven backend for real-time voice rooms with seat-based speaking, gifting, locking, and listener-only modes. Load-tested under simulated parallel sessions to surface and resolve race conditions before production.
+  \item Built hierarchical monetization across a \textbf{4-tier} principal hierarchy — wallet flows, commissions, salaries, moderation, bans, governance tooling — backed by automated end-to-end tests covering settlement correctness; deployed on AWS.
+  \item Took ownership of a fragmented, undocumented Node.js backend; refactored and stabilized the system within \textbf{one month}, re-architecting into OOP, feature-scoped modules while preserving all production data and behavior.
+\end{itemize}}
+
+\rolesep
+\chapterentry{03}{Software Engineer}{Medjeex Edutech Pvt Ltd}{Nov 2024 — Nov 2025}%
+{First engineer; built a complete LMS, AI features, and analytics from a blank repo.}%
+{30+}{screens shipped}{%
+\begin{itemize}
+  \item Built a complete edtech platform from scratch — full-stack across \textbf{30+ screens} in React/Redux with a Node.js/MongoDB backend — covering authentication, test engine, course delivery, results analytics, and AI-assisted learning.
+  \item Built a LangChain pipeline for syllabus-scoped Q\&A, AI-generated notes, flashcards, and interactive voice Q\&A. Validated outputs against a structured test suite covering factual accuracy, edge cases, and content-safety boundaries.
+  \item Built a custom behavioral analytics pipeline (replacing Google Analytics) modeling engagement metrics — streaks, watch time, playback speed, quiz performance, AI usage — with IndexedDB client-side buffering and batched sync to minimize API load.
+  \item Architected a service-separated backend deploying independent services (auth, tests, courses, AI, analytics) within AWS free-tier constraints to isolate peak-load domains.
+\end{itemize}}
+
+\rolesep
+\chapterentry{04}{Freelance Engineer}{Hedge Fund Client}{Jan 2026 — Feb 2026}%
+{Low-latency ingestion bridge between live market feeds and a MATLAB trading system.}%
+{<1ms}{snapshot reads}{%
+\begin{itemize}
+  \item Designed an ingestion pipeline for live NSE market feeds into a MATLAB execution environment via a Python WebSocket-to-TCP bridge. Built binary serialization (MessagePack) and auto-reconnection for data integrity and feed resilience. Implemented in-memory \textbf{O(1)} snapshot access for \textbf{sub-millisecond} reads, integrated with MATLAB parpool for concurrent symbol handling.
+\end{itemize}}
+
+% ============================================================
+%  SKILLS — typographic block, not a table
+% ============================================================
+
+\section{Skills}
+
+\noindent\begin{tabularx}{\textwidth}{@{}p{1.35in}X@{}}
+{\sffamily\fontsize{8.5}{12}\selectfont\bfseries\color{accent}\MakeUppercase{Languages}} &
+{\fontsize{10}{13}\selectfont\color{ink}Node.js \enspace\textcolor{hairline}{/}\enspace TypeScript \enspace\textcolor{hairline}{/}\enspace JavaScript \enspace\textcolor{hairline}{/}\enspace Python \enspace\textcolor{hairline}{/}\enspace Golang}\\[3pt]
+{\sffamily\fontsize{8.5}{12}\selectfont\bfseries\color{accent}\MakeUppercase{Backend \& APIs}} &
+{\fontsize{10}{13}\selectfont\color{ink}NestJS \enspace\textcolor{hairline}{/}\enspace Express \enspace\textcolor{hairline}{/}\enspace REST APIs \enspace\textcolor{hairline}{/}\enspace Event-Driven Architecture \enspace\textcolor{hairline}{/}\enspace WebSockets \enspace\textcolor{hairline}{/}\enspace Background Jobs}\\[3pt]
+{\sffamily\fontsize{8.5}{12}\selectfont\bfseries\color{accent}\MakeUppercase{Databases}} &
+{\fontsize{10}{13}\selectfont\color{ink}MongoDB \enspace\textcolor{hairline}{/}\enspace PostgreSQL \enspace\textcolor{hairline}{/}\enspace Redis \enspace\textcolor{hairline}{/}\enspace MySQL}\\[3pt]
+{\sffamily\fontsize{8.5}{12}\selectfont\bfseries\color{accent}\MakeUppercase{Cloud \& DevOps}} &
+{\fontsize{10}{13}\selectfont\color{ink}AWS (EC2, S3, Lambda) \enspace\textcolor{hairline}{/}\enspace GCP \enspace\textcolor{hairline}{/}\enspace Docker \enspace\textcolor{hairline}{/}\enspace CI/CD}\\[3pt]
+{\sffamily\fontsize{8.5}{12}\selectfont\bfseries\color{accent}\MakeUppercase{AI \& Integrations}} &
+{\fontsize{10}{13}\selectfont\color{ink}LangChain \enspace\textcolor{hairline}{/}\enspace LLM Integration \enspace\textcolor{hairline}{/}\enspace AI Pipelines \enspace\textcolor{hairline}{/}\enspace RAG}\\
+\end{tabularx}
+
+% ============================================================
+%  EDUCATION
+% ============================================================
+
+\section{Education}
+
+\noindent
+{\sffamily\fontsize{11}{13}\selectfont\bfseries\color{ink}B.Tech, Computer Science \& Engineering}%
+\enspace{\normalfont\fontsize{9.5}{11}\selectfont\color{meta}\textbullet\ CGPA 8.75}%
+\hfill{\fontsize{9}{11}\selectfont\color{meta}Cooch Behar Government Engineering College (MAKAUT) \textbullet\ 2020 — 2024}
+
+\end{document}

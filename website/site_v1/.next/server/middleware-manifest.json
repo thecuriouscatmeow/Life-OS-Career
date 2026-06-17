@@ -2,51 +2,5 @@
   "version": 3,
   "middleware": {},
   "sortedMiddleware": [],
-  "functions": {
-    "/opengraph-image/route": {
-      "files": [
-        "server/middleware-build-manifest.js",
-        "server/interception-route-rewrite-manifest.js",
-        "required-server-files.js",
-        "server/server-reference-manifest.js",
-        "server/app/opengraph-image/route_client-reference-manifest.js",
-        "server/edge/chunks/_next-internal_server_app_opengraph-image_route_actions_238d033d.js",
-        "server/edge/chunks/[root-of-the-server]__b82fd95d._.js",
-        "server/edge/chunks/[root-of-the-server]__0faa3346._.js",
-        "server/edge/chunks/node_modules_next_dist_compiled_@vercel_og_16be1ace._.js",
-        "server/edge/chunks/turbopack-node_modules_next_dist_esm_build_templates_edge-wrapper_596428d9.js"
-      ],
-      "name": "app/opengraph-image/route",
-      "page": "/opengraph-image/route",
-      "matchers": [
-        {
-          "regexp": "^/opengraph-image(?:/)?$",
-          "originalSource": "/opengraph-image"
-        }
-      ],
-      "wasm": [
-        {
-          "name": "wasm_fdb56e4cc5936d29",
-          "filePath": "server/edge/chunks/node_modules_next_dist_compiled_@vercel_og_resvg_23ace1ce.wasm"
-        },
-        {
-          "name": "wasm_1ccdc983b1fd9f87",
-          "filePath": "server/edge/chunks/node_modules_next_dist_compiled_@vercel_og_yoga_23ace1ce.wasm"
-        }
-      ],
-      "assets": [
-        {
-          "name": "server/edge/assets/noto-sans-v27-latin-regular.bdfa676c.ttf",
-          "filePath": "server/edge/assets/noto-sans-v27-latin-regular.bdfa676c.ttf"
-        }
-      ],
-      "env": {
-        "__NEXT_BUILD_ID": "FXb28giGkDNTZFX8hM3-C",
-        "NEXT_SERVER_ACTIONS_ENCRYPTION_KEY": "a4P53xMJyi1A4qj4HFhWOygeGcqm+lKfDXjutIrctGk=",
-        "__NEXT_PREVIEW_MODE_ID": "8ee74499b2a3f7192eaad2125e316a9d",
-        "__NEXT_PREVIEW_MODE_ENCRYPTION_KEY": "7b8d3613cff0f74b7f9151c73e7a67481cb2d4f97a44fdb7c9a852f8442e8533",
-        "__NEXT_PREVIEW_MODE_SIGNING_KEY": "c1362ea599b971950b39581330c89429cfa706e492e72dcbc7ce1f07861d9666"
-      }
-    }
-  }
+  "functions": {}
 }
